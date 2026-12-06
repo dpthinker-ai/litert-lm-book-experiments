@@ -1,0 +1,502 @@
+{
+  "started_at_utc": "2026-12-05T17:51:40.225700+00:00",
+  "library": "/Users/dpthinker/workspace/litert-lm-book/tmp/v0.20.0-venv/lib/python3.12/site-packages/litert_lm/liblitert-lm.dylib",
+  "library_sha256": "4d4c744ec3461e382a6684e2dc266a6d7a2e313fddca25524626d8c8abd02e83",
+  "analysis_source_commit": "9fe5be45564c868408e6514c8aabb83e211a0911",
+  "execution_kind": "prebuilt LiteRT-LM 0.17.0 C ABI; not a local build of the pinned source",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "numpy": "2.4.3",
+    "flatbuffers": "25.12.19",
+    "tflite": "2.18.0"
+  },
+  "script_sha256": "a3fe1cd07867924ad1bd4ef9919b89292d2f26aaea54d0c2753099c40a2d7010",
+  "argv": [
+    "experiments/moe_layer_check.py",
+    "--library",
+    "tmp/v0.20.0-venv/lib/python3.12/site-packages/litert_lm/liblitert-lm.dylib",
+    "--output",
+    "experiments/data/2026-12-06-v0.20.0/moe-layer-v0.20.0"
+  ],
+  "cases": [
+    {
+      "name": "00-fp32-t1-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "eb0df552b3edbbcaf3643a2f1204b858a1ff94a64b1a603ca5800646f3aca215",
+        "fixture.json": "bfd15bbd213483bd95d30fbf37c1c0a5d07d1624b18d9977c69ef7d3b71c0c2c",
+        "input-0.bin": "1ec8f62ec8fc8c9f91ebd1e1447f005103400331ba154e2f4328cc6121e67629",
+        "input-1.bin": "f633e9518f5b32b89ac3a512c3ecd22f9e164d02d2c3120ac859886cf658d598",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "inputs-and-weights.npz": "a7d6dab1b1c0f27b6ba0a67d4618c74ca25e6450bcaad5b9d18b132ebade2c4f",
+        "model.tflite": "5226ef21e9ff75a04205b87e46d9b4f59aad9c962576cb79478475437efea8a7",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "01-fp32-t1-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "01a409dd2ad7330a732e511ae4aa55ec45526d934c8b9330ff8752e60107cb0c",
+        "fixture.json": "0c3bd8f68ca158f7948940d06bc964d166abae60d5e8cc3f692f538a7fb1e432",
+        "input-0.bin": "1ec8f62ec8fc8c9f91ebd1e1447f005103400331ba154e2f4328cc6121e67629",
+        "input-1.bin": "f633e9518f5b32b89ac3a512c3ecd22f9e164d02d2c3120ac859886cf658d598",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "inputs-and-weights.npz": "a7d6dab1b1c0f27b6ba0a67d4618c74ca25e6450bcaad5b9d18b132ebade2c4f",
+        "model.tflite": "94fbc8bd2ca0d35018f565aca478f097a4c7ffe4b342496f9848bf07f1c87bca",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "02-fp32-t2-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "37324a9104f9967021f924da028e353122d601a0a206e4d7d73b7ed99835f6e4",
+        "fixture.json": "a26f23312b6a072e5eec2d858316af551370178ca9ad7080afe4e553196d9afc",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "3e3a50be1c946f227d6a1bceb0a08796d64c59e84672d022edb2d328ed2a4f02",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "03-fp32-t2-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "2c57a9a256ac29bb02daf3c2e1256ed9a1b4c958dee7d50a4024965b403aa426",
+        "fixture.json": "9314609f937938d99723e81e718183793eba96cd336c14c684b0e2f8840bef0f",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "3e3a50be1c946f227d6a1bceb0a08796d64c59e84672d022edb2d328ed2a4f02",
+        "model.tflite": "1b388600e72d87b7ee1377b1f2a7cd13ec3d7a4b48c8985c910f5348667c0573",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "04-fp32-t8-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "a22647cc907f3252e8d4bcd96346746243f3f38137a3a23c725f8ffbbd98b76e",
+        "fixture.json": "000664cd54b9b9a928a4c4db06a8326866ddb0f4b8102eab4d329407146c117f",
+        "input-0.bin": "874d6062811d8f76b2353cf1e2a7998966fcae049bb99f7ae496cb167d670702",
+        "input-1.bin": "7e1eb5beb13b6e9eb7d7e99ae8777366e7459ba12d434c5555598f1e83bfa932",
+        "input-2.bin": "65d0120f5589cf938374bd529e1930e876833e7328e10a486346f6a284daad9a",
+        "inputs-and-weights.npz": "7186be7e0d8ef13333bd84cf3fcacc6e4fd309b6544e70ae033afec2d2797dd2",
+        "model.tflite": "5798c81f16efaa5ed629e08d4ff9744188ba400d310baf243224fe7f3e9c98dc",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "05-fp32-t8-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "f6b2ba899e1cc89f67c49448363170fb344dcab4e11caed980497651b7e50a98",
+        "fixture.json": "04f396dc2531f26b3b22024c1ab06034a15c98307051d5265a451104b387be73",
+        "input-0.bin": "874d6062811d8f76b2353cf1e2a7998966fcae049bb99f7ae496cb167d670702",
+        "input-1.bin": "7e1eb5beb13b6e9eb7d7e99ae8777366e7459ba12d434c5555598f1e83bfa932",
+        "input-2.bin": "65d0120f5589cf938374bd529e1930e876833e7328e10a486346f6a284daad9a",
+        "inputs-and-weights.npz": "7186be7e0d8ef13333bd84cf3fcacc6e4fd309b6544e70ae033afec2d2797dd2",
+        "model.tflite": "88e1a3bd9b7eff5b25b415737d9d0e901e7f4213dcec9a3204f2e97b7c1c671d",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "06-int8-t1-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "2e6f89b5614be0d61d7576b3fd672dfceff39161cb8767da27c58564a825e364",
+        "fixture.json": "c283679e2f7c034deafdbd8919ebe107ae2e0417a2d2cbd25b004cb582aacc6d",
+        "input-0.bin": "1ec8f62ec8fc8c9f91ebd1e1447f005103400331ba154e2f4328cc6121e67629",
+        "input-1.bin": "f633e9518f5b32b89ac3a512c3ecd22f9e164d02d2c3120ac859886cf658d598",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "inputs-and-weights.npz": "0df3640ec17f7c0ac00d2a125310b1c28746099d5d7fcadfd600ff9e0939df6c",
+        "model.tflite": "ca1df5c37772512e791060e7b6a23c9aa66e671526a8d230bc8017636ab6446e",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "07-int8-t1-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "4875f3b1308162aca3d1903643e9a3c7e6dcec301301b133ed79f59a302f6d03",
+        "fixture.json": "dffc2e9a4b7223ab3125a693306784e0c6c3cbbbb2097ff8a48e483a7bc673fc",
+        "input-0.bin": "1ec8f62ec8fc8c9f91ebd1e1447f005103400331ba154e2f4328cc6121e67629",
+        "input-1.bin": "f633e9518f5b32b89ac3a512c3ecd22f9e164d02d2c3120ac859886cf658d598",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "inputs-and-weights.npz": "0df3640ec17f7c0ac00d2a125310b1c28746099d5d7fcadfd600ff9e0939df6c",
+        "model.tflite": "1c2bfc1126b6886e56a1cf2047fdeda988e36a1a26f502f2585039922e28db00",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "08-int8-t2-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "93987758dd1e335ce5894f07c7dccce7caf84a24bbc3d7405adf98bdda21c26b",
+        "fixture.json": "60c4cc7450165d4eba1429d53d51ed59008ca81dfd4e6612ad8059d9e77c8319",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "86c221dcff4aca203c26f68fbd3c34765b27f027fa25e874419b08dc81aa3915",
+        "model.tflite": "83e5a0a1f57913145de1a0611077aa506323241fcdc537b6fa6c0e44ecbae0fa",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "09-int8-t2-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "ff30c632f53e3be4a9090cb60472e2b1487fa9bd0c2a61c5019fd2de8c9f32b2",
+        "fixture.json": "912939a8d8777524098d27541b85aad72dd6eeff2f070baa23af42838163be4c",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "86c221dcff4aca203c26f68fbd3c34765b27f027fa25e874419b08dc81aa3915",
+        "model.tflite": "14b57b5392177943a3d7cf9ac9d19e704781a8daa9845d203a464efde5bd5315",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "10-int8-t8-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "a6cc01ee44b487ab49a50a39be45b268e99e051e3e5b325db34e6507d4200887",
+        "fixture.json": "d20be7fe14266b61014cc3b67b1bd1f63000dcc6876b863a33d5713b1f2641fa",
+        "input-0.bin": "874d6062811d8f76b2353cf1e2a7998966fcae049bb99f7ae496cb167d670702",
+        "input-1.bin": "7e1eb5beb13b6e9eb7d7e99ae8777366e7459ba12d434c5555598f1e83bfa932",
+        "input-2.bin": "65d0120f5589cf938374bd529e1930e876833e7328e10a486346f6a284daad9a",
+        "inputs-and-weights.npz": "d5b95fc95083658bc571c4faf4d740c826a52364724faca1a74ccdb5595f56e1",
+        "model.tflite": "167b8aade3654a3621ffa378abb95c77bdffaefd10f4a8d331e6f9db126de109",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "11-int8-t8-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "13862df036b55a3f426c71b6e8576bc47be8d6fb4d2f71c3025d2c91fd20c1ca",
+        "fixture.json": "ae66df453cdde7cf75c008462e4eb32bcc7bb54e36dcaba5ba2aee6e9f1b6334",
+        "input-0.bin": "874d6062811d8f76b2353cf1e2a7998966fcae049bb99f7ae496cb167d670702",
+        "input-1.bin": "7e1eb5beb13b6e9eb7d7e99ae8777366e7459ba12d434c5555598f1e83bfa932",
+        "input-2.bin": "65d0120f5589cf938374bd529e1930e876833e7328e10a486346f6a284daad9a",
+        "inputs-and-weights.npz": "d5b95fc95083658bc571c4faf4d740c826a52364724faca1a74ccdb5595f56e1",
+        "model.tflite": "3c6e2146b7f829478736f4c4ef909137424d54d4dcad2f175b59435ed1c8cacd",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "12-int4-t1-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "27892375cc9f7a1f169d93a151052a0d986b76a663f0fc627d4cef1ab6837323",
+        "fixture.json": "125b880e2aeea839ea12df8e28e1fe3e4dd3a0ef88390c8893c46eedd1cef76d",
+        "input-0.bin": "1ec8f62ec8fc8c9f91ebd1e1447f005103400331ba154e2f4328cc6121e67629",
+        "input-1.bin": "f633e9518f5b32b89ac3a512c3ecd22f9e164d02d2c3120ac859886cf658d598",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "inputs-and-weights.npz": "cdd6f1f75be437b3efe56e9badf83101f5fdbd8ddec2ead54bdd70da6f8026c7",
+        "model.tflite": "2c6d974bfde8b1c2c1e155124ecfa92b50dcfaadb2c37f75347b55b27ac7a6c4",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "13-int4-t1-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "f6fd48fc259e85f4f2c395cd19ba2698de7e8d39c60f7db73f9bc09cbef16285",
+        "fixture.json": "8be130742ff697e31506fc40286ac59b28655779317375234ae577ee795c6fa1",
+        "input-0.bin": "1ec8f62ec8fc8c9f91ebd1e1447f005103400331ba154e2f4328cc6121e67629",
+        "input-1.bin": "f633e9518f5b32b89ac3a512c3ecd22f9e164d02d2c3120ac859886cf658d598",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "inputs-and-weights.npz": "cdd6f1f75be437b3efe56e9badf83101f5fdbd8ddec2ead54bdd70da6f8026c7",
+        "model.tflite": "3f27477e0bc4c566b6a79051f985d78fc1208ee878211afb88c91245d5599374",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "14-int4-t2-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "4ea7d88d11bce247cb301189315aa22598fc3f56d5d0c211e9f1fa1ffca8c80c",
+        "fixture.json": "1b24bc27df332da1b4cb4ef459385badd7806e530e49067dca9fb32dff8618fd",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "67c6ac5b129728bd6b669527e62752493ec3491b93b233f3212dabca1e62297c",
+        "model.tflite": "0ec08149c004a897199aa808cb132f0d7055cf1c18bffe701e7464a99afae8c9",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "15-int4-t2-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "8eeb58ae090c95bc5d80d6588a2bbc7e84c4ec027178414f3f1f2822dd88844d",
+        "fixture.json": "969a7dff6ee92fcd495ac65fcceeb2b726a465b5a8c446caa3ccaf2612848cbb",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "67c6ac5b129728bd6b669527e62752493ec3491b93b233f3212dabca1e62297c",
+        "model.tflite": "37b2a62290dda5155a76673c5269bcf2ea7eb87a8612385b6df8597e971ce32d",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "16-int4-t8-gelu-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "c21c32b72ca620a70c3af45b69899ed8be7fd04cb313a8936205c58b7afd6f28",
+        "fixture.json": "2892c915d116fecbb8743552e0c274e7be01400db23b9288aac3ac5451d9f71b",
+        "input-0.bin": "874d6062811d8f76b2353cf1e2a7998966fcae049bb99f7ae496cb167d670702",
+        "input-1.bin": "7e1eb5beb13b6e9eb7d7e99ae8777366e7459ba12d434c5555598f1e83bfa932",
+        "input-2.bin": "65d0120f5589cf938374bd529e1930e876833e7328e10a486346f6a284daad9a",
+        "inputs-and-weights.npz": "bae52fd0eff3f5c1b0a2c4667dc6f2382aefdc234a8fc7fc4716fd3b3e033580",
+        "model.tflite": "c023f8167632b794acb57cee84087f268592e6a900bec98e2111db6a6139e7be",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "17-int4-t8-gelu_tanh-standard",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "ebe66f841be47818e9b866dceb7e73c31f77f815c3a3e33e822ba1193c7090fb",
+        "fixture.json": "ff7193ada246f3cc0fe49f36ecd40ee49d84b681a0cc7a24a082ed4919ece742",
+        "input-0.bin": "874d6062811d8f76b2353cf1e2a7998966fcae049bb99f7ae496cb167d670702",
+        "input-1.bin": "7e1eb5beb13b6e9eb7d7e99ae8777366e7459ba12d434c5555598f1e83bfa932",
+        "input-2.bin": "65d0120f5589cf938374bd529e1930e876833e7328e10a486346f6a284daad9a",
+        "inputs-and-weights.npz": "bae52fd0eff3f5c1b0a2c4667dc6f2382aefdc234a8fc7fc4716fd3b3e033580",
+        "model.tflite": "2d8832a40b2d0d1c3d9874bcdd4c9ffc028b08c6b8264a08ce56b161199a71c3",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "18-fp32-t2-gelu-duplicates",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "bc56a440ffc2eda26bd1cd876e045f46367327c1b34188422efb644c061029ed",
+        "fixture.json": "4f6e27798a27e513b9c547ed64a3c83588c24614f89283acea5e877d4392ea23",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1b897dddd4c151e2a2e6e3e91b7ea0f7fc4fd5ed00ef1c9669e8566393a02586",
+        "inputs-and-weights.npz": "2ae0ba093c3094dd2ac63218e533ada2bfd2483c626eaeeb6c4fff8b54e78473",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "19-fp32-t2-gelu-negative_indices",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "37324a9104f9967021f924da028e353122d601a0a206e4d7d73b7ed99835f6e4",
+        "fixture.json": "ebd19d58ec5e325345c0dbbabc462ba8ca4e840ef68e85b7a94c87a7d4f036ba",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "c24eb866fdbc46a78c0552a697b14f25c0fa2f124a56b58db75139a26236b027",
+        "inputs-and-weights.npz": "ae3f7f1d3f0dad3596455b4b2b620f330402019f2d148897664a8a70533dfdb5",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "20-fp32-t2-gelu-zero_routes",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "e59b783e55c54b6dda531749221a9a563325fb796c9c6b157668bfcf71c3ac3e",
+        "fixture.json": "7af248273046794887ecdc0064f679c5d624a981c045937609f190cba1b4e6e2",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "8e7360158f2593a422e72b3a7c392b88e55a42ba94e0a1e6c055159f9f61fb22",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "c877b436c75b7cbffea9fc2db05db8dfe74e9e2cdb68235ef57b55a825def8fb",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "21-fp32-t2-gelu-swapped_routes",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "37324a9104f9967021f924da028e353122d601a0a206e4d7d73b7ed99835f6e4",
+        "fixture.json": "5c0f67a49856888fee6da1ad57db234eeefb902bec03fa212ed66a6f27b744eb",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "6e053308fb7c1d1a4babce29d885ea09e4c7c81e03c47f9921e97a5891a24bb4",
+        "input-2.bin": "eb022bfd3951a8c640be717afc98806f3673be3454b4fe2f9bdac0e9b1f29416",
+        "inputs-and-weights.npz": "5a4d2acf6c3cb51243852460378524b1a7aa4031ed23b12ab2e0b1596348c787",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "22-fp32-t2-gelu-invalid_high",
+      "returncode": 1,
+      "expected_behavior": "runtime_error",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "fixture.json": "66546916bddea82031bb48a474d532fc71f25ff38160d93a3c5505413d805bcb",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "6256a4b0be4127b6ff9fa076fe7595961bc296521bd01220f64c6f95768c1fdd",
+        "inputs-and-weights.npz": "566a420e5dede3c1bf7450a0322daed04e04426b4acdc7e1615c28d594436e55",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "23-fp32-t2-gelu-invalid_low",
+      "returncode": 1,
+      "expected_behavior": "runtime_error",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "fixture.json": "624dae35d18c34cf38b8c5f74ae0dc072d219b073d45718205cfaabd687a25f9",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "f3cfcec151bee55465a5b69580aac223ceeb45badef75b37273a3c7a0d14d277",
+        "inputs-and-weights.npz": "1ad4a51913f87ada06004a697ad1d54aaf4f977b76e729416624fdaad5a2af55",
+        "model.tflite": "ee96647ced725eaf90d298d8b5442a97878e5cc93cd0e06aa72c5686b0a1b308",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "24-fp32-t2-gelu-unsupported_activation",
+      "returncode": 1,
+      "expected_behavior": "runtime_error",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "fixture.json": "b7e006fdb55002e5bb9c946f3d0970fa690975473a6e9284f2f92d5fa2674bf1",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "3e3a50be1c946f227d6a1bceb0a08796d64c59e84672d022edb2d328ed2a4f02",
+        "model.tflite": "06fa70141158b414e0427347f45b4081932df7893f6338b7f9e55abb5c1e5410",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "25-int4-t2-gelu-int8_storage",
+      "returncode": 1,
+      "expected_behavior": "numerical_match",
+      "invoke_completed": false,
+      "status": "FAIL",
+      "files": {
+        "expected.npy": "4ea7d88d11bce247cb301189315aa22598fc3f56d5d0c211e9f1fa1ffca8c80c",
+        "fixture.json": "a147c5e501bf32568c2fc4b9fc0866979455cff297be7e09ca68b83b604e4421",
+        "input-0.bin": "f4fad9724009a561a52528db1b1485e6b88a151869cd2df112ecca8e5975da2c",
+        "input-1.bin": "9ebfeb4936c5e577581b1cc72301b4d7c62ae63cd322861515d014ca153a7d6f",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "inputs-and-weights.npz": "67c6ac5b129728bd6b669527e62752493ec3491b93b233f3212dabca1e62297c",
+        "model.tflite": "4a7e09125847cd136c5d4b8f80c3ae9137d4ec7526754fd495f4c20db5d2a5e0",
+        "stderr.log": "9f7aaa447291214ea84f806bac4437a2640c85fd8e0f82212fe0875ba8b193de",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "limitations": [
+    "No full language model, router, quality, performance, peak memory, GPU or NPU test.",
+    "Default CPU compilation options; no custom MoE opt-in flag or custom kernel was registered.",
+    "INT4 tests use even input dimensions and two equally sized groups per row.",
+    "The prebuilt binary is not proven to be built from the pinned analysis commit."
+  ],
+  "finished_at_utc": "2026-12-05T17:51:42.225356+00:00",
+  "counts": {
+    "PASS": 0,
+    "EXPECTED_REJECTION": 0,
+    "FAIL": 26
+  }
+}

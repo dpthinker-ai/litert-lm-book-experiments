@@ -1,0 +1,480 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796528119.026104    1847 litert_lm_loader.cc:441] Section not found: SP_Tokenizer (tf_lite_prefill_decode)
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006e461eebd0, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006e461ee070, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796528119.079180    1846 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=976, num_signatures=4
+INFO: [magic_number_utils.cc:109]   signature=decode, subgraph_index=0, num_tensors=2703, num_inputs=35, num_outputs=32, num_ops=2068
+INFO: [magic_number_utils.cc:109]   signature=prefill_1024, subgraph_index=1, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:109]   signature=prefill_128, subgraph_index=2, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:109]   signature=verify, subgraph_index=3, num_tensors=2887, num_inputs=35, num_outputs=32, num_ops=2243
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [magic_number_utils.cc:536] 439 tensors of signature decode have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:536] 271 tensors of signature prefill_1024 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:536] 270 tensors of signature prefill_128 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:536] 444 tensors of signature verify have been updated for magic number  32003 to target number 4096
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796528119.197408    1846 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528119.197567    1846 delegate_opencl.cc:706] options->kernel_batch_size: 0
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+INFO: [gpu_environment.cc:297] Created OpenCL device from provided device id and platform id.
+INFO: [gpu_environment.cc:390] Reusing provided EGL environment.
+INFO: [gpu_environment.h:174] Created LiteRT GpuEnvironment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+VERBOSE: Replacing 2068 out of 2068 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (decode).
+I0000 00:00:1796528121.573773    1846 delegate_kernel.cc:362] Total 32 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528121.573994    1846 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796528121.743466    1846 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+VERBOSE: Replacing 1107 out of 1107 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_1024).
+I0000 00:00:1796528121.879962    1846 delegate_kernel.cc:362] Total 31 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528121.880099    1846 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796528122.091562    1846 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+VERBOSE: Replacing 1107 out of 1107 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_128).
+I0000 00:00:1796528122.165296    1846 delegate_kernel.cc:362] Total 31 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528122.165430    1846 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796528122.283074    1846 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+VERBOSE: Replacing 2243 out of 2243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (verify).
+I0000 00:00:1796528122.330974    1846 delegate_kernel.cc:362] Total 32 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528122.331078    1846 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796528122.515923    1846 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+W0000 00:00:1796528122.553442    1846 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=embedder, subgraph_index=0, num_tensors=16, num_inputs=1, num_outputs=1, num_ops=8
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=eoa, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoa_embedding with locked address
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=eoi, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoi_embedding with locked address
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=per_layer_embedder, subgraph_index=0, num_tensors=83, num_inputs=1, num_outputs=1, num_ops=42
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006e46288070, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006e46287740, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796528122.810657    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528125.336977    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 679.064999ms
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_6`.
+
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528127.114451    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528127.114610    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528127.114850    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528127.114887    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528127.143001    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528127.143025    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528127.143166    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528127.143187    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+I0000 00:00:1796528127.553138    2141 llm_litert_compiled_model_executor.cc:1978] Sampler handles decode input: false (can_handle_input=true, decode_takes_tokens=false, speculative_decoding_off=true, local_mask_ok=true)
+W0000 00:00:1796528128.548805    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528130.106564    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528132.646178    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 698.878854ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528134.185631    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528134.185798    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528134.186314    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528134.186391    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528134.192654    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528134.192687    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528134.192957    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528134.192990    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528135.186861    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528136.728274    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528139.274464    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 703.984687ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528140.813596    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528140.813719    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528140.814293    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528140.814416    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528140.822609    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528140.822652    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528140.822942    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528140.822980    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528141.837051    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528143.412105    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528145.968824    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 711.976406ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528147.527939    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528147.528110    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528147.528619    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528147.528703    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528147.535307    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528147.535348    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528147.535555    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528147.535601    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528148.529881    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528150.067223    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528152.616106    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 706.557708ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528154.163333    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528154.163402    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528154.163700    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528154.163736    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528154.169444    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528154.169475    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528154.169694    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528154.169735    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528155.156361    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528156.723564    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528159.279804    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 712.128073ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528160.869349    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528160.869447    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528160.869931    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528160.869990    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528160.877339    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528160.877371    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528160.877733    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528160.877788    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528161.868313    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528163.281734    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528165.832628    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 713.60125ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528167.362287    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528167.362432    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528167.362825    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528167.362920    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528167.367849    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528167.367886    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528167.368097    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528167.368128    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528168.361446    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528169.962132    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528172.523928    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 716.293594ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528174.067385    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528174.067450    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528174.067719    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528174.067776    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528174.073600    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528174.073649    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528174.073899    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528174.073930    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528175.070170    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528176.596072    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528179.152293    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 714.719427ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528180.696489    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528180.696681    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528180.697291    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528180.697535    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528180.703640    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528180.703670    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528180.703868    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528180.703906    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528181.703543    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528183.245504    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528185.808430    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 719.068906ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528187.356788    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528187.356884    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528187.357320    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528187.357377    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528187.364597    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528187.364630    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528187.364827    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528187.364863    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528188.363280    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528189.891727    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528192.443442    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 712.837969ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528194.008483    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528194.008614    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528194.009295    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528194.009419    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528194.015359    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528194.015389    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528194.015593    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528194.015629    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528194.984493    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+W0000 00:00:1796528196.475672    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796528199.043170    1846 vocab_utils.cc:467] Converted 262158 tokens into 278614 state FST in 719.801146ms
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=3, num_inputs=1, num_outputs=1, num_ops=1
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528200.580517    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528200.580623    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528200.581015    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528200.581125    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=<placeholder signature>, subgraph_index=0, num_tensors=5, num_inputs=3, num_outputs=1, num_ops=2
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+I0000 00:00:1796528200.588391    2141 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796528200.588425    2141 delegate_opencl.cc:706] options->kernel_batch_size: 0
+VERBOSE: Replacing 2 out of 2 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 ().
+I0000 00:00:1796528200.588640    2141 delegate_kernel.cc:362] Total 2 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796528200.588668    2141 delegate_kernel.cc:1022] Initializing OpenCL-based API from graph.
+W0000 00:00:1796528201.581848    1846 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006e461ee070, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006e461eebd0, name=LiteRT GPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006e46287740, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006e46288070, name=LiteRT GPU

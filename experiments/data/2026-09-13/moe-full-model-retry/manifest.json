@@ -1,0 +1,26 @@
+{
+  "files": {
+    "collector-at-run.py": "f21601fc0882cd58064b9fb371e09989a98e9c3b71b211c21a3d73673dfd3d59",
+    "stream-chinese-r1/report.json": "cc9fc6461fbe5316d0a31d55f99b38e694c4c2b9c9a7f7da48b8313e9e6baa53",
+    "stream-chinese-r1/resource-guard.json": "8f176101cafc7442778cc90189813d5670d6b7f3a6de4fc01cbd4f2792814cbc",
+    "stream-chinese-r1/stderr.log": "fd90529678a9d6bdbdace0c56b993eb3a70db892ceb645dd6f1bd69af8047c02",
+    "stream-chinese-r1/stdout.log": "61a9c6ff66e4bd98ee555d3d7e2185a28d79f53e132cb2bc748777f350fd61d2",
+    "stream-chinese-r1/worker.json": "736fbcc263010774fb3d89bb656a154a9cb8d0e4b3e461f5116081b654af9947",
+    "stream-ram-r2/report.json": "f1420bb077db93f2356a85be70b61da29a217988dfcaf6e8b96edb375280b8dc",
+    "stream-ram-r2/resource-guard.json": "e9fd30aba1325672a94e37f914cf3b0b8a06a0911d039bd0c9f1ee208876a5f1",
+    "stream-ram-r2/stderr.log": "2e5768394bf66a7dd5687c22a5ecc2709f6adeafb9ee1cb5fd2336e212aef1b6",
+    "stream-ram-r2/stdout.log": "e72069a3d60164c568d25db46aaddb012009eee9ada736b7690d2544fb2e0311",
+    "stream-ram-r2/worker.json": "ac0d655bd9808722c266a2f1c019f122a651b1fed460ee3a97e91215682b52fe",
+    "stream-ram-r3/report.json": "ffcfe21da1790805a2c90b1604299800ec9896b448572851e77db83e636191d0",
+    "stream-ram-r3/resource-guard.json": "6c5d1fee77095228e5fa2bb0d0fdbaf032897525ebcfe16226bb06f3deaafb3b",
+    "stream-ram-r3/stderr.log": "91b5a2fd4be62b0805b7d436308d40994a363b4c5bb80cb57fdd5d5a6c84bfc2",
+    "stream-ram-r3/stdout.log": "7d44a22aae9d18ffc46c1ee3fd59265139f0ea13a81c9ffff0872284837f5445",
+    "stream-ram-r3/worker.json": "761209f13bd5842aa91fdab2a0a536c9d1acd8f26a35bc7cea619b21cc648cf9",
+    "stream-ram-r4/report.json": "a9abe874e556e2a061ec6b71a1acf14b6601a9082a25bf6cc31d9b54321a885e",
+    "stream-ram-r4/resource-guard.json": "20af91decdc57a933281ce8f5c5e109abf105c448a97fc199a5af08be75b28c5",
+    "stream-ram-r4/stderr.log": "f92abaf4e900cd805a480dd7213dda1e33a3772fc3f9dcd98b007b15fa04f0c0",
+    "stream-ram-r4/stdout.log": "776ba2f19adbe3d149cfabd568606c38819491ff971ad041bf5201cba2533971",
+    "stream-ram-r4/worker.json": "a1aca17cba11778f90970a0dc9336ff4f8aad920d3e2fac91ee677efbc5f3aff",
+    "summary.json": "91305addc6e093baefbfbdbe5160c7b2c7df1c504497bcb7e4217b22690b11b7"
+  }
+}

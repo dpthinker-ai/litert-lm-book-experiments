@@ -1,0 +1,3 @@
+Using cached model: '/Users/dpthinker/.litert-lm/cache/huggingface/litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm'
+Using backend for vision from config for model 'gemma-4-E2B-it.litertlm': gpu
+The ocean is a vast, mysterious expanse of saltwater that covers most of the Earth's surface.

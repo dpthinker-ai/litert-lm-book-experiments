@@ -1,0 +1,1908 @@
+{
+ "package": "gemma-4-E2B-it_qualcomm_sm8750.litertlm",
+ "sha256": "41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e",
+ "tflite": "2.18.0",
+ "sections": [
+  {
+   "index": 1,
+   "model_type": "tf_lite_aux",
+   "bytes": 475504,
+   "signatures": [
+    {
+     "signature": "decode_cache_update",
+     "ops": {
+      "DYNAMIC_UPDATE_SLICE": 30,
+      "RESHAPE": 3,
+      "CONCATENATION": 2
+     },
+     "inputs": [
+      {
+       "name": "kv_cache_v_3",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_2",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_8",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "input_pos",
+       "shape": [
+        1
+       ],
+       "type": "INT32"
+      },
+      {
+       "name": "kv_cache_k_10",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_10",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_7",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_2",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_11",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_6",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_4",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_7",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_9",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_3",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_0",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_1",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_12",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_12",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_11",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_5",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_9",
+       "shape": [
+        1,
+        1,
+        1,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_6",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_7",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_13",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_5",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_3",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_10",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_13",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_14",
+       "shape": [
+        1,
+        1,
+        512,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_12",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_14",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_4",
+       "shape": [
+        1,
+        1,
+        1,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_13",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_7",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_1",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_8",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_9",
+       "shape": [
+        1,
+        1,
+        512,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_0",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_13",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_0",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_2",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_3",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_5",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_11",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_4",
+       "shape": [
+        1,
+        1,
+        512,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_8",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_9",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_2",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_1",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_8",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_4",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_14",
+       "shape": [
+        1,
+        1,
+        1,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_0",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_6",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_10",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_11",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_5",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_6",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_1",
+       "shape": [
+        1,
+        1,
+        1,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_12",
+       "shape": [
+        1,
+        1,
+        256,
+        1
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_14",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "kv_cache_v_3",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_2",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_8",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_10",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_6",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_4",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_9",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_3",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_0",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_12",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_11",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_5",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_6",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_7",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_10",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_12",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_14",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_13",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_7",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_1",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_13",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_0",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_9",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_2",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_1",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_8",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_4",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_11",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_5",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_14",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      }
+     ]
+    },
+    {
+     "signature": "decode_mask",
+     "ops": {
+      "CUSTOM:DISPATCH_OP": 1
+     }
+    },
+    {
+     "signature": "decode_rope",
+     "ops": {
+      "MUL": 4,
+      "CONCATENATION": 4,
+      "ADD": 4,
+      "RESHAPE": 3,
+      "COS": 2,
+      "SIN": 2,
+      "CAST": 1
+     }
+    },
+    {
+     "signature": "prefill_cache_update_128",
+     "ops": {
+      "DYNAMIC_UPDATE_SLICE": 30,
+      "RESHAPE": 3,
+      "CONCATENATION": 2,
+      "SLICE": 1
+     },
+     "inputs": [
+      {
+       "name": "kv_cache_v_3",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_2",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_8",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "input_pos",
+       "shape": [
+        128
+       ],
+       "type": "INT32"
+      },
+      {
+       "name": "kv_cache_k_10",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_10",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_7",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_2",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_11",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_6",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_4",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_7",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_9",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_3",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_0",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_1",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_12",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_12",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_11",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_5",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_9",
+       "shape": [
+        1,
+        1,
+        128,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_6",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_7",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_13",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_5",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_3",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_10",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_13",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_14",
+       "shape": [
+        1,
+        1,
+        512,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_12",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_14",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_4",
+       "shape": [
+        1,
+        1,
+        128,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_13",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_7",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_1",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_8",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_9",
+       "shape": [
+        1,
+        1,
+        512,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_0",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_13",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_0",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_2",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_3",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_5",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_11",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_4",
+       "shape": [
+        1,
+        1,
+        512,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_8",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_9",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_2",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_1",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_8",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_4",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_14",
+       "shape": [
+        1,
+        1,
+        128,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_0",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_6",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_10",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_11",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_5",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_6",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_v_1",
+       "shape": [
+        1,
+        1,
+        128,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_slice_k_12",
+       "shape": [
+        1,
+        1,
+        256,
+        128
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_14",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "kv_cache_v_3",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_2",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_8",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_10",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_6",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_4",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_9",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_3",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_0",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_12",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_11",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_5",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_6",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_7",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_10",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_12",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_14",
+       "shape": [
+        1,
+        1,
+        512,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_13",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_7",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_1",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_13",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_0",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_9",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_2",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_1",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_8",
+       "shape": [
+        1,
+        1,
+        4096,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_4",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_11",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_k_5",
+       "shape": [
+        1,
+        1,
+        256,
+        4096
+       ],
+       "type": "INT8"
+      },
+      {
+       "name": "kv_cache_v_14",
+       "shape": [
+        1,
+        1,
+        4096,
+        512
+       ],
+       "type": "INT8"
+      }
+     ]
+    },
+    {
+     "signature": "prefill_mask_128",
+     "ops": {
+      "CUSTOM:DISPATCH_OP": 1
+     }
+    },
+    {
+     "signature": "prefill_rope_128",
+     "ops": {
+      "MUL": 4,
+      "CONCATENATION": 4,
+      "ADD": 4,
+      "RESHAPE": 3,
+      "COS": 2,
+      "SIN": 2,
+      "CAST": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "model_type": "tf_lite_prefill_decode",
+   "bytes": 1182084464,
+   "signatures": [
+    {
+     "signature": "decode",
+     "ops": {
+      "CUSTOM:DISPATCH_OP": 1
+     }
+    },
+    {
+     "signature": "prefill_128",
+     "ops": {
+      "CUSTOM:DISPATCH_OP": 1
+     }
+    }
+   ]
+  }
+ ]
+}

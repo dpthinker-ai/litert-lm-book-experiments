@@ -1,0 +1,453 @@
+{
+  "litert_lm_version": "0.20.0",
+  "started_utc": "2026-12-05T17:52:33.762659+00:00",
+  "model": "/Users/dpthinker/workspace/litert-lm-book/tmp/bench-v0.20.0-26b/model.litertlm",
+  "cases": {
+    "short_ctx128_out32": [
+      {
+        "proc": 0,
+        "ok": true,
+        "data": {
+          "init_s": 10.6073,
+          "requests": [
+            {
+              "req_idx": 1,
+              "wall_s": 3.8959,
+              "first_text_s": 3.6757,
+              "ttft_s": 3.6711587625,
+              "prefill_tokens": 23,
+              "prefill_tps": 6.285235319551952,
+              "decode_tokens": 20,
+              "decode_tps": 84.82474677162315,
+              "init_s": 10.565909584,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 2,
+              "wall_s": 0.343,
+              "first_text_s": 0.1238,
+              "ttft_s": 0.12133842225,
+              "prefill_tokens": 23,
+              "prefill_tps": 209.66454939200426,
+              "decode_tokens": 20,
+              "decode_tps": 85.91521993490848,
+              "init_s": 10.565909584,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 3,
+              "wall_s": 0.3482,
+              "first_text_s": 0.1247,
+              "ttft_s": 0.1227303225,
+              "prefill_tokens": 23,
+              "prefill_tps": 207.42358551183412,
+              "decode_tokens": 20,
+              "decode_tps": 84.41586408424581,
+              "init_s": 10.565909584,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            }
+          ],
+          "memory": {}
+        }
+      },
+      {
+        "proc": 1,
+        "ok": true,
+        "data": {
+          "init_s": 13.9338,
+          "requests": [
+            {
+              "req_idx": 1,
+              "wall_s": 3.5273,
+              "first_text_s": 3.3045,
+              "ttft_s": 3.300095416,
+              "prefill_tokens": 23,
+              "prefill_tps": 6.994758253766157,
+              "decode_tokens": 20,
+              "decode_tps": 83.90053591467316,
+              "init_s": 13.920698208,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 2,
+              "wall_s": 0.3475,
+              "first_text_s": 0.1243,
+              "ttft_s": 0.1224528085,
+              "prefill_tokens": 23,
+              "prefill_tps": 207.8874448926538,
+              "decode_tokens": 20,
+              "decode_tps": 84.6308891895862,
+              "init_s": 13.920698208,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 3,
+              "wall_s": 0.3447,
+              "first_text_s": 0.1251,
+              "ttft_s": 0.12240572324999999,
+              "prefill_tokens": 23,
+              "prefill_tps": 207.71190597059024,
+              "decode_tokens": 20,
+              "decode_tps": 85.64994119596224,
+              "init_s": 13.920698208,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            }
+          ],
+          "memory": {}
+        }
+      },
+      {
+        "proc": 2,
+        "ok": true,
+        "data": {
+          "init_s": 14.38,
+          "requests": [
+            {
+              "req_idx": 1,
+              "wall_s": 3.5784,
+              "first_text_s": 3.3554,
+              "ttft_s": 3.3523905564999996,
+              "prefill_tokens": 23,
+              "prefill_tps": 6.885126662630789,
+              "decode_tokens": 20,
+              "decode_tps": 84.3418182945602,
+              "init_s": 14.3666285,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 2,
+              "wall_s": 0.3476,
+              "first_text_s": 0.1251,
+              "ttft_s": 0.12260143074999999,
+              "prefill_tokens": 23,
+              "prefill_tps": 207.61620552083446,
+              "decode_tokens": 20,
+              "decode_tps": 84.60166778905584,
+              "init_s": 14.3666285,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 3,
+              "wall_s": 0.3481,
+              "first_text_s": 0.1251,
+              "ttft_s": 0.12317074375,
+              "prefill_tokens": 23,
+              "prefill_tps": 206.55219484158343,
+              "decode_tokens": 20,
+              "decode_tps": 84.61136150785907,
+              "init_s": 14.3666285,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            }
+          ],
+          "memory": {}
+        }
+      }
+    ],
+    "short_ctx4096_out32": [
+      {
+        "proc": 0,
+        "ok": true,
+        "data": {
+          "init_s": 15.6402,
+          "requests": [
+            {
+              "req_idx": 1,
+              "wall_s": 2.8201,
+              "first_text_s": 2.5867,
+              "ttft_s": 2.58276120275,
+              "prefill_tokens": 23,
+              "prefill_tps": 8.948307521764562,
+              "decode_tokens": 20,
+              "decode_tps": 80.36812620206858,
+              "init_s": 15.62595525,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 2,
+              "wall_s": 0.3591,
+              "first_text_s": 0.1275,
+              "ttft_s": 0.12437877424999999,
+              "prefill_tokens": 23,
+              "prefill_tps": 205.23063100004578,
+              "decode_tokens": 20,
+              "decode_tps": 81.23652849570672,
+              "init_s": 15.62595525,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            },
+            {
+              "req_idx": 3,
+              "wall_s": 0.3568,
+              "first_text_s": 0.126,
+              "ttft_s": 0.12365370625,
+              "prefill_tokens": 23,
+              "prefill_tps": 206.40969407615395,
+              "decode_tokens": 20,
+              "decode_tps": 81.80072015309005,
+              "init_s": 15.62595525,
+              "text_preview": "RAM stores the temporary data and instructions that your computer is actively using for running applications and tasks."
+            }
+          ],
+          "memory": {
+            "start": {
+              "footprint_mib": 17.0,
+              "rss_mib": 26.5
+            },
+            "engine": {
+              "footprint_mib": 3001.0,
+              "rss_mib": 2095.4
+            },
+            "after_req_1": {
+              "footprint_mib": 3085.0,
+              "rss_mib": 2070.5
+            },
+            "after_req_2": {
+              "footprint_mib": 3086.0,
+              "rss_mib": 2071.6
+            },
+            "after_req_3": {
+              "footprint_mib": 3086.0,
+              "rss_mib": 2059.9
+            },
+            "after_close": {
+              "footprint_mib": 1416.0,
+              "rss_mib": 814.6
+            }
+          }
+        }
+      }
+    ],
+    "long_ctx4096_out128": [
+      {
+        "proc": 0,
+        "ok": true,
+        "data": {
+          "init_s": 11.5524,
+          "requests": [
+            {
+              "req_idx": 1,
+              "wall_s": 4.1608,
+              "first_text_s": 2.4851,
+              "ttft_s": 2.44253879475,
+              "prefill_tokens": 58,
+              "prefill_tps": 23.877970806813476,
+              "decode_tokens": 128,
+              "decode_tps": 73.95536244988693,
+              "init_s": 11.54015525,
+              "text_preview": "# Understanding the Memory Hierarchy: A Technical Comparison of RAM and SSD\n\nIn the architecture of a modern computing system, the management of data is not a single-step process but a complex hierarc"
+            },
+            {
+              "req_idx": 2,
+              "wall_s": 1.7804,
+              "first_text_s": 0.1444,
+              "ttft_s": 0.14204670875,
+              "prefill_tokens": 58,
+              "prefill_tps": 449.0845546852392,
+              "decode_tokens": 128,
+              "decode_tps": 77.54893269494809,
+              "init_s": 11.54015525,
+              "text_preview": "# Understanding the Memory Hierarchy: A Technical Comparison of RAM and SSD\n\nIn the architecture of a modern computing system, the management of data is not a single-step process but a complex hierarc"
+            },
+            {
+              "req_idx": 3,
+              "wall_s": 1.7677,
+              "first_text_s": 0.1401,
+              "ttft_s": 0.1386609655,
+              "prefill_tokens": 58,
+              "prefill_tps": 460.9109746479097,
+              "decode_tokens": 128,
+              "decode_tps": 77.9835603636233,
+              "init_s": 11.54015525,
+              "text_preview": "# Understanding the Memory Hierarchy: A Technical Comparison of RAM and SSD\n\nIn the architecture of a modern computing system, the management of data is not a single-step process but a complex hierarc"
+            }
+          ],
+          "memory": {}
+        }
+      }
+    ],
+    "long_ctx4096_out256": [
+      {
+        "proc": 0,
+        "ok": true,
+        "data": {
+          "init_s": 11.4617,
+          "requests": [
+            {
+              "req_idx": 1,
+              "wall_s": 5.7825,
+              "first_text_s": 2.4856,
+              "ttft_s": 2.43753356475,
+              "prefill_tokens": 58,
+              "prefill_tps": 23.923248441123906,
+              "decode_tokens": 256,
+              "decode_tps": 76.25643176272514,
+              "init_s": 11.449936666,
+              "text_preview": "# Understanding the Memory Hierarchy: A Technical Comparison of RAM and SSD\n\nIn the architecture of a modern computing system, the management of data is not a single-step process but a complex hierarc"
+            },
+            {
+              "req_idx": 2,
+              "wall_s": 3.4291,
+              "first_text_s": 0.1408,
+              "ttft_s": 0.13884560299999998,
+              "prefill_tokens": 58,
+              "prefill_tps": 460.5180232263853,
+              "decode_tokens": 256,
+              "decode_tps": 77.51650637773703,
+              "init_s": 11.449936666,
+              "text_preview": "# Understanding the Memory Hierarchy: A Technical Comparison of RAM and SSD\n\nIn the architecture of a modern computing system, the management of data is not a single-step process but a complex hierarc"
+            },
+            {
+              "req_idx": 3,
+              "wall_s": 3.4293,
+              "first_text_s": 0.141,
+              "ttft_s": 0.13957547025,
+              "prefill_tokens": 58,
+              "prefill_tps": 457.8588889008879,
+              "decode_tokens": 256,
+              "decode_tps": 77.52607236109706,
+              "init_s": 11.449936666,
+              "text_preview": "# Understanding the Memory Hierarchy: A Technical Comparison of RAM and SSD\n\nIn the architecture of a modern computing system, the management of data is not a single-step process but a complex hierarc"
+            }
+          ],
+          "memory": {}
+        }
+      }
+    ],
+    "bench_p128_d32_k4096": [
+      {
+        "proc": 0,
+        "ok": true,
+        "data": [
+          {
+            "init_s": 12.557691667,
+            "ttft_s": 2.6436302037500004,
+            "prefill_tokens": 128,
+            "prefill_tps": 48.89364676530724,
+            "decode_tokens": 32,
+            "decode_tps": 38.905717935431895
+          },
+          {
+            "init_s": 12.557691667,
+            "ttft_s": 0.16460882825,
+            "prefill_tokens": 128,
+            "prefill_tps": 841.8717157589579,
+            "decode_tokens": 32,
+            "decode_tps": 79.57562992951445
+          }
+        ]
+      },
+      {
+        "proc": 1,
+        "ok": true,
+        "data": [
+          {
+            "init_s": 12.980362667,
+            "ttft_s": 2.7023708625,
+            "prefill_tokens": 128,
+            "prefill_tps": 47.83528367327011,
+            "decode_tokens": 32,
+            "decode_tps": 37.70486188499358
+          },
+          {
+            "init_s": 12.980362667,
+            "ttft_s": 0.16467526575000002,
+            "prefill_tokens": 128,
+            "prefill_tps": 841.0730562496124,
+            "decode_tokens": 32,
+            "decode_tps": 80.07223175900575
+          }
+        ]
+      },
+      {
+        "proc": 2,
+        "ok": true,
+        "data": [
+          {
+            "init_s": 12.431944583,
+            "ttft_s": 2.74705303275,
+            "prefill_tokens": 128,
+            "prefill_tps": 47.13215922843524,
+            "decode_tokens": 32,
+            "decode_tps": 31.963953993370044
+          },
+          {
+            "init_s": 12.431944583,
+            "ttft_s": 0.16404663725000002,
+            "prefill_tokens": 128,
+            "prefill_tps": 845.0787952128874,
+            "decode_tokens": 32,
+            "decode_tps": 79.48195983427347
+          }
+        ]
+      }
+    ],
+    "bench_p1024_d128_k4096": [
+      {
+        "proc": 0,
+        "ok": true,
+        "data": [
+          {
+            "init_s": 12.569487916,
+            "ttft_s": 2.6815312700000002,
+            "prefill_tokens": 1024,
+            "prefill_tps": 384.2534932783396,
+            "decode_tokens": 128,
+            "decode_tps": 60.15467388953361
+          },
+          {
+            "init_s": 12.569487916,
+            "ttft_s": 0.53807330625,
+            "prefill_tokens": 1024,
+            "prefill_tps": 1951.240582470238,
+            "decode_tokens": 128,
+            "decode_tps": 75.30702691050658
+          }
+        ]
+      },
+      {
+        "proc": 1,
+        "ok": true,
+        "data": [
+          {
+            "init_s": 12.155871083,
+            "ttft_s": 2.6602697964999997,
+            "prefill_tokens": 1024,
+            "prefill_tps": 387.30152771507437,
+            "decode_tokens": 128,
+            "decode_tps": 61.218379680411104
+          },
+          {
+            "init_s": 12.155871083,
+            "ttft_s": 0.5360062120000001,
+            "prefill_tokens": 1024,
+            "prefill_tps": 1958.9130423866025,
+            "decode_tokens": 128,
+            "decode_tps": 75.37307466708924
+          }
+        ]
+      },
+      {
+        "proc": 2,
+        "ok": true,
+        "data": [
+          {
+            "init_s": 12.631751291,
+            "ttft_s": 2.51069522375,
+            "prefill_tokens": 1024,
+            "prefill_tps": 410.3176386566742,
+            "decode_tokens": 128,
+            "decode_tps": 66.36720914288404
+          },
+          {
+            "init_s": 12.631751291,
+            "ttft_s": 0.5365358455,
+            "prefill_tokens": 1024,
+            "prefill_tps": 1956.84572330555,
+            "decode_tokens": 128,
+            "decode_tps": 75.50178085401656
+          }
+        ]
+      }
+    ]
+  },
+  "finished_utc": "2026-12-05T17:56:18.909993+00:00"
+}

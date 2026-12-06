@@ -1,0 +1,28 @@
+{
+ "context_build": "v2.44.0.260225143659",
+ "context_blob_size": 1182035968,
+ "graphs": {
+  "qnn_partition_0": {
+   "signature": "decode",
+   "inputs": 38,
+   "outputs": 31,
+   "constSize": 888902912,
+   "sharedWeightsSize": 282742784,
+   "ioTensorSize": 38354944,
+   "opDataSize": 12999936,
+   "spillFillBufferSize": 7340032,
+   "constants_read_per_call": 1171645696
+  },
+  "qnn_partition_1": {
+   "signature": "prefill_128",
+   "inputs": 36,
+   "outputs": 30,
+   "constSize": 604160,
+   "sharedWeightsSize": 282742784,
+   "ioTensorSize": 41385984,
+   "opDataSize": 6772992,
+   "spillFillBufferSize": 16515072,
+   "constants_read_per_call": 283346944
+  }
+ }
+}

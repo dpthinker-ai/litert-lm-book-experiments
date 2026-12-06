@@ -1,0 +1,289 @@
+INFO: Loaded OpenCL library with dlopen.
+Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.
+
+## Python Function
+
+I will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).
+
+### 1. Iterative Approach (Recommended)
+
+```python
+def fibonacci_iterative(n):
+    """
+    Computes the nth Fibonacci number using an iterative approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # Initialize the first two numbers
+        a, b = 0, 1
+        # Loop from the 2nd position up to n
+        for _ in range(2, n + 1):
+            # Calculate the next number
+            next_fib = a + b
+            # Update a and b for the next iteration
+            a = b
+            b = next_fib
+        return b
+
+# Example Usage:
+print(f"Fibonacci(0): {fibonacci_iterative(0)}")  # Output: 0
+print(f"Fibonacci(1): {fibonacci_iterative(1)}")  # Output: 1
+print(f"Fibonacci(6): {fibonacci_iterative(6)}")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)
+print(f"Fibonacci(10): {fibonacci_iterative(10)}") # Output: 55
+```
+
+### 2. Recursive Approach (For conceptual understanding)
+
+```python
+def fibonacci_recursive(n):
+    """
+    Computes the nth Fibonacci number using a recursive approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # The definition: F(n) = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+# Example Usage:
+print(f"\nFibonacci(6) Recursive: {fibonacci_recursive(6)}") # Output: 8
+```
+
+---
+
+## Explanation of the Iterative Approach (Recommended)
+
+The iterative method is generally preferred for calculating Fibonacci numbers because it is much more efficient, especially for larger values of $n$.
+
+### 1. What is the Fibonacci Sequence?
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1.
+
+*   $F(0) = 0$
+*   $F(1) = 1$
+*   $F(2) = F(1) + F(0) = 1 + 0 = 1$
+*   $F(3) = F(2) + F(1) = 1 + 1 = 2$
+*   $F(4) = F(3) + F(2) = 2 + 1 = 3$
+*   $F(5) = F(4) + F(3) = 3 + 2 = 5$
+*   $F(6) = F(5) + F(4) = 5 + 3 = 8$
+*   ... and so on.
+
+### 2. How the Iterative Code Works
+
+The core idea of the iterative approach is to **avoid recalculating the same values repeatedly** by only keeping track of the two most recent numbers needed to find the next one.
+
+**Initialization:**
+```python
+a, b = 0, 1
+```
+We start by setting two variables:
+*   `a` holds the value of the current Fibonacci number at position $i-2$ (initially $F(0) = 0$).
+*   `b` holds the value of the current Fibonacci number at position $i-1$ (initially $F(1) = 1$).
+
+**The Loop:**
+```python
+for _ in range(2, n + 1):
+    next_fib = a + b
+    a = b
+    b = next_fib
+```
+The loop runs from the 2nd position up to the desired position $n$. In each iteration:
+1.  **Calculate the Next Number:** `next_fib = a + b`. This calculates the Fibonacci number for the current iteration ($F(i) = F(i-2) + F(i-1)$).
+2.  **Shift the Window:** We update the variables to prepare for the *next* step:
+    *   The old second number (`b`) becomes the new first number (`a`).
+    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).
+
+**Example Walkthrough (Calculating $F(5)$):**
+
+| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($a+b$) | New `a` | New `b` |
+| :-------: | :----------------: | :----------------: | :----------------: | :-----: | :-----: |
+| **Start** | 0 ($F(0)$)         | 1 ($F(1)$)         | -                  | -       | -       |
+| **1**     | 0                  | 1                  | 1                  | 1       | 1       |
+| **2**     | 1                  | 1                  | 2                  | 1       | 2       |
+| **3**     | 1                  | 2                  | 3                  | 2       | 3       |
+| **4**     | 2                  | 3                  | 5                  | 3       | 5       |
+
+When the loop finishes, `b` holds the final calculated value, which is $F(5) = 5$.
+
+### 3. Time and Space Complexity
+
+*   **Time Complexity: $O(n)$**
+    The function performs a single loop that runs $n-1$ times. This is very efficient because the time taken grows linearly with the input size $n$.
+*   **Space Complexity: $O(1)$**
+    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. This is constant space complexity, making it extremely memory efficient.
+
+### Why the Recursive Approach is Inefficient
+
+The recursive approach directly translates the mathematical definition: $F(n) = F(n-1) + F(n-2)$. However, this leads to **redundant calculations**.
+
+To calculate $F(5)$:
+*   $F(5)$ calls $F(4)$ and $F(3)$.
+*   $F(4)$ calls $F(3)$ and $F(2)$.
+*   $F(3)$ is calculated twice (once by $F(5)$ and once by $F(4)$).
+
+This overlapping subproblem structure causes the time complexity to be exponential, $O(2^n)$, which becomes prohibitively slow for $n$ values greater than about 40 or 50. The iterative approach solves this inefficiency by ensuring every Fibonacci number is calculated only once.
+Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.
+
+## Python Function
+
+I will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).
+
+### 1. Iterative Approach (Recommended)
+
+```python
+def fibonacci_iterative(n):
+    """
+    Computes the nth Fibonacci number using an iterative approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # Initialize the first two numbers
+        a, b = 0, 1
+        # Loop from the 2nd position up to n
+        for _ in range(2, n + 1):
+            # Calculate the next number
+            next_fib = a + b
+            # Update a and b for the next iteration
+            a = b
+            b = next_fib
+        return b
+
+# Example Usage:
+print(f"Fibonacci(0): {fibonacci_iterative(0)}")  # Output: 0
+print(f"Fibonacci(1): {fibonacci_iterative(1)}")  # Output: 1
+print(f"Fibonacci(6): {fibonacci_iterative(6)}")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)
+print(f"Fibonacci(10): {fibonacci_iterative(10)}") # Output: 55
+```
+
+### 2. Recursive Approach (For conceptual understanding)
+
+```python
+def fibonacci_recursive(n):
+    """
+    Computes the nth Fibonacci number using a recursive approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # The definition: F(n) = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+# Example Usage:
+print(f"\nFibonacci(6) Recursive: {fibonacci_recursive(6)}") # Output: 8
+```
+
+---
+
+## Explanation of the Iterative Approach (Recommended)
+
+The iterative method is generally preferred for calculating Fibonacci numbers because it is much more efficient, especially for larger values of $n$.
+
+### 1. What is the Fibonacci Sequence?
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1.
+
+*   $F(0) = 0$
+*   $F(1) = 1$
+*   $F(2) = F(1) + F(0) = 1 + 0 = 1$
+*   $F(3) = F(2) + F(1) = 1 + 1 = 2$
+*   $F(4) = F(3) + F(2) = 2 + 1 = 3$
+*   $F(5) = F(4) + F(3) = 3 + 2 = 5$
+*   $F(6) = F(5) + F(4) = 5 + 3 = 8$
+*   ... and so on.
+
+### 2. How the Iterative Code Works
+
+The core idea of the iterative approach is to **avoid recalculating the same values repeatedly** by only keeping track of the two most recent numbers needed to find the next one.
+
+**Initialization:**
+```python
+a, b = 0, 1
+```
+We start by setting two variables:
+*   `a` holds the value of the current Fibonacci number at position $i-2$ (initially $F(0) = 0$).
+*   `b` holds the value of the current Fibonacci number at position $i-1$ (initially $F(1) = 1$).
+
+**The Loop:**
+```python
+for _ in range(2, n + 1):
+    next_fib = a + b
+    a = b
+    b = next_fib
+```
+The loop runs from the 2nd position up to the desired position $n$. In each iteration:
+1.  **Calculate the Next Number:** `next_fib = a + b`. This calculates the Fibonacci number for the current iteration ($F(i) = F(i-2) + F(i-1)$).
+2.  **Shift the Window:** We update the variables to prepare for the *next* step:
+    *   The old second number (`b`) becomes the new first number (`a`).
+    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).
+
+**Example Walkthrough (Calculating $F(5)$):**
+
+| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($a+b$) | New `a` | New `b` |
+| :-------: | :----------------: | :----------------: | :----------------: | :-----: | :-----: |
+| **Start** | 0 ($F(0)$)         | 1 ($F(1)$)         | -                  | -       | -       |
+| **1**     | 0                  | 1                  | 1                  | 1       | 1       |
+| **2**     | 1                  | 1                  | 2                  | 1       | 2       |
+| **3**     | 1                  | 2                  | 3                  | 2       | 3       |
+| **4**     | 2                  | 3                  | 5                  | 3       | 5       |
+
+When the loop finishes, `b` holds the final calculated value, which is $F(5) = 5$.
+
+### 3. Time and Space Complexity
+
+*   **Time Complexity: $O(n)$**
+    The function performs a single loop that runs $n-1$ times. This is very efficient because the time taken grows linearly with the input size $n$.
+*   **Space Complexity: $O(1)$**
+    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. This is constant space complexity, making it extremely memory efficient.
+
+### Why the Recursive Approach is Inefficient
+
+The recursive approach directly translates the mathematical definition: $F(n) = F(n-1) + F(n-2)$. However, this leads to **redundant calculations**.
+
+To calculate $F(5)$:
+*   $F(5)$ calls $F(4)$ and $F(3)$.
+*   $F(4)$ calls $F(3)$ and $F(2)$.
+*   $F(3)$ is calculated twice (once by $F(5)$ and once by $F(4)$).
+
+This overlapping subproblem structure causes the time complexity to be exponential, $O(2^n)$, which becomes prohibitively slow for $n$ values greater than about 40 or 50. The iterative approach solves this inefficiency by ensuring every Fibonacci number is calculated only once.

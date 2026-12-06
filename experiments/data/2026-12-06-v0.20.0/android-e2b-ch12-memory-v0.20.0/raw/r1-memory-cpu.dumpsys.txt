@@ -1,0 +1,27 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 11508115 Realtime: 11508115
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   826348   826348        0        0   826348        0        0        0
+  Dalvik Heap        0        0        0        0        0        0        0        0
+        Stack      120      120        0        0      120                           
+    Other dev        4        4        0        0      388                           
+     .so mmap    19197     6552    10920        0    33824                           
+   Other mmap   934201     2192   932008        0   934724                           
+      Unknown     2228     2228        0        0     2228                           
+        TOTAL  1782098   837444   942928        0  1797632        0        0        0
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:        0                              0
+         Native Heap:   826348                         826348
+                Code:    17472                          33824
+               Stack:      120                            120
+            Graphics:        0                              0
+       Private Other:   936432
+              System:     1726
+             Unknown:                                  937340
+ 
+           TOTAL PSS:  1782098            TOTAL RSS:  1797632      TOTAL SWAP (KB):        0

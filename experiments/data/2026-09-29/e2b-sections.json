@@ -1,0 +1,310 @@
+{
+ "packages": [
+  {
+   "path": "tmp/e2b/gemma-4-E2B-it.litertlm",
+   "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
+   "bytes": 2588147712,
+   "sections": [
+    {
+     "index": 0,
+     "type": "LlmMetadataProto",
+     "begin": 16384,
+     "bytes": 12192,
+     "items": {},
+     "signatures": null
+    },
+    {
+     "index": 1,
+     "type": "SP_Tokenizer",
+     "begin": 32768,
+     "bytes": 4689013,
+     "items": {},
+     "signatures": null
+    },
+    {
+     "index": 2,
+     "type": "TFLiteModel",
+     "begin": 4734976,
+     "bytes": 103811720,
+     "items": {
+      "model_type": "tf_lite_embedder"
+     },
+     "signatures": [
+      "embedder"
+     ]
+    },
+    {
+     "index": 3,
+     "type": "TFLiteModel",
+     "begin": 108560384,
+     "bytes": 1284518392,
+     "items": {
+      "model_type": "tf_lite_per_layer_embedder"
+     },
+     "signatures": [
+      "per_layer_embedder"
+     ]
+    },
+    {
+     "index": 4,
+     "type": "TFLiteModel",
+     "begin": 1393082368,
+     "bytes": 94052280,
+     "items": {
+      "model_type": "tf_lite_audio_encoder_hw",
+      "backend_constraint": "cpu"
+     },
+     "signatures": [
+      "serving_default"
+     ]
+    },
+    {
+     "index": 5,
+     "type": "TFLiteModel",
+     "begin": 1487142912,
+     "bytes": 9441244,
+     "items": {
+      "model_type": "tf_lite_audio_adapter",
+      "backend_constraint": "cpu"
+     },
+     "signatures": [
+      "audio_adapter"
+     ]
+    },
+    {
+     "index": 6,
+     "type": "TFLiteModel",
+     "begin": 1496596480,
+     "bytes": 6772,
+     "items": {
+      "model_type": "tf_lite_end_of_audio"
+     },
+     "signatures": [
+      "eoa"
+     ]
+    },
+    {
+     "index": 7,
+     "type": "TFLiteModel",
+     "begin": 1496612864,
+     "bytes": 224137936,
+     "items": {
+      "model_type": "tf_lite_vision_encoder",
+      "prefer_activation_type": "fp16"
+     },
+     "signatures": [
+      "vision_140",
+      "vision_280",
+      "vision_70"
+     ]
+    },
+    {
+     "index": 8,
+     "type": "TFLiteModel",
+     "begin": 1720762368,
+     "bytes": 4742928,
+     "items": {
+      "model_type": "tf_lite_vision_adapter",
+      "backend_constraint": "cpu"
+     },
+     "signatures": [
+      "vision_adapter_140",
+      "vision_adapter_280",
+      "vision_adapter_70"
+     ]
+    },
+    {
+     "index": 9,
+     "type": "TFLiteModel",
+     "begin": 1725513728,
+     "bytes": 6772,
+     "items": {
+      "model_type": "tf_lite_end_of_vision"
+     },
+     "signatures": [
+      "eoi"
+     ]
+    },
+    {
+     "index": 10,
+     "type": "TFLiteModel",
+     "begin": 1725530112,
+     "bytes": 818275184,
+     "items": {
+      "model_type": "tf_lite_prefill_decode",
+      "prefer_activation_type": "fp16"
+     },
+     "signatures": [
+      "decode",
+      "prefill_1024",
+      "prefill_128",
+      "verify"
+     ]
+    },
+    {
+     "index": 11,
+     "type": "TFLiteModel",
+     "begin": 2543812608,
+     "bytes": 44325712,
+     "items": {
+      "model_type": "tf_lite_mtp_drafter"
+     },
+     "signatures": [
+      "mtp_drafter"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "tmp/e2b/gemma-4-E2B-it_qualcomm_sm8750.litertlm",
+   "sha256": "41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e",
+   "bytes": 3016294400,
+   "sections": [
+    {
+     "index": 0,
+     "type": "TFLiteModel",
+     "begin": 16384,
+     "bytes": 106959512,
+     "items": {
+      "model_type": "tf_lite_embedder"
+     },
+     "signatures": [
+      "decode_embedder",
+      "prefill_embedder_128"
+     ]
+    },
+    {
+     "index": 1,
+     "type": "TFLiteModel",
+     "begin": 106987520,
+     "bytes": 475504,
+     "items": {
+      "model_type": "tf_lite_aux"
+     },
+     "signatures": [
+      "decode_cache_update",
+      "decode_mask",
+      "decode_rope",
+      "prefill_cache_update_128",
+      "prefill_mask_128",
+      "prefill_rope_128"
+     ]
+    },
+    {
+     "index": 2,
+     "type": "TFLiteModel",
+     "begin": 107479040,
+     "bytes": 1394630752,
+     "items": {
+      "model_type": "tf_lite_per_layer_embedder"
+     },
+     "signatures": [
+      "decode_per_layer_embedder",
+      "prefill_per_layer_embedder_128"
+     ]
+    },
+    {
+     "index": 3,
+     "type": "TFLiteModel",
+     "begin": 1502117888,
+     "bytes": 1182084464,
+     "items": {
+      "model_type": "tf_lite_prefill_decode"
+     },
+     "signatures": [
+      "decode",
+      "prefill_128"
+     ]
+    },
+    {
+     "index": 4,
+     "type": "TFLiteModel",
+     "begin": 2684207104,
+     "bytes": 219090120,
+     "items": {
+      "model_type": "tf_lite_vision_encoder"
+     },
+     "signatures": [
+      "vision_280"
+     ]
+    },
+    {
+     "index": 5,
+     "type": "TFLiteModel",
+     "begin": 2903310336,
+     "bytes": 4727112,
+     "items": {
+      "model_type": "tf_lite_vision_adapter"
+     },
+     "signatures": [
+      "vision_adapter_280"
+     ]
+    },
+    {
+     "index": 6,
+     "type": "TFLiteModel",
+     "begin": 2908045312,
+     "bytes": 6772,
+     "items": {
+      "model_type": "tf_lite_end_of_vision"
+     },
+     "signatures": [
+      "eoi"
+     ]
+    },
+    {
+     "index": 7,
+     "type": "TFLiteModel",
+     "begin": 2908061696,
+     "bytes": 94028072,
+     "items": {
+      "model_type": "tf_lite_audio_encoder_hw"
+     },
+     "signatures": [
+      "serving_default"
+     ]
+    },
+    {
+     "index": 8,
+     "type": "TFLiteModel",
+     "begin": 3002105856,
+     "bytes": 9441248,
+     "items": {
+      "model_type": "tf_lite_audio_adapter"
+     },
+     "signatures": [
+      "audio_adapter"
+     ]
+    },
+    {
+     "index": 9,
+     "type": "TFLiteModel",
+     "begin": 3011559424,
+     "bytes": 6772,
+     "items": {
+      "model_type": "tf_lite_end_of_audio"
+     },
+     "signatures": [
+      "eoa"
+     ]
+    },
+    {
+     "index": 10,
+     "type": "LlmMetadataProto",
+     "begin": 3011575808,
+     "bytes": 12192,
+     "items": {},
+     "signatures": null
+    },
+    {
+     "index": 11,
+     "type": "SP_Tokenizer",
+     "begin": 3011592192,
+     "bytes": 4689013,
+     "items": {},
+     "signatures": null
+    }
+   ]
+  }
+ ]
+}

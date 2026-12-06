@@ -1,0 +1,106 @@
+{
+ "runner": {
+  "path": "tmp/v020-scripts/mac_callback_qos_v020.py",
+  "sha256": "0dc499867f4242b228473705a47fcf7aaca64939cc3f983271f25477f3412260"
+ },
+ "started_utc": "2026-12-06T03:22:02.765033+00:00",
+ "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+ "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t83%; charging; 0:59 remaining present: true",
+ "main_thread": {
+  "qos": {
+   "value": 33,
+   "name": "USER_INTERACTIVE"
+  },
+  "sleep_5ms": {
+   "n": 40,
+   "median_ms": 6.267,
+   "p10_ms": 5.856,
+   "p90_ms": 6.275
+  },
+  "sleep_20ms": {
+   "n": 40,
+   "median_ms": 24.513,
+   "p10_ms": 20.647,
+   "p90_ms": 25.027
+  }
+ },
+ "taskpolicy": {
+  "l0_t0": {
+   "qos": {
+    "value": 33,
+    "name": "USER_INTERACTIVE"
+   },
+   "sleep_5ms": {
+    "n": 40,
+    "median_ms": 6.268,
+    "p10_ms": 6.015,
+    "p90_ms": 6.278
+   },
+   "sleep_20ms": {
+    "n": 40,
+    "median_ms": 24.104,
+    "p10_ms": 20.784,
+    "p90_ms": 25.032
+   }
+  },
+  "l5": {
+   "qos": {
+    "value": 33,
+    "name": "USER_INTERACTIVE"
+   },
+   "sleep_5ms": {
+    "n": 40,
+    "median_ms": 6.267,
+    "p10_ms": 5.606,
+    "p90_ms": 6.277
+   },
+   "sleep_20ms": {
+    "n": 40,
+    "median_ms": 24.989,
+    "p10_ms": 21.578,
+    "p90_ms": 25.038
+   }
+  }
+ },
+ "python_thread": {
+  "qos": {
+   "value": 21,
+   "name": "DEFAULT"
+  },
+  "sleep_5ms": {
+   "n": 40,
+   "median_ms": 6.262,
+   "p10_ms": 5.457,
+   "p90_ms": 6.269
+  },
+  "sleep_20ms": {
+   "n": 40,
+   "median_ms": 24.796,
+   "p10_ms": 21.186,
+   "p90_ms": 25.037
+  }
+ },
+ "decode_callback": {
+  "sleep_5ms": {
+   "n": 128,
+   "median_ms": 6.274,
+   "p10_ms": 6.261,
+   "p90_ms": 6.28
+  },
+  "qos": {
+   "value": 21,
+   "name": "DEFAULT"
+  },
+  "native_thread_ids": [
+   747228
+  ],
+  "sleep_20ms": {
+   "n": 128,
+   "median_ms": 25.022,
+   "p10_ms": 20.928,
+   "p90_ms": 25.031
+  },
+  "main_thread_native_id": 747122
+ },
+ "finished_utc": "2026-12-06T03:22:21.166905+00:00"
+}

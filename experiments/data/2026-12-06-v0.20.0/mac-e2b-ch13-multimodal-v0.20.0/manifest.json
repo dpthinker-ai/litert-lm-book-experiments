@@ -1,0 +1,712 @@
+{
+  "runner": {
+    "path": "experiments/ch13_mac_multimodal.py",
+    "sha256": "a9aadead021fdfa3de3d3ec79199cf5deac8636ebb64ddeccb4297bb1cd5d5d5"
+  },
+  "started_utc": "2026-12-05T17:36:29.487375+00:00",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "power": "Now drawing from 'AC Power'",
+  "model": {
+    "path": "/Users/dpthinker/workspace/litert-lm-book/tmp/bench-v0.20.0-e2b/model.litertlm",
+    "bytes": 2588147712
+  },
+  "fixtures_sha256": {
+    "shapes.png": "c0af586fb432d47af1e8e08f6401705b58688eeeaea9d1ac4deb1d5036a3d370",
+    "speech.wav": "5c3410efc13d1b111d823f405a22e24541d01183d33a759bee3c4778071d3c67"
+  },
+  "cases": {
+    "text": 0,
+    "image70": 70,
+    "image140": 140,
+    "image280": 280,
+    "audio": 0
+  },
+  "runs": [
+    {
+      "case": "text",
+      "repeat": 0,
+      "result": {
+        "engine_s": 0.256,
+        "requests": [
+          {
+            "wall_s": 0.2337,
+            "ttft_s": 0.0530164325,
+            "prefill_tokens": 34,
+            "prefill_tps": 758.131805361789,
+            "decode_tokens": 23,
+            "decode_tps": 122.40876543410211,
+            "init_s": 0.244031208,
+            "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+          },
+          {
+            "wall_s": 0.2188,
+            "ttft_s": 0.0435774255,
+            "prefill_tokens": 34,
+            "prefill_tps": 953.9608665612166,
+            "decode_tokens": 23,
+            "decode_tps": 125.99932046923003,
+            "init_s": 0.244031208,
+            "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+          }
+        ]
+      },
+      "resize": [],
+      "errors": []
+    },
+    {
+      "case": "image70",
+      "repeat": 0,
+      "result": {
+        "engine_s": 0.262,
+        "requests": [
+          {
+            "wall_s": 0.2812,
+            "ttft_s": 0.04849361425,
+            "prefill_tokens": 100,
+            "prefill_tps": 2472.1521943910625,
+            "decode_tokens": 22,
+            "decode_tps": 124.331249055577,
+            "init_s": 0.249092458,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.259,
+            "ttft_s": 0.043887709999999996,
+            "prefill_tokens": 100,
+            "prefill_tps": 2769.8816914282547,
+            "decode_tokens": 22,
+            "decode_tps": 128.4507453427482,
+            "init_s": 0.249092458,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          432,
+          336,
+          567,
+          630
+        ],
+        [
+          640,
+          480,
+          432,
+          336,
+          567,
+          630
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "image140",
+      "repeat": 0,
+      "result": {
+        "engine_s": 0.236,
+        "requests": [
+          {
+            "wall_s": 0.3637,
+            "ttft_s": 0.0826111805,
+            "prefill_tokens": 167,
+            "prefill_tps": 2242.5827548958164,
+            "decode_tokens": 22,
+            "decode_tps": 122.79775140572028,
+            "init_s": 0.2240255,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.3512,
+            "ttft_s": 0.07846019875,
+            "prefill_tokens": 167,
+            "prefill_tps": 2367.5014353863494,
+            "decode_tokens": 22,
+            "decode_tps": 126.23554836076684,
+            "init_s": 0.2240255,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          624,
+          480,
+          1170,
+          1260
+        ],
+        [
+          640,
+          480,
+          624,
+          480,
+          1170,
+          1260
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "image280",
+      "repeat": 0,
+      "result": {
+        "engine_s": 0.266,
+        "requests": [
+          {
+            "wall_s": 0.5472,
+            "ttft_s": 0.116458318,
+            "prefill_tokens": 303,
+            "prefill_tps": 2797.9098782147394,
+            "decode_tokens": 22,
+            "decode_tps": 122.50108232490349,
+            "init_s": 0.253270458,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.5252,
+            "ttft_s": 0.11369165075,
+            "prefill_tokens": 303,
+            "prefill_tps": 2864.7561119666198,
+            "decode_tokens": 22,
+            "decode_tps": 126.20709485116012,
+            "init_s": 0.253270458,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          912,
+          672,
+          2394,
+          2520
+        ],
+        [
+          640,
+          480,
+          912,
+          672,
+          2394,
+          2520
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "audio",
+      "repeat": 0,
+      "result": {
+        "engine_s": 0.263,
+        "requests": [
+          {
+            "wall_s": 0.3743,
+            "ttft_s": 0.0841996285,
+            "prefill_tokens": 144,
+            "prefill_tps": 1890.3095381868782,
+            "decode_tokens": 24,
+            "decode_tps": 124.66296588030721,
+            "init_s": 0.250659167,
+            "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+          },
+          {
+            "wall_s": 0.3516,
+            "ttft_s": 0.0779070225,
+            "prefill_tokens": 144,
+            "prefill_tps": 2052.9855613810605,
+            "decode_tokens": 24,
+            "decode_tps": 128.77847999132806,
+            "init_s": 0.250659167,
+            "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+          }
+        ]
+      },
+      "resize": [],
+      "errors": []
+    },
+    {
+      "case": "text",
+      "repeat": 1,
+      "result": {
+        "engine_s": 0.264,
+        "requests": [
+          {
+            "wall_s": 0.2298,
+            "ttft_s": 0.04887840625,
+            "prefill_tokens": 34,
+            "prefill_tps": 834.9662448932912,
+            "decode_tokens": 23,
+            "decode_tps": 122.57609633312968,
+            "init_s": 0.250909583,
+            "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+          },
+          {
+            "wall_s": 0.2192,
+            "ttft_s": 0.04394273325,
+            "prefill_tokens": 34,
+            "prefill_tps": 944.3963589298356,
+            "decode_tokens": 23,
+            "decode_tps": 125.93030396087653,
+            "init_s": 0.250909583,
+            "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+          }
+        ]
+      },
+      "resize": [],
+      "errors": []
+    },
+    {
+      "case": "image70",
+      "repeat": 1,
+      "result": {
+        "engine_s": 0.264,
+        "requests": [
+          {
+            "wall_s": 0.2794,
+            "ttft_s": 0.047759244,
+            "prefill_tokens": 100,
+            "prefill_tps": 2514.848103300303,
+            "decode_tokens": 22,
+            "decode_tps": 125.07174427931221,
+            "init_s": 0.25148175,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.259,
+            "ttft_s": 0.04387458325,
+            "prefill_tokens": 100,
+            "prefill_tps": 2770.898637064233,
+            "decode_tokens": 22,
+            "decode_tps": 128.44871442483674,
+            "init_s": 0.25148175,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          432,
+          336,
+          567,
+          630
+        ],
+        [
+          640,
+          480,
+          432,
+          336,
+          567,
+          630
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "image140",
+      "repeat": 1,
+      "result": {
+        "engine_s": 0.26,
+        "requests": [
+          {
+            "wall_s": 0.3649,
+            "ttft_s": 0.082321555,
+            "prefill_tokens": 167,
+            "prefill_tps": 2253.0676021331396,
+            "decode_tokens": 22,
+            "decode_tps": 121.94544603073975,
+            "init_s": 0.247921667,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.3518,
+            "ttft_s": 0.0784170055,
+            "prefill_tokens": 167,
+            "prefill_tps": 2369.647231184274,
+            "decode_tokens": 22,
+            "decode_tps": 125.906833235684,
+            "init_s": 0.247921667,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          624,
+          480,
+          1170,
+          1260
+        ],
+        [
+          640,
+          480,
+          624,
+          480,
+          1170,
+          1260
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "image280",
+      "repeat": 1,
+      "result": {
+        "engine_s": 0.242,
+        "requests": [
+          {
+            "wall_s": 0.5488,
+            "ttft_s": 0.11821250775,
+            "prefill_tokens": 303,
+            "prefill_tps": 2754.9889576769324,
+            "decode_tokens": 22,
+            "decode_tps": 121.50349529657208,
+            "init_s": 0.230034333,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.5266,
+            "ttft_s": 0.11407614225,
+            "prefill_tokens": 303,
+            "prefill_tps": 2855.2907010098643,
+            "decode_tokens": 22,
+            "decode_tps": 125.66997232770058,
+            "init_s": 0.230034333,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          912,
+          672,
+          2394,
+          2520
+        ],
+        [
+          640,
+          480,
+          912,
+          672,
+          2394,
+          2520
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "audio",
+      "repeat": 1,
+      "result": {
+        "engine_s": 0.261,
+        "requests": [
+          {
+            "wall_s": 0.3716,
+            "ttft_s": 0.08371453975,
+            "prefill_tokens": 144,
+            "prefill_tps": 1903.018729536767,
+            "decode_tokens": 24,
+            "decode_tps": 124.29632806014621,
+            "init_s": 0.247959708,
+            "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+          },
+          {
+            "wall_s": 0.3557,
+            "ttft_s": 0.077799087,
+            "prefill_tokens": 144,
+            "prefill_tps": 2060.3609348870573,
+            "decode_tokens": 24,
+            "decode_tps": 126.44750584744635,
+            "init_s": 0.247959708,
+            "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+          }
+        ]
+      },
+      "resize": [],
+      "errors": []
+    },
+    {
+      "case": "text",
+      "repeat": 2,
+      "result": {
+        "engine_s": 0.261,
+        "requests": [
+          {
+            "wall_s": 0.2294,
+            "ttft_s": 0.04894598,
+            "prefill_tokens": 34,
+            "prefill_tps": 833.5223059149439,
+            "decode_tokens": 23,
+            "decode_tps": 122.62069731170435,
+            "init_s": 0.248601166,
+            "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+          },
+          {
+            "wall_s": 0.2188,
+            "ttft_s": 0.043829092,
+            "prefill_tokens": 34,
+            "prefill_tps": 947.0268551469225,
+            "decode_tokens": 23,
+            "decode_tps": 126.14700674159221,
+            "init_s": 0.248601166,
+            "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+          }
+        ]
+      },
+      "resize": [],
+      "errors": []
+    },
+    {
+      "case": "image70",
+      "repeat": 2,
+      "result": {
+        "engine_s": 0.263,
+        "requests": [
+          {
+            "wall_s": 0.2803,
+            "ttft_s": 0.04788245475,
+            "prefill_tokens": 100,
+            "prefill_tps": 2511.0144392872116,
+            "decode_tokens": 22,
+            "decode_tps": 124.1016150115976,
+            "init_s": 0.250807167,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.2616,
+            "ttft_s": 0.044438699,
+            "prefill_tokens": 100,
+            "prefill_tps": 2737.04207643836,
+            "decode_tokens": 22,
+            "decode_tps": 126.53571362961839,
+            "init_s": 0.250807167,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          432,
+          336,
+          567,
+          630
+        ],
+        [
+          640,
+          480,
+          432,
+          336,
+          567,
+          630
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "image140",
+      "repeat": 2,
+      "result": {
+        "engine_s": 0.262,
+        "requests": [
+          {
+            "wall_s": 0.3649,
+            "ttft_s": 0.0826974355,
+            "prefill_tokens": 167,
+            "prefill_tps": 2241.813855617791,
+            "decode_tokens": 22,
+            "decode_tps": 121.88900274368267,
+            "init_s": 0.250107,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.3519,
+            "ttft_s": 0.07862298275,
+            "prefill_tokens": 167,
+            "prefill_tps": 2362.335600185309,
+            "decode_tokens": 22,
+            "decode_tps": 126.0997004415639,
+            "init_s": 0.250107,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          624,
+          480,
+          1170,
+          1260
+        ],
+        [
+          640,
+          480,
+          624,
+          480,
+          1170,
+          1260
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "image280",
+      "repeat": 2,
+      "result": {
+        "engine_s": 0.237,
+        "requests": [
+          {
+            "wall_s": 0.5495,
+            "ttft_s": 0.11775626725,
+            "prefill_tokens": 303,
+            "prefill_tps": 2765.1272950533735,
+            "decode_tokens": 22,
+            "decode_tps": 122.29086884265962,
+            "init_s": 0.224235833,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          },
+          {
+            "wall_s": 0.5243,
+            "ttft_s": 0.1140469065,
+            "prefill_tokens": 303,
+            "prefill_tps": 2853.700763914033,
+            "decode_tokens": 22,
+            "decode_tps": 127.08110325251839,
+            "init_s": 0.224235833,
+            "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+          }
+        ]
+      },
+      "resize": [
+        [
+          640,
+          480,
+          912,
+          672,
+          2394,
+          2520
+        ],
+        [
+          640,
+          480,
+          912,
+          672,
+          2394,
+          2520
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "audio",
+      "repeat": 2,
+      "result": {
+        "engine_s": 0.266,
+        "requests": [
+          {
+            "wall_s": 0.3725,
+            "ttft_s": 0.08379423425,
+            "prefill_tokens": 144,
+            "prefill_tps": 1901.3101215056,
+            "decode_tokens": 24,
+            "decode_tps": 124.11591650877442,
+            "init_s": 0.253730458,
+            "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+          },
+          {
+            "wall_s": 0.357,
+            "ttft_s": 0.07852651699999999,
+            "prefill_tokens": 144,
+            "prefill_tps": 2039.1522037790503,
+            "decode_tokens": 24,
+            "decode_tps": 126.43928938232335,
+            "init_s": 0.253730458,
+            "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+          }
+        ]
+      },
+      "resize": [],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "text": {
+      "wall_s_median": 0.2188,
+      "ttft_s_median": 0.043829092,
+      "prefill_tokens_median": 34,
+      "prefill_tps_median": 947.0268551469225,
+      "decode_tokens_median": 23,
+      "decode_tps_median": 125.99932046923003,
+      "first_wall_s_median": 0.2298,
+      "texts": [
+        "The three colored shapes from left to right are a red circle, a blue square, and a green triangle."
+      ],
+      "valid_runs": 3
+    },
+    "image70": {
+      "wall_s_median": 0.259,
+      "ttft_s_median": 0.043887709999999996,
+      "prefill_tokens_median": 100,
+      "prefill_tps_median": 2769.8816914282547,
+      "decode_tokens_median": 22,
+      "decode_tps_median": 128.44871442483674,
+      "first_wall_s_median": 0.2803,
+      "texts": [
+        "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+      ],
+      "valid_runs": 3
+    },
+    "image140": {
+      "wall_s_median": 0.3518,
+      "ttft_s_median": 0.07846019875,
+      "prefill_tokens_median": 167,
+      "prefill_tps_median": 2367.5014353863494,
+      "decode_tokens_median": 22,
+      "decode_tps_median": 126.0997004415639,
+      "first_wall_s_median": 0.3649,
+      "texts": [
+        "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+      ],
+      "valid_runs": 3
+    },
+    "image280": {
+      "wall_s_median": 0.5252,
+      "ttft_s_median": 0.1140469065,
+      "prefill_tokens_median": 303,
+      "prefill_tps_median": 2855.2907010098643,
+      "decode_tokens_median": 22,
+      "decode_tps_median": 126.20709485116012,
+      "first_wall_s_median": 0.5488,
+      "texts": [
+        "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+      ],
+      "valid_runs": 3
+    },
+    "audio": {
+      "wall_s_median": 0.3557,
+      "ttft_s_median": 0.0779070225,
+      "prefill_tokens_median": 144,
+      "prefill_tps_median": 2052.9855613810605,
+      "decode_tokens_median": 24,
+      "decode_tps_median": 126.44750584744635,
+      "first_wall_s_median": 0.3725,
+      "texts": [
+        "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.\n"
+      ],
+      "valid_runs": 3
+    }
+  },
+  "finished_utc": "2026-12-05T17:36:47.635002+00:00"
+}

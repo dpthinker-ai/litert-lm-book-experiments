@@ -1,0 +1,766 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796492414.538060   25007 litert_lm_lib.cc:824] Choose backend: npu
+I0000 00:00:1796492414.538142   25007 litert_lm_lib.cc:1083] executor_settings: backend: NPU
+backend_config:
+enable_neon_for_npu_greedy_sampling: nullopt
+use_hw_masking_for_npu: nullopt
+use_hw_cache_update_for_npu: nullopt
+use_hw_ple_for_npu: nullopt
+enable_npu_debug_logging: true
+
+max_tokens: 0
+activation_data_type: Not set
+max_num_images: 4
+lora_rank: 0
+pad_token_id: -1
+cache_dir: 
+cache_file: Not set
+litert_dispatch_lib_dir: /data/local/tmp/litertlm-v020/npu
+model_assets: model_path: /data/local/tmp/litertlm/model-e2b-npu.litertlm
+fake_weights_mode: FAKE_WEIGHTS_NONE
+
+advanced_settings: prefill_batch_sizes: [3072]
+num_output_candidates: 1
+configure_magic_numbers: true
+allow_context_length_expansion: false
+verify_magic_numbers: false
+clear_kv_cache_before_prefill: true
+num_logits_to_print_after_decode: 0
+gpu_madvise_original_shared_tensors: true
+gpu_enable_metal_residency_set: false
+is_benchmark: true
+enable_profiling: false
+preferred_device_substr: 
+num_threads_to_upload: -1
+num_threads_to_compile: -1
+convert_weights_on_gpu: true
+wait_for_weights_conversion_complete_in_benchmark: true
+optimize_shader_compilation: true
+cache_compiled_shaders_only: false
+share_constant_tensors: true
+sampler_handles_input: true
+allow_src_quantized_fc_conv_ops: Not set
+hint_waiting_for_completion: Not set
+gpu_context_low_priority: Not set
+enable_speculative_decoding: false
+disable_delegate_clustering: false
+hint_kernel_batch_size: Not set
+error_on_invalid_sampled_token_id: false
+mtp_gating_config: Not set
+
+speculative_decoding_config: SpeculativeDecodingConfig{mode: Not set, lenience: Not set}
+
+I0000 00:00:1796492414.538200   25007 litert_lm_lib.cc:1090] vision_executor_settings: not set
+I0000 00:00:1796492414.538206   25007 litert_lm_lib.cc:1096] audio_executor_settings: not set
+I0000 00:00:1796492414.538215   25007 litert_lm_lib.cc:1119] Creating engine
+W0000 00:00:1796492414.540325   25008 litert_lm_loader.cc:441] Section not found: SP_Tokenizer (tf_lite_prefill_decode)
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007daadaecd0, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007daadafd70, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796492414.540611   25007 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+I0000 00:00:1796492414.540683   25007 llm_litert_npu_compiled_model_executor.cc:3082] Resolved NPU Settings:
+  enable_neon_for_npu_greedy_sampling: false
+  use_hw_masking_for_npu: false
+  use_hw_cache_update_for_npu: false
+  use_hw_ple_for_npu: false
+I0000 00:00:1796492414.540713   25007 llm_litert_npu_compiled_model_executor.cc:3102] Detected LLM model type case: 8
+I0000 00:00:1796492414.541249   25007 llm_litert_npu_compiled_model_executor.cc:3157] Logits quantization params from 'decode' signature: scale=0.233377 zero_point=-1
+I0000 00:00:1796492414.541327   25007 llm_litert_npu_compiled_model_executor.cc:3175] Detected NPU prefill size: 128 (signature "prefill_128").
+WARNING: [compiled_model.cc:1003] Compiler plugin path is provided in the environment, but the model is pre-compiled. Plugins won't be applied.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litertlm-v020/npu/libLiteRtDispatch_Qualcomm.so
+INFO: [common.h:190] 
+
++------------------------------------------+
+|              ::qnn::Options              |
++------------------------------------------+
+[GENERAL]
+  LogLevel                 : Off(0)
+  BackendType              : Htp(2)
+  Profiling                : Off(0)
+  QnnLibDir                :
+  DspSkelDir               :
+  UseInt64BiasAsInt32      : true
+  OpNameFormat             : Basic(0)
+  EnableWeightSharing      : false
+  EnableJustInTime         : false
+  GraphPriority            : Default(0)
+  GraphIOTensorMemType     : MemHandle(1)
+  CustomOpPackage          :
+    name                   :
+    interface_provider     :
+    compile_package_path   :
+    dispatch_package_path  :
+    target                 :
+    GraphTransform         :
+[HTP]
+  UseConvHMX               : true
+  UseFoldReLU              : true
+  HtpDlbc                  : false
+  HtpDlbcWeights           : false
+  HtpPPoint                : 0
+  HtpWeightSharingChannelTileSize : 0
+  HtpPerformanceMode       : Burst(2)
+  HtpPerfCtrlMode          : Manual(0)
+  HtpPdSession             : Unsigned(0)
+  VtcmSize                 : 0
+  HtpDeviceId              : 0
+  HtpContextInitAcceleration : false
+  NumHvxThreads            : 0
+  HtpFileReadMemoryBudgetMB : 16
+  OptimizationLevel        : HtpOptimizeForInferenceO3(2)
+[IR]
+  IrJsonDir                :
+  DlcDir                   :
+[SAVER]
+  SaverOutputDir           :
+[DSP]
+  DspPerformanceMode       : Default(0)
+  DspPerfCtrlMode          : Manual(0)
+  DspPdSession             : Unsigned(0)
+  DspEncoding              : Static(0)
+[GPU]
+  GpuPerformanceMode       : High(1)
+  GpuPrecision             : Fp16(2)
+[LPAI]
+  LpaiTarget               : Adsp(2)
+  LpaiFps                  : 1
+  LpaiFtrtRatio            : 10
+  LpaiClientPerfType       : Default(0)
+  LpaiCoreAffinityType     : Default(0)
+  LpaiCoreSelection        : 0
+[DEBUG]
+  DumpTensorIds            :
+  SchematicDir             :
+
+INFO: [qnn_manager.cc:568] Configuring ADSP_LIBRARY_PATH with dir: /data/local/tmp/litertlm-v020/npu
+INFO: [qnn_manager.cc:212] Loading qnn shared library from "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so"
+INFO: [qnn_manager.cc:212] Loading qnn shared library from "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so"
+INFO: [qnn_manager.cc:249] Loaded qnn shared library
+INFO: [compiled_model.cc:1293] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:248] Creating new QNN context for bytecode 0x7bc31e0d70 (size 1182060544)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 1 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:243] Reusing cached QNN context for bytecode 0x7bc31e0d70 (size 1182060544)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796492415.366669   25007 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+WARNING: [compiled_model.cc:1003] Compiler plugin path is provided in the environment, but the model is pre-compiled. Plugins won't be applied.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [compiled_model.cc:1293] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 1 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:248] Creating new QNN context for bytecode 0x7f33321170 (size 430080)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 4 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:243] Reusing cached QNN context for bytecode 0x7f33321170 (size 430080)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 18 out of 20 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 2 ().
+VERBOSE: Replacing 18 out of 20 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 5 ().
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_embedder).
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_embedder_128).
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_embedder).
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_embedder_128).
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoi_embedding with locked address
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoa_embedding with locked address
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_per_layer_embedder).
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_per_layer_embedder_128).
+I0000 00:00:1796492415.686601   25007 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796492415.688059   25007 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796492415.688152   25007 litert_lm_lib.cc:1430] Running single-turn conversation
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007daadb82e0, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007daadb7e80, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+I0000 00:00:1796492415.692146   25007 llm_litert_npu_compiled_model_executor.cc:1053] Prefill work group sizes: 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128
+I0000 00:00:1796492415.692175   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [105, 2364, 107, 6974, 496, 2822, 3925, 1003, 506, 12461, ...]
+I0000 00:00:1796492415.711962   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.727796   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.743546   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.759289   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.775090   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.790838   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.806529   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.822206   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.837866   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.853575   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.869296   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.885003   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.900739   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.916406   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.932090   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.947840   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.963616   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.979384   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492415.995117   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492416.010933   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492416.026874   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492416.042583   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492416.058272   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+W0000 00:00:1796492416.073980   25007 tasks.cc:736] Failed to get prefill profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796492416.074056   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3071: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.099090   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3072: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.124018   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3073: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.149303   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3074: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.174630   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3075: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.199725   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3076: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.224756   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3077: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.250133   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3078: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.274932   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3079: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.299831   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3080: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.324873   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3081: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.350397   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3082: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.375851   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3083: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.400851   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3084: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.425688   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3085: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.450625   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3086: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.475473   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3087: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.500480   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3088: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.525520   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3089: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.550384   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3090: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.575277   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3091: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.600139   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3092: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.624735   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3093: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.649640   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3094: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.674378   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3095: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.699182   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3096: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.723841   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3097: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.748877   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3098: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.773538   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3099: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.798906   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3100: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.823874   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3101: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.848939   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3102: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.873536   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3103: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.898453   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3104: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.923475   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3105: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.948528   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3106: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.974004   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3107: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492416.999769   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3108: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.024821   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3109: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.049602   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3110: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.074218   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3111: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.099206   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3112: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.124307   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3113: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.149616   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3114: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.174963   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3115: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.200395   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3116: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.225170   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3117: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.250029   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3118: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.274678   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3119: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.299137   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3120: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.324167   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3121: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.349147   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3122: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.374369   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3123: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.399132   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3124: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.424207   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3125: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.448903   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3126: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.473741   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3127: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.498270   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3128: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.523133   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3129: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.547784   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3130: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.572933   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3131: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.598085   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3132: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.623643   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3133: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.648953   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3134: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.673867   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3135: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.698830   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3136: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.723857   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3137: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.749097   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3138: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.774522   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3139: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.800040   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3140: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.825122   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3141: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.849997   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3142: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.875020   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3143: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.900190   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3144: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.925475   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3145: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.950885   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3146: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492417.976359   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3147: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.001279   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3148: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.026145   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3149: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.051118   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3150: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.076036   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3151: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.101126   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3152: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.126300   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3153: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.151639   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3154: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.176482   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3155: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.201378   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3156: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.226144   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3157: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.251150   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3158: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.276387   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3159: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.301713   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3160: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.326568   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3161: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.352139   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3162: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.377009   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3163: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.401733   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3164: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.426146   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3165: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.451195   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3166: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.476057   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3167: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.501108   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3168: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.526323   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3169: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.551608   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3170: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.576628   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3171: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.601886   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3172: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.626942   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3173: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.651978   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3174: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.677118   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3175: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.702350   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3176: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.727778   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3177: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.752946   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3178: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.777588   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3179: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.802624   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3180: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.827544   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3181: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.852558   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3182: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.877923   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3183: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.903532   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3184: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.928550   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3185: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.953355   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3186: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492418.978411   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3187: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.003293   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3188: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.028244   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3189: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.053421   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3190: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.078775   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3191: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.103717   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3192: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.128380   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3193: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.153161   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3194: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.177840   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3195: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.202333   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3196: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.227416   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3197: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.252314   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3198: Running Main Decode Signature (Non-Speculative)
+W0000 00:00:1796492419.277547   25007 tasks.cc:826] Failed to get decode profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796492419.277742   25007 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.16 ms
+    - Init Executor: 1144.55 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.92 ms
+    - Init Tokenizer: 99.35 ms
+    - Init Total: 1146.69 ms
+--------------------------------------------------
+  Time to first token: 0.41 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 3072 tokens in 381.832447ms duration.
+      Prefill Speed: 8045.41 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 128 tokens in 3.203510207s duration.
+      Decode Speed: 39.96 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796492419.278060   25007 llm_litert_npu_compiled_model_executor.cc:2575] Custom NPU execution latency stats:
+
+====== PREFILL STATS ======
+Total prefill latency [us]: 381825
+(e2e) Prefill num tokens: 3072
+(e2e) Prefill tokens per second: 8045.57
+(TransformerStackOnly) Prefill tokens per second: 10702
+------ Prefill breakdown ------
+Total prefill prepare input tensors latency [us]: 680 (0.178092%)
+Total prefill embedder inference latency [us]: 13234 (3.46599%)
+Total prefill embedder per layer inference latency [us]: 29128 (7.62863%)
+Total prefill rope inference latency [us]: 5909 (1.54757%)
+Total prefill mask inference latency [us]: 38670 (10.1277%)
+Total prefill llm inference latency [us]: 287048 (75.1779%)
+Total prefill cache update inference latency [us]: 6936 (1.81654%)
+
+====== DECODE STATS ======
+Total decode latency [us]: 3202827
+(e2e) Decode num tokens: 128
+(e2e) Decode tokens per second (avg): 39.9647
+(TransformerStackOnly) Decode tokens per second: 41.2447
+------ Decode breakdown ------
+Total decode prepare input tensors latency [us]: 191 (0.00596348%)
+Total decode embedder inference latency [us]: 1128 (0.0352189%)
+Total decode embedder per layer inference latency [us]: 2803 (0.0875164%)
+Total decode rope inference latency [us]: 1263 (0.0394339%)
+Total decode mask inference latency [us]: 23255 (0.726077%)
+Total decode llm inference latency [us]: 3103426 (96.8965%)
+Total decode cache update inference latency [us]: 16292 (0.508676%)
+Total decode sampling latency [us]: 48715 (1.521%)
+Total decode token queue latency [us]: 0 (0%)
+I0000 00:00:1796492419.308122   25007 litert_lm_lib.cc:612] Peak system ram usage: 483.875MB.
+I0000 00:00:1796492419.308153   25007 litert_lm_lib.cc:613] Memory usage: max resident set size/physical footprint = 495.488 MB, total non-mmapped heap size = 1.84467e+13 MB, in-use heap size = 1.84467e+13 MB, private footprint = 507.38 MB
+I0000 00:00:1796492419.308200   25007 litert_lm_lib.cc:615] Peak private footprint: 483.875MB.
+I0000 00:00:1796492419.308227   25007 litert_lm_lib.cc:589] Peak accelerator memory usage: 1357.51MB.
+I0000 00:00:1796492419.308245   25007 litert_lm_lib.cc:599] Peak accelerator memory usage breakdown: system=1357.51 MB
+I0000 00:00:1796492419.308277   25007 litert_lm_lib.cc:604]   -   848.00 MB  NSW:c1:g256<qnn...on0> (Inode 13889)
+I0000 00:00:1796492419.308294   25007 litert_lm_lib.cc:604]   -   270.00 MB  SW:c1 (Inode 13882)
+I0000 00:00:1796492419.308299   25007 litert_lm_lib.cc:604]   -    38.35 MB  system (Inode 13891)
+I0000 00:00:1796492419.308316   25007 litert_lm_lib.cc:604]   -    36.05 MB  system (Inode 13885)
+I0000 00:00:1796492419.308335   25007 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 13900)
+I0000 00:00:1796492419.308340   25007 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 13901)
+I0000 00:00:1796492419.308356   25007 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 13899)
+I0000 00:00:1796492419.308375   25007 litert_lm_lib.cc:604]   -    12.61 MB  system (Inode 13871)
+I0000 00:00:1796492419.308380   25007 litert_lm_lib.cc:604]   -     4.38 MB  system (Inode 13946)
+I0000 00:00:1796492419.308397   25007 litert_lm_lib.cc:604]   -     4.00 MB  system (Inode 13874)
+I0000 00:00:1796492419.308415   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13934)
+I0000 00:00:1796492419.308420   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13914)
+I0000 00:00:1796492419.308436   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13939)
+I0000 00:00:1796492419.308455   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13942)
+I0000 00:00:1796492419.308460   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13915)
+I0000 00:00:1796492419.308465   25007 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g256<qnn...on0> (Inode 14016)
+I0000 00:00:1796492419.308480   25007 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c1:g257<qnn...on1> (Inode 13895)
+I0000 00:00:1796492419.308498   25007 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g257<qnn...on1> (Inode 14022)
+I0000 00:00:1796492419.308503   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13926)
+I0000 00:00:1796492419.308520   25007 litert_lm_lib.cc:604]   -     1.13 MB  system (Inode 13892)
+I0000 00:00:1796492419.308563   25007 litert_lm_lib.cc:604]   -     1.04 MB  system (Inode 14019)
+I0000 00:00:1796492419.308579   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13916)
+I0000 00:00:1796492419.308630   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13905)
+I0000 00:00:1796492419.308660   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13921)
+I0000 00:00:1796492419.308665   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13929)
+I0000 00:00:1796492419.308670   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13937)
+I0000 00:00:1796492419.308675   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13936)
+I0000 00:00:1796492419.308703   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13925)
+I0000 00:00:1796492419.308708   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13918)
+I0000 00:00:1796492419.308717   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13906)
+I0000 00:00:1796492419.308746   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13941)
+I0000 00:00:1796492419.308770   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13924)
+I0000 00:00:1796492419.308788   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13907)
+I0000 00:00:1796492419.308793   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13909)
+I0000 00:00:1796492419.308806   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13913)
+I0000 00:00:1796492419.308832   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13940)
+I0000 00:00:1796492419.308837   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13917)
+I0000 00:00:1796492419.308842   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13919)
+I0000 00:00:1796492419.308860   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13920)
+I0000 00:00:1796492419.308866   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13922)
+I0000 00:00:1796492419.308871   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13928)
+I0000 00:00:1796492419.308891   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13930)
+I0000 00:00:1796492419.308895   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13931)
+I0000 00:00:1796492419.308900   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13933)
+I0000 00:00:1796492419.308919   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13935)
+I0000 00:00:1796492419.310338   25007 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796492419.311590   25007 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796492419.311630   25007 litert_lm_lib.cc:1430] Running single-turn conversation
+I0000 00:00:1796492419.313407   25007 llm_litert_npu_compiled_model_executor.cc:1053] Prefill work group sizes: 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128
+I0000 00:00:1796492419.313430   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [105, 2364, 107, 6974, 496, 2822, 3925, 1003, 506, 12461, ...]
+I0000 00:00:1796492419.329640   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.345329   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.360989   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.376768   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.392410   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.408090   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.423782   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.439512   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.455220   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.470890   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.486606   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.502313   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.518004   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.533884   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.549692   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.565376   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.581078   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.596794   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.612515   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.628252   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.643991   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.659704   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+I0000 00:00:1796492419.675399   25007 llm_litert_npu_compiled_model_executor.cc:1723] Prefill tokens: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...]
+W0000 00:00:1796492419.691097   25007 tasks.cc:736] Failed to get prefill profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796492419.691155   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3071: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.716054   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3072: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.741200   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3073: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.766355   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3074: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.791439   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3075: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.816386   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3076: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.841244   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3077: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.866384   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3078: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.891154   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3079: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.916002   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3080: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.940535   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3081: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.965639   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3082: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492419.990492   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3083: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.015535   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3084: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.040139   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3085: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.064914   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3086: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.089459   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3087: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.114171   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3088: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.138578   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3089: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.163508   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3090: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.188463   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3091: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.215681   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3092: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.242462   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3093: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.269576   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3094: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.296836   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3095: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.323873   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3096: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.350853   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3097: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.378214   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3098: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.405261   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3099: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.432721   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3100: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.459555   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3101: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.486927   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3102: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.514321   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3103: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.548061   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3104: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.572947   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3105: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.598121   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3106: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.623135   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3107: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.648036   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3108: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.672788   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3109: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.697570   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3110: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.722317   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3111: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.747478   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3112: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.772331   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3113: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.797613   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3114: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.822515   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3115: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.847557   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3116: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.871959   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3117: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.896560   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3118: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.921315   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3119: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.946041   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3120: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.970943   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3121: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492420.996026   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3122: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.021179   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3123: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.046491   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3124: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.071520   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3125: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.096376   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3126: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.121225   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3127: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.146239   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3128: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.171166   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3129: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.196109   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3130: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.221057   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3131: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.246233   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3132: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.271241   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3133: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.295950   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3134: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.320847   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3135: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.345529   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3136: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.370602   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3137: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.395362   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3138: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.420383   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3139: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.445211   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3140: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.470643   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3141: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.495197   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3142: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.519982   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3143: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.544501   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3144: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.569365   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3145: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.594080   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3146: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.618875   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3147: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.643777   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3148: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.668608   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3149: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.694343   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3150: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.721690   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3151: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.748899   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3152: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.775252   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3153: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.802441   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3154: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.829639   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3155: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.857084   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3156: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.883319   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3157: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.910516   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3158: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.937859   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3159: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.964820   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3160: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492421.992327   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3161: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.019240   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3162: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.045900   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3163: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.072652   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3164: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.099517   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3165: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.126311   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3166: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.153682   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3167: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.180820   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3168: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.208132   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3169: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.235153   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3170: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.262394   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3171: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.289696   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3172: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.316522   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3173: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.343917   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3174: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.370980   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3175: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.398279   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3176: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.425739   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3177: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.452917   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3178: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.480201   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3179: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.507386   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3180: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.534495   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3181: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.561734   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3182: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.588562   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3183: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.616110   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3184: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.642961   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3185: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.670153   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3186: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.697119   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3187: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.724138   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3188: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.751387   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3189: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.778468   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3190: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.805479   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3191: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.832821   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3192: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.859777   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3193: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.887083   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3194: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.913565   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3195: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.940402   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3196: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.968079   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3197: Running Main Decode Signature (Non-Speculative)
+I0000 00:00:1796492422.995344   25007 llm_litert_npu_compiled_model_executor.cc:1192] Step 3198: Running Main Decode Signature (Non-Speculative)
+W0000 00:00:1796492423.021502   25007 tasks.cc:826] Failed to get decode profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796492423.021694   25007 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.07 ms
+    - Init Executor: 1144.55 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.92 ms
+    - Init Tokenizer: 99.35 ms
+    - Init Total: 1146.69 ms
+--------------------------------------------------
+  Time to first token: 0.40 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 3072 tokens in 377.69026ms duration.
+      Prefill Speed: 8133.65 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 128 tokens in 3.330355363s duration.
+      Decode Speed: 38.43 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796492423.021978   25007 llm_litert_npu_compiled_model_executor.cc:2575] Custom NPU execution latency stats:
+
+====== PREFILL STATS ======
+Total prefill latency [us]: 377685
+(e2e) Prefill num tokens: 3072
+(e2e) Prefill tokens per second: 8133.76
+(TransformerStackOnly) Prefill tokens per second: 10708.5
+------ Prefill breakdown ------
+Total prefill prepare input tensors latency [us]: 634 (0.167865%)
+Total prefill embedder inference latency [us]: 13131 (3.47671%)
+Total prefill embedder per layer inference latency [us]: 25359 (6.71433%)
+Total prefill rope inference latency [us]: 5791 (1.53329%)
+Total prefill mask inference latency [us]: 38838 (10.2832%)
+Total prefill llm inference latency [us]: 286876 (75.9564%)
+Total prefill cache update inference latency [us]: 6871 (1.81924%)
+
+====== DECODE STATS ======
+Total decode latency [us]: 3329624
+(e2e) Decode num tokens: 128
+(e2e) Decode tokens per second (avg): 38.4428
+(TransformerStackOnly) Decode tokens per second: 39.6272
+------ Decode breakdown ------
+Total decode prepare input tensors latency [us]: 145 (0.00435485%)
+Total decode embedder inference latency [us]: 1192 (0.0357998%)
+Total decode embedder per layer inference latency [us]: 2656 (0.0797688%)
+Total decode rope inference latency [us]: 1311 (0.0393738%)
+Total decode mask inference latency [us]: 24349 (0.731284%)
+Total decode llm inference latency [us]: 3230108 (97.0112%)
+Total decode cache update inference latency [us]: 16571 (0.497684%)
+Total decode sampling latency [us]: 48609 (1.45989%)
+Total decode token queue latency [us]: 4 (0.000120134%)
+I0000 00:00:1796492423.114888   25007 litert_lm_lib.cc:612] Peak system ram usage: 484MB.
+I0000 00:00:1796492423.114920   25007 litert_lm_lib.cc:613] Memory usage: max resident set size/physical footprint = 495.616 MB, total non-mmapped heap size = 1.84467e+13 MB, in-use heap size = 1.84467e+13 MB, private footprint = 507.511 MB
+I0000 00:00:1796492423.114954   25007 litert_lm_lib.cc:615] Peak private footprint: 484MB.
+I0000 00:00:1796492423.114985   25007 litert_lm_lib.cc:589] Peak accelerator memory usage: 1357.51MB.
+I0000 00:00:1796492423.115004   25007 litert_lm_lib.cc:599] Peak accelerator memory usage breakdown: system=1357.51 MB
+I0000 00:00:1796492423.115034   25007 litert_lm_lib.cc:604]   -   848.00 MB  NSW:c1:g256<qnn...on0> (Inode 13889)
+I0000 00:00:1796492423.115050   25007 litert_lm_lib.cc:604]   -   270.00 MB  SW:c1 (Inode 13882)
+I0000 00:00:1796492423.115055   25007 litert_lm_lib.cc:604]   -    38.35 MB  system (Inode 13891)
+I0000 00:00:1796492423.115059   25007 litert_lm_lib.cc:604]   -    36.05 MB  system (Inode 13885)
+I0000 00:00:1796492423.115078   25007 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 13900)
+I0000 00:00:1796492423.115101   25007 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 13901)
+I0000 00:00:1796492423.115106   25007 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 13899)
+I0000 00:00:1796492423.115123   25007 litert_lm_lib.cc:604]   -    12.61 MB  system (Inode 13871)
+I0000 00:00:1796492423.115142   25007 litert_lm_lib.cc:604]   -     4.38 MB  system (Inode 13946)
+I0000 00:00:1796492423.115147   25007 litert_lm_lib.cc:604]   -     4.00 MB  system (Inode 13874)
+I0000 00:00:1796492423.115164   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13934)
+I0000 00:00:1796492423.115182   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13914)
+I0000 00:00:1796492423.115187   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13939)
+I0000 00:00:1796492423.115204   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13942)
+I0000 00:00:1796492423.115228   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13915)
+I0000 00:00:1796492423.115246   25007 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g256<qnn...on0> (Inode 14016)
+I0000 00:00:1796492423.115251   25007 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c1:g257<qnn...on1> (Inode 13895)
+I0000 00:00:1796492423.115267   25007 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g257<qnn...on1> (Inode 14022)
+I0000 00:00:1796492423.115285   25007 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 13926)
+I0000 00:00:1796492423.115290   25007 litert_lm_lib.cc:604]   -     1.13 MB  system (Inode 13892)
+I0000 00:00:1796492423.115307   25007 litert_lm_lib.cc:604]   -     1.04 MB  system (Inode 14019)
+I0000 00:00:1796492423.115326   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13916)
+I0000 00:00:1796492423.115331   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13905)
+I0000 00:00:1796492423.115347   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13921)
+I0000 00:00:1796492423.115365   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13929)
+I0000 00:00:1796492423.115371   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13937)
+I0000 00:00:1796492423.115387   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13936)
+I0000 00:00:1796492423.115406   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13925)
+I0000 00:00:1796492423.115411   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13918)
+I0000 00:00:1796492423.115426   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13906)
+I0000 00:00:1796492423.115445   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13941)
+I0000 00:00:1796492423.115450   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13924)
+I0000 00:00:1796492423.115467   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13907)
+I0000 00:00:1796492423.115485   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13909)
+I0000 00:00:1796492423.115490   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13913)
+I0000 00:00:1796492423.115507   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13940)
+I0000 00:00:1796492423.115526   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13917)
+I0000 00:00:1796492423.115532   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13919)
+I0000 00:00:1796492423.115548   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13920)
+I0000 00:00:1796492423.115566   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13922)
+I0000 00:00:1796492423.115571   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13928)
+I0000 00:00:1796492423.115588   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13930)
+I0000 00:00:1796492423.115606   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13931)
+I0000 00:00:1796492423.115611   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13933)
+I0000 00:00:1796492423.115628   25007 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 13935)
+I0000 00:00:1796492423.115688   25007 litert_lm_lib.cc:769] Aggregated BenchmarkInfo (median of 2 iterations):
+  Init Phases (7):
+    - Init Conversation: 0.11 ms
+    - Init Executor: 1144.55 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.92 ms
+    - Init Session: 0.03 ms
+    - Init Tokenizer: 99.35 ms
+    - Init Total: 1146.69 ms
+--------------------------------------------------
+  Time to first token: 0.41 s
+--------------------------------------------------
+    Prefill Turn 1:
+      Prefill Speed: 8089.53 tokens/sec.
+    Decode Turn 1:
+      Decode Speed: 39.20 tokens/sec.
+--------------------------------------------------
+  Peak system ram usage: 483.94MB.
+  Peak private footprint: 483.94MB.
+  Peak accelerator memory usage: 1357.51 MB.
+  Peak accelerator memory usage breakdown: system=1357.51 MB
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007daadafd70, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007daadaecd0, name=NpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007daadb7e80, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007daadb82e0, name=LiteRT GPU

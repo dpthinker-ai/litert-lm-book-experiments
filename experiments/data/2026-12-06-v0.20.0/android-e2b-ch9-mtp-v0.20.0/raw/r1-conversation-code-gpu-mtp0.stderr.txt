@@ -1,0 +1,610 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796498196.123654   19315 litert_lm_lib.cc:824] Choose backend: gpu
+I0000 00:00:1796498196.127084   19315 litert_lm_lib.cc:1083] executor_settings: backend: GPU
+backend_config:
+max_top_k: 64
+
+max_tokens: 4096
+activation_data_type: Not set
+max_num_images: 4
+lora_rank: 0
+pad_token_id: -1
+cache_dir: 
+cache_file: Not set
+litert_dispatch_lib_dir: Not set
+model_assets: model_path: /data/local/tmp/litertlm-v020/model-e2b.litertlm
+fake_weights_mode: FAKE_WEIGHTS_NONE
+
+advanced_settings: prefill_batch_sizes: []
+num_output_candidates: 1
+configure_magic_numbers: true
+allow_context_length_expansion: false
+verify_magic_numbers: false
+clear_kv_cache_before_prefill: true
+num_logits_to_print_after_decode: 0
+gpu_madvise_original_shared_tensors: true
+gpu_enable_metal_residency_set: false
+is_benchmark: true
+enable_profiling: false
+preferred_device_substr: 
+num_threads_to_upload: -1
+num_threads_to_compile: -1
+convert_weights_on_gpu: true
+wait_for_weights_conversion_complete_in_benchmark: true
+optimize_shader_compilation: true
+cache_compiled_shaders_only: false
+share_constant_tensors: true
+sampler_handles_input: true
+allow_src_quantized_fc_conv_ops: Not set
+hint_waiting_for_completion: Not set
+gpu_context_low_priority: Not set
+enable_speculative_decoding: false
+disable_delegate_clustering: false
+hint_kernel_batch_size: Not set
+error_on_invalid_sampled_token_id: false
+mtp_gating_config: Not set
+
+speculative_decoding_config: SpeculativeDecodingConfig{mode: Not set, lenience: Not set}
+
+I0000 00:00:1796498196.127150   19315 litert_lm_lib.cc:1090] vision_executor_settings: not set
+I0000 00:00:1796498196.127157   19315 litert_lm_lib.cc:1096] audio_executor_settings: not set
+I0000 00:00:1796498196.127167   19315 litert_lm_lib.cc:1119] Creating engine
+W0000 00:00:1796498196.127621   19316 litert_lm_loader.cc:441] Section not found: SP_Tokenizer (tf_lite_prefill_decode)
+W0000 00:00:1796498196.181053   19315 magic_number_configs_helper.cc:350] Too many prefill batch sizes=1 for magic numbers of prefill lengths=0. 1 small prefill batch sizes won't be used.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000078ff212770, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000078ff211cf0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796498196.184057   19315 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=976, num_signatures=4
+INFO: [magic_number_utils.cc:109]   signature=decode, subgraph_index=0, num_tensors=2703, num_inputs=35, num_outputs=32, num_ops=2068
+INFO: [magic_number_utils.cc:109]   signature=prefill_1024, subgraph_index=1, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:109]   signature=prefill_128, subgraph_index=2, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:109]   signature=verify, subgraph_index=3, num_tensors=2887, num_inputs=35, num_outputs=32, num_ops=2243
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [magic_number_utils.cc:536] 439 tensors of signature decode have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:536] 271 tensors of signature prefill_1024 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:536] 270 tensors of signature prefill_128 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:536] 444 tensors of signature verify have been updated for magic number  32003 to target number 4096
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796498196.296042   19315 delegate_opencl.cc:704] options->hint_waiting_for_completion: false
+I0000 00:00:1796498196.296189   19315 delegate_opencl.cc:706] options->kernel_batch_size: 0
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+INFO: [gpu_environment.cc:297] Created OpenCL device from provided device id and platform id.
+INFO: [gpu_environment.cc:390] Reusing provided EGL environment.
+INFO: [gpu_environment.h:174] Created LiteRT GpuEnvironment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+VERBOSE: Replacing 2068 out of 2068 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (decode).
+I0000 00:00:1796498198.609160   19315 delegate_kernel.cc:362] Total 32 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796498198.609228   19315 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796498198.771178   19315 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+VERBOSE: Replacing 1107 out of 1107 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_1024).
+I0000 00:00:1796498198.915974   19315 delegate_kernel.cc:362] Total 31 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796498198.916033   19315 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796498199.114886   19315 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+VERBOSE: Replacing 1107 out of 1107 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_128).
+I0000 00:00:1796498199.192304   19315 delegate_kernel.cc:362] Total 31 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796498199.192367   19315 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796498199.310737   19315 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+VERBOSE: Replacing 2243 out of 2243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (verify).
+I0000 00:00:1796498199.358111   19315 delegate_kernel.cc:362] Total 32 external tensors are used for delegate inputs and outputs
+I0000 00:00:1796498199.358179   19315 delegate_kernel.cc:1017] Initializing OpenCL-based API from serialized data.
+I0000 00:00:1796498199.547060   19315 delegate_kernel.cc:904] Initialized InferenceContext from serialized data.
+W0000 00:00:1796498199.584412   19315 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=embedder, subgraph_index=0, num_tensors=16, num_inputs=1, num_outputs=1, num_ops=8
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=eoa, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoa_embedding with locked address
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=eoi, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoi_embedding with locked address
+INFO: [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:109]   signature=per_layer_embedder, subgraph_index=0, num_tensors=83, num_inputs=1, num_outputs=1, num_ops=42
+INFO: [magic_number_utils.cc:113] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000078ff2abdd0, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb4000078ff2ab2e0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+I0000 00:00:1796498199.836515   19315 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796498199.838167   19315 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796498199.838305   19315 litert_lm_lib.cc:1430] Running single-turn conversation
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_12`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_2`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_3`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_13`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_6`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_10`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_14`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_9`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_0`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_8`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_11`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_1`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_4`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_7`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_k_5`.
+
+WARNING: [compiled_model.cc:1839] Failed to get buffer requirements for tensor `kv_cache_v_12`.
+
+I0000 00:00:1796498200.592537   19315 llm_litert_compiled_model_executor.cc:1978] Sampler handles decode input: false (can_handle_input=true, decode_takes_tokens=false, speculative_decoding_off=true, local_mask_ok=true)
+I0000 00:00:1796498242.537769   19315 litert_lm_lib.cc:257] Captured model output: Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.
+
+## Python Function
+
+I will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).
+
+### 1. Iterative Approach (Recommended)
+
+```python
+def fibonacci_iterative(n):
+    """
+    Computes the nth Fibonacci number using an iterative approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # Initialize the first two numbers
+        a, b = 0, 1
+        # Loop from the 2nd position up to n
+        for _ in range(2, n + 1):
+            # Calculate the next number
+            next_fib = a + b
+            # Update a and b for the next iteration
+            a = b
+            b = next_fib
+        return b
+
+# Example Usage:
+print(f"Fibonacci(0): {fibonacci_iterative(0)}")  # Output: 0
+print(f"Fibonacci(1): {fibonacci_iterative(1)}")  # Output: 1
+print(f"Fibonacci(6): {fibonacci_iterative(6)}")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)
+print(f"Fibonacci(10): {fibonacci_iterative(10)}") # Output: 55
+```
+
+### 2. Recursive Approach (For conceptual understanding)
+
+```python
+def fibonacci_recursive(n):
+    """
+    Computes the nth Fibonacci number using a recursive approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # The definition: F(n) = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+# Example Usage:
+print(f"\nFibonacci(6) Recursive: {fibonacci_recursive(6)}") # Output: 8
+```
+
+---
+
+## Explanation of the Iterative Approach (Recommended)
+
+The iterative method is generally preferred for calculating Fibonacci numbers because it is much more efficient, especially for larger values of $n$.
+
+### 1. What is the Fibonacci Sequence?
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1.
+
+*   $F(0) = 0$
+*   $F(1) = 1$
+*   $F(2) = F(1) + F(0) = 1 + 0 = 1$
+*   $F(3) = F(2) + F(1) = 1 + 1 = 2$
+*   $F(4) = F(3) + F(2) = 2 + 1 = 3$
+*   $F(5) = F(4) + F(3) = 3 + 2 = 5$
+*   $F(6) = F(5) + F(4) = 5 + 3 = 8$
+*   ... and so on.
+
+### 2. How the Iterative Code Works
+
+The core idea of the iterative approach is to **avoid recalculating the same values repeatedly** by only keeping track of the two most recent numbers needed to find the next one.
+
+**Initialization:**
+```python
+a, b = 0, 1
+```
+We start by setting two variables:
+*   `a` holds the value of the current Fibonacci number at position $i-2$ (initially $F(0) = 0$).
+*   `b` holds the value of the current Fibonacci number at position $i-1$ (initially $F(1) = 1$).
+
+**The Loop:**
+```python
+for _ in range(2, n + 1):
+    next_fib = a + b
+    a = b
+    b = next_fib
+```
+The loop runs from the 2nd position up to the desired position $n$. In each iteration:
+1.  **Calculate the Next Number:** `next_fib = a + b`. This calculates the Fibonacci number for the current iteration ($F(i) = F(i-2) + F(i-1)$).
+2.  **Shift the Window:** We update the variables to prepare for the *next* step:
+    *   The old second number (`b`) becomes the new first number (`a`).
+    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).
+
+**Example Walkthrough (Calculating $F(5)$):**
+
+| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($a+b$) | New `a` | New `b` |
+| :-------: | :----------------: | :----------------: | :----------------: | :-----: | :-----: |
+| **Start** | 0 ($F(0)$)         | 1 ($F(1)$)         | -                  | -       | -       |
+| **1**     | 0                  | 1                  | 1                  | 1       | 1       |
+| **2**     | 1                  | 1                  | 2                  | 1       | 2       |
+| **3**     | 1                  | 2                  | 3                  | 2       | 3       |
+| **4**     | 2                  | 3                  | 5                  | 3       | 5       |
+
+When the loop finishes, `b` holds the final calculated value, which is $F(5) = 5$.
+
+### 3. Time and Space Complexity
+
+*   **Time Complexity: $O(n)$**
+    The function performs a single loop that runs $n-1$ times. This is very efficient because the time taken grows linearly with the input size $n$.
+*   **Space Complexity: $O(1)$**
+    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. This is constant space complexity, making it extremely memory efficient.
+
+### Why the Recursive Approach is Inefficient
+
+The recursive approach directly translates the mathematical definition: $F(n) = F(n-1) + F(n-2)$. However, this leads to **redundant calculations**.
+
+To calculate $F(5)$:
+*   $F(5)$ calls $F(4)$ and $F(3)$.
+*   $F(4)$ calls $F(3)$ and $F(2)$.
+*   $F(3)$ is calculated twice (once by $F(5)$ and once by $F(4)$).
+
+This overlapping subproblem structure causes the time complexity to be exponential, $O(2^n)$, which becomes prohibitively slow for $n$ values greater than about 40 or 50. The iterative approach solves this inefficiency by ensuring every Fibonacci number is calculated only once.
+I0000 00:00:1796498242.538203   19315 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.21 ms
+    - Init Executor: 3708.76 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 0.27 ms
+    - Init Tokenizer: 109.75 ms
+    - Init Total: 3709.31 ms
+--------------------------------------------------
+  Time to first token: 0.30 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 26 tokens in 270.950729ms duration.
+      Prefill Speed: 95.96 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 1752 tokens in 42.376386963s duration.
+      Decode Speed: 41.34 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796498242.619537   19315 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796498242.621159   19315 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796498242.621215   19315 litert_lm_lib.cc:1430] Running single-turn conversation
+I0000 00:00:1796498292.428250   19315 litert_lm_lib.cc:257] Captured model output: Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.
+
+## Python Function
+
+I will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).
+
+### 1. Iterative Approach (Recommended)
+
+```python
+def fibonacci_iterative(n):
+    """
+    Computes the nth Fibonacci number using an iterative approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # Initialize the first two numbers
+        a, b = 0, 1
+        # Loop from the 2nd position up to n
+        for _ in range(2, n + 1):
+            # Calculate the next number
+            next_fib = a + b
+            # Update a and b for the next iteration
+            a = b
+            b = next_fib
+        return b
+
+# Example Usage:
+print(f"Fibonacci(0): {fibonacci_iterative(0)}")  # Output: 0
+print(f"Fibonacci(1): {fibonacci_iterative(1)}")  # Output: 1
+print(f"Fibonacci(6): {fibonacci_iterative(6)}")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)
+print(f"Fibonacci(10): {fibonacci_iterative(10)}") # Output: 55
+```
+
+### 2. Recursive Approach (For conceptual understanding)
+
+```python
+def fibonacci_recursive(n):
+    """
+    Computes the nth Fibonacci number using a recursive approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # The definition: F(n) = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+# Example Usage:
+print(f"\nFibonacci(6) Recursive: {fibonacci_recursive(6)}") # Output: 8
+```
+
+---
+
+## Explanation of the Iterative Approach (Recommended)
+
+The iterative method is generally preferred for calculating Fibonacci numbers because it is much more efficient, especially for larger values of $n$.
+
+### 1. What is the Fibonacci Sequence?
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1.
+
+*   $F(0) = 0$
+*   $F(1) = 1$
+*   $F(2) = F(1) + F(0) = 1 + 0 = 1$
+*   $F(3) = F(2) + F(1) = 1 + 1 = 2$
+*   $F(4) = F(3) + F(2) = 2 + 1 = 3$
+*   $F(5) = F(4) + F(3) = 3 + 2 = 5$
+*   $F(6) = F(5) + F(4) = 5 + 3 = 8$
+*   ... and so on.
+
+### 2. How the Iterative Code Works
+
+The core idea of the iterative approach is to **avoid recalculating the same values repeatedly** by only keeping track of the two most recent numbers needed to find the next one.
+
+**Initialization:**
+```python
+a, b = 0, 1
+```
+We start by setting two variables:
+*   `a` holds the value of the current Fibonacci number at position $i-2$ (initially $F(0) = 0$).
+*   `b` holds the value of the current Fibonacci number at position $i-1$ (initially $F(1) = 1$).
+
+**The Loop:**
+```python
+for _ in range(2, n + 1):
+    next_fib = a + b
+    a = b
+    b = next_fib
+```
+The loop runs from the 2nd position up to the desired position $n$. In each iteration:
+1.  **Calculate the Next Number:** `next_fib = a + b`. This calculates the Fibonacci number for the current iteration ($F(i) = F(i-2) + F(i-1)$).
+2.  **Shift the Window:** We update the variables to prepare for the *next* step:
+    *   The old second number (`b`) becomes the new first number (`a`).
+    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).
+
+**Example Walkthrough (Calculating $F(5)$):**
+
+| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($a+b$) | New `a` | New `b` |
+| :-------: | :----------------: | :----------------: | :----------------: | :-----: | :-----: |
+| **Start** | 0 ($F(0)$)         | 1 ($F(1)$)         | -                  | -       | -       |
+| **1**     | 0                  | 1                  | 1                  | 1       | 1       |
+| **2**     | 1                  | 1                  | 2                  | 1       | 2       |
+| **3**     | 1                  | 2                  | 3                  | 2       | 3       |
+| **4**     | 2                  | 3                  | 5                  | 3       | 5       |
+
+When the loop finishes, `b` holds the final calculated value, which is $F(5) = 5$.
+
+### 3. Time and Space Complexity
+
+*   **Time Complexity: $O(n)$**
+    The function performs a single loop that runs $n-1$ times. This is very efficient because the time taken grows linearly with the input size $n$.
+*   **Space Complexity: $O(1)$**
+    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. This is constant space complexity, making it extremely memory efficient.
+
+### Why the Recursive Approach is Inefficient
+
+The recursive approach directly translates the mathematical definition: $F(n) = F(n-1) + F(n-2)$. However, this leads to **redundant calculations**.
+
+To calculate $F(5)$:
+*   $F(5)$ calls $F(4)$ and $F(3)$.
+*   $F(4)$ calls $F(3)$ and $F(2)$.
+*   $F(3)$ is calculated twice (once by $F(5)$ and once by $F(4)$).
+
+This overlapping subproblem structure causes the time complexity to be exponential, $O(2^n)$, which becomes prohibitively slow for $n$ values greater than about 40 or 50. The iterative approach solves this inefficiency by ensuring every Fibonacci number is calculated only once.
+I0000 00:00:1796498292.428751   19315 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.10 ms
+    - Init Executor: 3708.76 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 0.27 ms
+    - Init Tokenizer: 109.75 ms
+    - Init Total: 3709.31 ms
+--------------------------------------------------
+  Time to first token: 0.29 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 26 tokens in 263.267395ms duration.
+      Prefill Speed: 98.76 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 1752 tokens in 49.495144408s duration.
+      Decode Speed: 35.40 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796498292.508426   19315 litert_lm_lib.cc:769] Aggregated BenchmarkInfo (median of 2 iterations):
+  Init Phases (7):
+    - Init Conversation: 0.15 ms
+    - Init Executor: 3708.76 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 0.27 ms
+    - Init Session: 0.03 ms
+    - Init Tokenizer: 109.75 ms
+    - Init Total: 3709.31 ms
+--------------------------------------------------
+  Time to first token: 0.29 s
+--------------------------------------------------
+    Prefill Turn 1:
+      Prefill Speed: 97.36 tokens/sec.
+    Decode Turn 1:
+      Decode Speed: 38.37 tokens/sec.
+--------------------------------------------------
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000078ff211cf0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000078ff212770, name=LiteRT GPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000078ff2ab2e0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb4000078ff2abdd0, name=LiteRT GPU

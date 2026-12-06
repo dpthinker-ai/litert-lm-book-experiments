@@ -1,0 +1,1 @@
+ITER_RESULT [{"time_to_first_token_in_second": 1.0707867635000001, "last_prefill_tokens_per_second": 984.6815031378928, "last_decode_tokens_per_second": 32.40798103500141}, {"time_to_first_token_in_second": 1.01548460825, "last_prefill_tokens_per_second": 1038.9466764930323, "last_decode_tokens_per_second": 33.47730426753571}]

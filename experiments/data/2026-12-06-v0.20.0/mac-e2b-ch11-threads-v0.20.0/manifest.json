@@ -1,0 +1,678 @@
+{
+  "runner": {
+    "path": "/Users/dpthinker/workspace/litert-lm-book/tmp/v020-scripts/mac_ch11_threads_v020.py",
+    "sha256": "77b964aa1e2e656d1a19e38b32b5c996e65a0d62c5c80fdb55fe9ef0f4c8711e"
+  },
+  "litert_lm_version": "0.20.0",
+  "started_utc": "2026-12-05T17:29:01.925746+00:00",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "model": {
+    "path": "/Users/dpthinker/workspace/litert-lm-book/tmp/bench-v0.20.0-e2b/model.litertlm",
+    "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c"
+  },
+  "power_start": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t100%; charged; 0:00 remaining present: true\n",
+  "cores": "hw.perflevel0.physicalcpu: 5\nhw.perflevel1.physicalcpu: 10\nhw.perflevel0.name: Super\nhw.perflevel1.name: Performance\n",
+  "protocol": {
+    "warmups_per_case": 1,
+    "repetitions": 3,
+    "requests_per_engine": 2,
+    "reported_request": 2,
+    "prefill": 1024,
+    "decode": 128,
+    "capacity": 4096,
+    "threads": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      15
+    ]
+  },
+  "runs": [
+    {
+      "threads": 1,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t1-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 4.37778285725,
+          "last_prefill_tokens_per_second": 236.56146132249955,
+          "last_decode_tokens_per_second": 20.367401266188033
+        },
+        {
+          "time_to_first_token_in_second": 4.31977119,
+          "last_prefill_tokens_per_second": 239.75858137141964,
+          "last_decode_tokens_per_second": 20.488312245959644
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 1,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t1-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 4.37281106925,
+          "last_prefill_tokens_per_second": 236.8348091661316,
+          "last_decode_tokens_per_second": 20.357344960876226
+        },
+        {
+          "time_to_first_token_in_second": 4.305993101,
+          "last_prefill_tokens_per_second": 240.53195379801627,
+          "last_decode_tokens_per_second": 20.507572155140817
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 1,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t1-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 4.384235082,
+          "last_prefill_tokens_per_second": 236.2042075741041,
+          "last_decode_tokens_per_second": 20.406810565769653
+        },
+        {
+          "time_to_first_token_in_second": 4.3098806645,
+          "last_prefill_tokens_per_second": 240.33335926774367,
+          "last_decode_tokens_per_second": 20.35326564022481
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 1,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t1-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 4.395969302249999,
+          "last_prefill_tokens_per_second": 235.56127108377873,
+          "last_decode_tokens_per_second": 20.44782017592928
+        },
+        {
+          "time_to_first_token_in_second": 4.3502753605,
+          "last_prefill_tokens_per_second": 238.08663673940117,
+          "last_decode_tokens_per_second": 20.275756089926265
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 2,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t2-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 2.5937006897500003,
+          "last_prefill_tokens_per_second": 400.5525787112465,
+          "last_decode_tokens_per_second": 26.85838916745501
+        },
+        {
+          "time_to_first_token_in_second": 2.53317544,
+          "last_prefill_tokens_per_second": 410.2224921206685,
+          "last_decode_tokens_per_second": 27.049642647244955
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 2,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t2-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 2.6039360675,
+          "last_prefill_tokens_per_second": 398.9541025481256,
+          "last_decode_tokens_per_second": 26.86382874554979
+        },
+        {
+          "time_to_first_token_in_second": 2.5449374215,
+          "last_prefill_tokens_per_second": 408.32221003222253,
+          "last_decode_tokens_per_second": 26.94400703988974
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 2,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t2-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 2.60528390025,
+          "last_prefill_tokens_per_second": 398.77964595990204,
+          "last_decode_tokens_per_second": 26.702459784178934
+        },
+        {
+          "time_to_first_token_in_second": 2.5387237125,
+          "last_prefill_tokens_per_second": 409.33283533516834,
+          "last_decode_tokens_per_second": 26.959988062268934
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 2,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t2-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 2.60375714825,
+          "last_prefill_tokens_per_second": 399.0016127095779,
+          "last_decode_tokens_per_second": 26.772699804802443
+        },
+        {
+          "time_to_first_token_in_second": 2.53570845975,
+          "last_prefill_tokens_per_second": 409.8384645105755,
+          "last_decode_tokens_per_second": 26.90842272785239
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 4,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t4-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.6025503305000002,
+          "last_prefill_tokens_per_second": 650.8799501885642,
+          "last_decode_tokens_per_second": 34.13488912875873
+        },
+        {
+          "time_to_first_token_in_second": 1.54570375025,
+          "last_prefill_tokens_per_second": 675.1964061616287,
+          "last_decode_tokens_per_second": 34.354816158009
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 4,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t4-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.59902319075,
+          "last_prefill_tokens_per_second": 652.3133488993475,
+          "last_decode_tokens_per_second": 34.216714521165606
+        },
+        {
+          "time_to_first_token_in_second": 1.5463227362499998,
+          "last_prefill_tokens_per_second": 674.9079438416851,
+          "last_decode_tokens_per_second": 34.389340191140924
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 4,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t4-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.60869335025,
+          "last_prefill_tokens_per_second": 648.3949074613131,
+          "last_decode_tokens_per_second": 34.00332087429607
+        },
+        {
+          "time_to_first_token_in_second": 1.54217267725,
+          "last_prefill_tokens_per_second": 676.7523586166263,
+          "last_decode_tokens_per_second": 34.407060233280276
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 4,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t4-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.6362629995,
+          "last_prefill_tokens_per_second": 637.2696480648807,
+          "last_decode_tokens_per_second": 34.00449746511999
+        },
+        {
+          "time_to_first_token_in_second": 1.54719728075,
+          "last_prefill_tokens_per_second": 674.5130588293842,
+          "last_decode_tokens_per_second": 34.40555736969608
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 6,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t6-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.303813383,
+          "last_prefill_tokens_per_second": 803.7314381099043,
+          "last_decode_tokens_per_second": 33.60670579511701
+        },
+        {
+          "time_to_first_token_in_second": 1.24487254275,
+          "last_prefill_tokens_per_second": 842.6256385396929,
+          "last_decode_tokens_per_second": 33.75698236313052
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 6,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t6-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.29526828675,
+          "last_prefill_tokens_per_second": 809.1460899018341,
+          "last_decode_tokens_per_second": 33.62856999529625
+        },
+        {
+          "time_to_first_token_in_second": 1.252152771,
+          "last_prefill_tokens_per_second": 837.5829640035519,
+          "last_decode_tokens_per_second": 33.798270055245276
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 6,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t6-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.307018596,
+          "last_prefill_tokens_per_second": 801.7751546214186,
+          "last_decode_tokens_per_second": 33.49797026546964
+        },
+        {
+          "time_to_first_token_in_second": 1.244692081,
+          "last_prefill_tokens_per_second": 842.7610137006991,
+          "last_decode_tokens_per_second": 33.74018593873797
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 6,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t6-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.30776886175,
+          "last_prefill_tokens_per_second": 801.2748407916189,
+          "last_decode_tokens_per_second": 33.55101006739105
+        },
+        {
+          "time_to_first_token_in_second": 1.2541083492499998,
+          "last_prefill_tokens_per_second": 836.2625716561058,
+          "last_decode_tokens_per_second": 33.76945767427366
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 8,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t8-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.11973126475,
+          "last_prefill_tokens_per_second": 939.3868798704023,
+          "last_decode_tokens_per_second": 33.71708209046242
+        },
+        {
+          "time_to_first_token_in_second": 1.06671600275,
+          "last_prefill_tokens_per_second": 987.7927844220084,
+          "last_decode_tokens_per_second": 33.265321344303615
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 8,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t8-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.12685897675,
+          "last_prefill_tokens_per_second": 933.3849300744471,
+          "last_decode_tokens_per_second": 33.583227387696205
+        },
+        {
+          "time_to_first_token_in_second": 1.07872288225,
+          "last_prefill_tokens_per_second": 976.0781806290095,
+          "last_decode_tokens_per_second": 33.75346212260567
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 8,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t8-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.125198685,
+          "last_prefill_tokens_per_second": 934.7892097117206,
+          "last_decode_tokens_per_second": 33.5970023540808
+        },
+        {
+          "time_to_first_token_in_second": 1.08054539625,
+          "last_prefill_tokens_per_second": 974.5703215101208,
+          "last_decode_tokens_per_second": 33.52786370111402
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 8,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t8-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.1305946775,
+          "last_prefill_tokens_per_second": 930.2765383826404,
+          "last_decode_tokens_per_second": 33.504519396482834
+        },
+        {
+          "time_to_first_token_in_second": 1.0888306085,
+          "last_prefill_tokens_per_second": 966.8645500690482,
+          "last_decode_tokens_per_second": 33.62806345671376
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 10,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t10-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.05371316275,
+          "last_prefill_tokens_per_second": 1000.4725943336522,
+          "last_decode_tokens_per_second": 33.11601416456578
+        },
+        {
+          "time_to_first_token_in_second": 1.01303472125,
+          "last_prefill_tokens_per_second": 1042.495786140916,
+          "last_decode_tokens_per_second": 32.49226629041205
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 10,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t10-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.0707867635000001,
+          "last_prefill_tokens_per_second": 984.6815031378928,
+          "last_decode_tokens_per_second": 32.40798103500141
+        },
+        {
+          "time_to_first_token_in_second": 1.01548460825,
+          "last_prefill_tokens_per_second": 1038.9466764930323,
+          "last_decode_tokens_per_second": 33.47730426753571
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 10,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t10-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.07429720075,
+          "last_prefill_tokens_per_second": 980.7684617810381,
+          "last_decode_tokens_per_second": 33.092912394052384
+        },
+        {
+          "time_to_first_token_in_second": 1.03862896125,
+          "last_prefill_tokens_per_second": 1015.5999726264071,
+          "last_decode_tokens_per_second": 32.94028842221109
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 10,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t10-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.0969340445,
+          "last_prefill_tokens_per_second": 959.7068395513558,
+          "last_decode_tokens_per_second": 33.39841058863543
+        },
+        {
+          "time_to_first_token_in_second": 1.0282800565,
+          "last_prefill_tokens_per_second": 1025.2076515548101,
+          "last_decode_tokens_per_second": 33.94661900791205
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 12,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t12-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.0269577785,
+          "last_prefill_tokens_per_second": 1027.6022597214537,
+          "last_decode_tokens_per_second": 32.82640754268554
+        },
+        {
+          "time_to_first_token_in_second": 0.9782100039999999,
+          "last_prefill_tokens_per_second": 1082.4102870844565,
+          "last_decode_tokens_per_second": 31.081797717670735
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 12,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t12-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.02529761375,
+          "last_prefill_tokens_per_second": 1029.398121544054,
+          "last_decode_tokens_per_second": 32.74225603290923
+        },
+        {
+          "time_to_first_token_in_second": 0.9770696274999999,
+          "last_prefill_tokens_per_second": 1083.7456319587325,
+          "last_decode_tokens_per_second": 31.057385379045144
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 12,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t12-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.013864204,
+          "last_prefill_tokens_per_second": 1040.9144264087406,
+          "last_decode_tokens_per_second": 33.207379860223526
+        },
+        {
+          "time_to_first_token_in_second": 0.99885587975,
+          "last_prefill_tokens_per_second": 1059.4605876641854,
+          "last_decode_tokens_per_second": 30.934567106984783
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 12,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t12-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 1.006545037,
+          "last_prefill_tokens_per_second": 1048.7233477445843,
+          "last_decode_tokens_per_second": 33.20081108543956
+        },
+        {
+          "time_to_first_token_in_second": 0.99972255825,
+          "last_prefill_tokens_per_second": 1058.6077395700904,
+          "last_decode_tokens_per_second": 30.8505735048947
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 15,
+      "repeat": 0,
+      "warmup": true,
+      "name": "cpu-t15-r0",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 0.994913158,
+          "last_prefill_tokens_per_second": 1065.4417316373087,
+          "last_decode_tokens_per_second": 29.57753004285622
+        },
+        {
+          "time_to_first_token_in_second": 0.9608023007500001,
+          "last_prefill_tokens_per_second": 1105.4397756485794,
+          "last_decode_tokens_per_second": 29.007254476394415
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 15,
+      "repeat": 1,
+      "warmup": false,
+      "name": "cpu-t15-r1",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 0.97991508025,
+          "last_prefill_tokens_per_second": 1081.9142384269962,
+          "last_decode_tokens_per_second": 29.9002848835372
+        },
+        {
+          "time_to_first_token_in_second": 0.9349634680000001,
+          "last_prefill_tokens_per_second": 1135.789566783228,
+          "last_decode_tokens_per_second": 29.9508723772697
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 15,
+      "repeat": 2,
+      "warmup": false,
+      "name": "cpu-t15-r2",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 0.9624887177500001,
+          "last_prefill_tokens_per_second": 1100.5742412694651,
+          "last_decode_tokens_per_second": 31.186318732522224
+        },
+        {
+          "time_to_first_token_in_second": 0.91663893825,
+          "last_prefill_tokens_per_second": 1156.8131379629583,
+          "last_decode_tokens_per_second": 31.798081190748707
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    },
+    {
+      "threads": 15,
+      "repeat": 3,
+      "warmup": false,
+      "name": "cpu-t15-r3",
+      "requests": [
+        {
+          "time_to_first_token_in_second": 0.96173300575,
+          "last_prefill_tokens_per_second": 1101.503187408156,
+          "last_decode_tokens_per_second": 31.158182821915677
+        },
+        {
+          "time_to_first_token_in_second": 0.93922871275,
+          "last_prefill_tokens_per_second": 1130.8874276961906,
+          "last_decode_tokens_per_second": 29.6339057953762
+        }
+      ],
+      "errors": [],
+      "power": "Now drawing from 'AC Power'"
+    }
+  ],
+  "power_end": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t100%; charged; 0:00 remaining present: true\n",
+  "finished_utc": "2026-12-05T17:35:34.752485+00:00"
+}

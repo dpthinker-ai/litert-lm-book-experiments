@@ -1,0 +1,71 @@
+{
+ "model": {
+  "path": "tmp/e2b/gemma-4-E2B-it_qualcomm_sm8750.litertlm",
+  "sha256": "41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e"
+ },
+ "note": "operator-name strings may be counted twice where the scan overlaps chunk boundaries; only the layer sets and the presence of the output projection are used",
+ "graphs": {
+  "decode_graph": {
+   "operator_names": 2266,
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "output_projection_names": 2
+  },
+  "prefill_graph": {
+   "operator_names": 1169,
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "output_projection_names": 0
+  }
+ }
+}
