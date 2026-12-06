@@ -1,12 +1,12 @@
 # litert-lm-book-experiments
 
-《端侧大模型推理：原理与 LiteRT-LM 实践》（主书仓库：[dpthinker-ai/litert-lm-book](https://github.com/dpthinker-ai/litert-lm-book)）的配套实验代码、测试用例、原始测量数据与逐章复现指南。
+《端侧大模型推理：原理与 LiteRT-LM 实践》的配套实验代码、测试用例、原始测量数据与逐章复现指南。
 
 ## 快速开始
 
 - **软件基线**：LiteRT-LM `v0.20.0`（`95df4c2a`）、LiteRT `LITERT_REF = bf49eb62`、ML Drift `ML_DRIFT_COMMIT = e9229fa8`（第 11 章 Qwen4-35B-A3B 调优另沿用 `litert-lm-nightly 0.21.0.dev20261203`）。
 - **环境与构建**：Mac Python 环境、模型文件 SHA-256 校验、Android `v0.20.0` 交叉编译与手机推送步骤见 **[docs/setup-and-build.md](docs/setup-and-build.md)**。
-- **Perfetto 轨迹大附件**：第 7 章 20 组 `.pftrace` 二进制轨迹（约 96 MB）单独归档于主仓 [`v0.9.0` Release 附件](https://github.com/dpthinker-ai/litert-lm-book/releases/tag/v0.9.0)，下载解压至 `data/v0.20.0/android-e2b-ch7-gpufreq-v0.20.0/raw/` 即可配套复现。
+- **Perfetto 轨迹大附件**：第 7 章 20 组 `.pftrace` 二进制轨迹（约 96 MB）单独归档于本仓库 [`v0.20.0` Release 附件](https://github.com/dpthinker-ai/litert-lm-book-experiments/releases/tag/v0.20.0)，下载解压至 `data/v0.20.0/android-e2b-ch7-gpufreq-v0.20.0/raw/` 即可配套复现。
 
 ## 目录结构
 
