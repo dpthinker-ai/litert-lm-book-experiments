@@ -166,7 +166,7 @@ NPU 的命令另加 `--litert_dispatch_lib_dir` 指向 NPU 目录，并把该目
 | 12 | 线程扫描与输出分叉 | `mac_ch11_threads.py`、`android_ch11_threads.py`、`ch11_divergence.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch11-threads-v0.20.0`、`android-e2b-ch11-threads-v0.20.0` | `fig_11_1.py`、`fig_11_4.py` | 第十二节 |
 | 13 | 段目录、内存读数与派生缓存 | `e2b_sections.py`、`ch12_mac_memory.py`、`android_ch12_memory.py`、`e2b_cache_files.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch12-memory-v0.20.0`、`android-e2b-ch12-memory-v0.20.0`（段目录静态解析见 `2026-09-29/e2b-sections.json`） | `ch12_numbers.py`、`fig_12_*.py` | 第十三节 |
 | 14 | 图像与音频输入 | `ch13_mac_multimodal.py`、`android_ch13_multimodal.py`、`android_ch13_npu.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch13-multimodal-v0.20.0`、`android-e2b-ch13-multimodal-v0.20.0`、`android-e2b-ch13-npu-v0.20.0` | `ch13_numbers.py`、`fig_13_2.py` | 第十四节 |
-| 15 | 向量模型、端侧 RAG 与打分接口对照 | `scoring_e1.py` | `2026-12-06-v0.20.0/mac-e2b-scoring-e1-v0.20.0`（EmbeddingGemma 2 与 RAG 经 `litert-lm==0.20.0` 运行） | 无 | 第十五节 |
+| 15 | 向量模型拆解、截断维度与端侧 RAG 召回 | `litert-lm-peek`、`litert-lm describe`、`EmbeddingEngine`（Python API） | 基于 `litert-community/embeddinggemma-2-740m-litert-lm`（修订 `66011bd4`）与 `litert-lm==0.20.0` 实测 | 无 | 第十五节 |
 | 16 | 取消与回调 | `ch14_mac_threads.py`、`mac_callback_threads.py`、`mac_callback_qos.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch14-threads-v0.20.0`、`mac-e2b-callback-threads-v0.20.0` | `ch15_numbers.py` | 第十六节 |
 
 ## 四、第 1、2、5 章的同批测量与模型文件解析
@@ -724,17 +724,12 @@ python3 experiments/android_ch13_npu.py --serial <设备序列号> \
 
 每个条件共 4 轮，第 0 轮为预热，第 1 到 3 轮取中位数，每次运行前按开始条件等待。命令行在耗时超过 1 s 时以 s 为单位打印执行器耗时，汇总时由 `ch13_numbers.py` 从原始输出重新读取。日志显示专用包的视觉编码器在 GPU 上委托了 2245 个算子，通用包每个 signature 为 1477 个。本书记录为 `experiments/data/2026-12-06-v0.20.0/android-e2b-ch13-npu-v0.20.0`，结果写在第 14 章。
 
-## 十五、第 15 章的向量模型与打分接口对照
+## 十五、第 15 章的向量模型与端侧 RAG
 
-第 15 章的 EmbeddingGemma 2 与端侧 RAG 实测统一锚定 LiteRT-LM v0.20.0（经 `EmbeddingEngine` 与 PyPI `litert-lm==0.20.0` 运行）。打分接口（`ScoreText`）与抽样概率的对照沿用第 6 章的 E2B 通用包：
+第 15 章的容器拆解与 M5 Pro 实测统一锚定 LiteRT-LM `v0.20.0`（PyPI `litert-lm==0.20.0`），模型包为 `litert-community/embeddinggemma-2-740m-litert-lm`（修订 `66011bd4`）：
 
-```bash
-tmp/v0.20.0-venv/bin/python experiments/scoring_e1.py \
-  --model tmp/bench-v0.20.0-e2b/model.litertlm \
-  --out experiments/data/<日期>/mac-e2b-scoring-e1-v0.20.0
-```
-
-本书 LiteRT-LM v0.20.0 记录为 `experiments/data/2026-12-06-v0.20.0/mac-e2b-scoring-e1-v0.20.0`。
+- 段目录与模块体积拆解（表 15-2）：通过 `litert-lm-peek` 与 `litert-lm describe` 读取 `embeddinggemma-2-740m.litertlm` 的 16 个数据段及配置元数据。
+- Matryoshka 截断维度、静态长度阶梯、超长处理、批量调用与中文 30 条笔记召回实测（表 15-3 至表 15-5）：经 Python `EmbeddingEngine` 直接调用 `output_size` 四档维度并在 M5 Pro 上统计多次中位数与 10 万条点积扫描耗时。
 
 ## 十六、第 16 章的取消与回调
 
