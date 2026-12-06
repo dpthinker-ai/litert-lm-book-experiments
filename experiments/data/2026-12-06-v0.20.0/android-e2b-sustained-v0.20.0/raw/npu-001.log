@@ -1,0 +1,287 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796511468.387152   18631 litert_lm_lib.cc:824] Choose backend: npu
+I0000 00:00:1796511468.387240   18631 litert_lm_lib.cc:1083] executor_settings: backend: NPU
+backend_config:
+enable_neon_for_npu_greedy_sampling: nullopt
+use_hw_masking_for_npu: nullopt
+use_hw_cache_update_for_npu: nullopt
+use_hw_ple_for_npu: nullopt
+enable_npu_debug_logging: false
+
+max_tokens: 0
+activation_data_type: Not set
+max_num_images: 4
+lora_rank: 0
+pad_token_id: -1
+cache_dir: 
+cache_file: Not set
+litert_dispatch_lib_dir: /data/local/tmp/litertlm-v020/npu
+model_assets: model_path: /data/local/tmp/litertlm/model-e2b-npu.litertlm
+fake_weights_mode: FAKE_WEIGHTS_NONE
+
+advanced_settings: prefill_batch_sizes: [128]
+num_output_candidates: 1
+configure_magic_numbers: true
+allow_context_length_expansion: false
+verify_magic_numbers: false
+clear_kv_cache_before_prefill: true
+num_logits_to_print_after_decode: 0
+gpu_madvise_original_shared_tensors: true
+gpu_enable_metal_residency_set: false
+is_benchmark: true
+enable_profiling: false
+preferred_device_substr: 
+num_threads_to_upload: -1
+num_threads_to_compile: -1
+convert_weights_on_gpu: true
+wait_for_weights_conversion_complete_in_benchmark: true
+optimize_shader_compilation: true
+cache_compiled_shaders_only: false
+share_constant_tensors: true
+sampler_handles_input: true
+allow_src_quantized_fc_conv_ops: Not set
+hint_waiting_for_completion: Not set
+gpu_context_low_priority: Not set
+enable_speculative_decoding: false
+disable_delegate_clustering: false
+hint_kernel_batch_size: Not set
+error_on_invalid_sampled_token_id: false
+mtp_gating_config: Not set
+
+speculative_decoding_config: SpeculativeDecodingConfig{mode: Not set, lenience: Not set}
+
+I0000 00:00:1796511468.387325   18631 litert_lm_lib.cc:1090] vision_executor_settings: not set
+I0000 00:00:1796511468.387350   18631 litert_lm_lib.cc:1096] audio_executor_settings: not set
+I0000 00:00:1796511468.387389   18631 litert_lm_lib.cc:1119] Creating engine
+W0000 00:00:1796511468.389373   18632 litert_lm_loader.cc:441] Section not found: SP_Tokenizer (tf_lite_prefill_decode)
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006db5e9d4b0, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006db5e9d590, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796511468.389634   18631 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+I0000 00:00:1796511468.390235   18631 llm_litert_npu_compiled_model_executor.cc:3175] Detected NPU prefill size: 128 (signature "prefill_128").
+WARNING: [compiled_model.cc:1003] Compiler plugin path is provided in the environment, but the model is pre-compiled. Plugins won't be applied.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litertlm-v020/npu/libLiteRtDispatch_Qualcomm.so
+INFO: [common.h:190] 
+
++------------------------------------------+
+|              ::qnn::Options              |
++------------------------------------------+
+[GENERAL]
+  LogLevel                 : Off(0)
+  BackendType              : Htp(2)
+  Profiling                : Off(0)
+  QnnLibDir                :
+  DspSkelDir               :
+  UseInt64BiasAsInt32      : true
+  OpNameFormat             : Basic(0)
+  EnableWeightSharing      : false
+  EnableJustInTime         : false
+  GraphPriority            : Default(0)
+  GraphIOTensorMemType     : MemHandle(1)
+  CustomOpPackage          :
+    name                   :
+    interface_provider     :
+    compile_package_path   :
+    dispatch_package_path  :
+    target                 :
+    GraphTransform         :
+[HTP]
+  UseConvHMX               : true
+  UseFoldReLU              : true
+  HtpDlbc                  : false
+  HtpDlbcWeights           : false
+  HtpPPoint                : 0
+  HtpWeightSharingChannelTileSize : 0
+  HtpPerformanceMode       : Burst(2)
+  HtpPerfCtrlMode          : Manual(0)
+  HtpPdSession             : Unsigned(0)
+  VtcmSize                 : 0
+  HtpDeviceId              : 0
+  HtpContextInitAcceleration : false
+  NumHvxThreads            : 0
+  HtpFileReadMemoryBudgetMB : 16
+  OptimizationLevel        : HtpOptimizeForInferenceO3(2)
+[IR]
+  IrJsonDir                :
+  DlcDir                   :
+[SAVER]
+  SaverOutputDir           :
+[DSP]
+  DspPerformanceMode       : Default(0)
+  DspPerfCtrlMode          : Manual(0)
+  DspPdSession             : Unsigned(0)
+  DspEncoding              : Static(0)
+[GPU]
+  GpuPerformanceMode       : High(1)
+  GpuPrecision             : Fp16(2)
+[LPAI]
+  LpaiTarget               : Adsp(2)
+  LpaiFps                  : 1
+  LpaiFtrtRatio            : 10
+  LpaiClientPerfType       : Default(0)
+  LpaiCoreAffinityType     : Default(0)
+  LpaiCoreSelection        : 0
+[DEBUG]
+  DumpTensorIds            :
+  SchematicDir             :
+
+INFO: [qnn_manager.cc:568] Configuring ADSP_LIBRARY_PATH with dir: /data/local/tmp/litertlm-v020/npu
+INFO: [qnn_manager.cc:212] Loading qnn shared library from "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so"
+INFO: [qnn_manager.cc:212] Loading qnn shared library from "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so"
+INFO: [qnn_manager.cc:249] Loaded qnn shared library
+INFO: [compiled_model.cc:1293] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:248] Creating new QNN context for bytecode 0x6c6e2c2d70 (size 1182060544)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 1 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:243] Reusing cached QNN context for bytecode 0x6c6e2c2d70 (size 1182060544)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796511469.189345   18631 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+WARNING: [compiled_model.cc:1003] Compiler plugin path is provided in the environment, but the model is pre-compiled. Plugins won't be applied.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [compiled_model.cc:1293] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 1 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:248] Creating new QNN context for bytecode 0x6fe56f5170 (size 430080)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 4 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:243] Reusing cached QNN context for bytecode 0x6fe56f5170 (size 430080)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 18 out of 20 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 2 ().
+VERBOSE: Replacing 18 out of 20 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 5 ().
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_embedder).
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_embedder_128).
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_embedder).
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_embedder_128).
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoi_embedding with locked address
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoa_embedding with locked address
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_per_layer_embedder).
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_per_layer_embedder_128).
+I0000 00:00:1796511469.548855   18631 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796511469.550333   18631 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796511469.550398   18631 litert_lm_lib.cc:1430] Running single-turn conversation
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006db5ea64a0, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400006db5ea5fd0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796511469.574363   18631 tasks.cc:736] Failed to get prefill profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+W0000 00:00:1796511494.031827   18631 tasks.cc:826] Failed to get decode profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796511494.032157   18631 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.12 ms
+    - Init Executor: 1157.69 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.79 ms
+    - Init Tokenizer: 99.36 ms
+    - Init Total: 1159.68 ms
+--------------------------------------------------
+  Time to first token: 0.04 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 128 tokens in 20.11849ms duration.
+      Prefill Speed: 6362.31 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 1024 tokens in 24.457392178s duration.
+      Decode Speed: 41.87 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796511494.059096   18631 litert_lm_lib.cc:612] Peak system ram usage: 483.879MB.
+I0000 00:00:1796511494.059138   18631 litert_lm_lib.cc:613] Memory usage: max resident set size/physical footprint = 495.492 MB, total non-mmapped heap size = 1.84467e+13 MB, in-use heap size = 1.84467e+13 MB, private footprint = 507.384 MB
+I0000 00:00:1796511494.059189   18631 litert_lm_lib.cc:615] Peak private footprint: 483.879MB.
+I0000 00:00:1796511494.059209   18631 litert_lm_lib.cc:589] Peak accelerator memory usage: 1357.51MB.
+I0000 00:00:1796511494.059236   18631 litert_lm_lib.cc:599] Peak accelerator memory usage breakdown: system=1357.51 MB
+I0000 00:00:1796511494.059339   18631 litert_lm_lib.cc:604]   -   848.00 MB  NSW:c1:g256<qnn...on0> (Inode 20145)
+I0000 00:00:1796511494.059363   18631 litert_lm_lib.cc:604]   -   270.00 MB  SW:c1 (Inode 20138)
+I0000 00:00:1796511494.059371   18631 litert_lm_lib.cc:604]   -    38.35 MB  system (Inode 20147)
+I0000 00:00:1796511494.059393   18631 litert_lm_lib.cc:604]   -    36.05 MB  system (Inode 20141)
+I0000 00:00:1796511494.059409   18631 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 20156)
+I0000 00:00:1796511494.059433   18631 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 20157)
+I0000 00:00:1796511494.059463   18631 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 20155)
+I0000 00:00:1796511494.059490   18631 litert_lm_lib.cc:604]   -    12.61 MB  system (Inode 20127)
+I0000 00:00:1796511494.059511   18631 litert_lm_lib.cc:604]   -     4.38 MB  system (Inode 20202)
+I0000 00:00:1796511494.059518   18631 litert_lm_lib.cc:604]   -     4.00 MB  system (Inode 20130)
+I0000 00:00:1796511494.059542   18631 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 20190)
+I0000 00:00:1796511494.059563   18631 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 20170)
+I0000 00:00:1796511494.059571   18631 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 20195)
+I0000 00:00:1796511494.059593   18631 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 20198)
+I0000 00:00:1796511494.059621   18631 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 20171)
+I0000 00:00:1796511494.059689   18631 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g256<qnn...on0> (Inode 20272)
+I0000 00:00:1796511494.059714   18631 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c1:g257<qnn...on1> (Inode 20151)
+I0000 00:00:1796511494.059741   18631 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g257<qnn...on1> (Inode 20278)
+I0000 00:00:1796511494.059762   18631 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 20182)
+I0000 00:00:1796511494.059770   18631 litert_lm_lib.cc:604]   -     1.13 MB  system (Inode 20148)
+I0000 00:00:1796511494.059791   18631 litert_lm_lib.cc:604]   -     1.04 MB  system (Inode 20275)
+I0000 00:00:1796511494.059814   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20172)
+I0000 00:00:1796511494.059821   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20161)
+I0000 00:00:1796511494.059842   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20177)
+I0000 00:00:1796511494.059894   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20185)
+I0000 00:00:1796511494.059918   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20193)
+I0000 00:00:1796511494.059925   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20192)
+I0000 00:00:1796511494.059951   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20181)
+I0000 00:00:1796511494.059959   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20174)
+I0000 00:00:1796511494.059971   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20162)
+I0000 00:00:1796511494.060005   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20197)
+I0000 00:00:1796511494.060072   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20180)
+I0000 00:00:1796511494.060102   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20163)
+I0000 00:00:1796511494.060128   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20165)
+I0000 00:00:1796511494.060150   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20169)
+I0000 00:00:1796511494.060157   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20196)
+I0000 00:00:1796511494.060179   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20173)
+I0000 00:00:1796511494.060243   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20175)
+I0000 00:00:1796511494.060269   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20176)
+I0000 00:00:1796511494.060297   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20178)
+I0000 00:00:1796511494.060319   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20184)
+I0000 00:00:1796511494.060327   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20186)
+I0000 00:00:1796511494.060382   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20187)
+I0000 00:00:1796511494.060404   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20189)
+I0000 00:00:1796511494.060412   18631 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 20191)
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006db5e9d590, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006db5e9d4b0, name=NpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006db5ea5fd0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400006db5ea64a0, name=LiteRT GPU

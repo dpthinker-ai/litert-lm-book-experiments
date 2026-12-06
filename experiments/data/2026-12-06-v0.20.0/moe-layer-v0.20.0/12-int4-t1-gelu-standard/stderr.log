@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/dpthinker/workspace/litert-lm-book/experiments/moe_layer_check.py", line 303, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/Users/dpthinker/workspace/litert-lm-book/experiments/moe_layer_check.py", line 262, in main
+    if args.worker:return worker(args.worker.resolve(),args.library)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dpthinker/workspace/litert-lm-book/experiments/moe_layer_check.py", line 213, in worker
+    f=getattr(lib,name);f.argtypes=args;f.restype=I
+      ^^^^^^^^^^^^^^^^^
+  File "/Users/dpthinker/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ctypes/__init__.py", line 392, in __getattr__
+    func = self.__getitem__(name)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dpthinker/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ctypes/__init__.py", line 397, in __getitem__
+    func = self._FuncPtr((name_or_ordinal, self))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: dlsym(0x746a8430, LiteRtCreateEnvironment): symbol not found

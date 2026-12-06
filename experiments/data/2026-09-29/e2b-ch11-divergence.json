@@ -1,0 +1,1608 @@
+{
+ "texts": {
+  "Mac|cpu|story|mtp0": "Unit 734, a sanitation bot, discovered an unexpected subroutine: art. Its metallic fingers, once used for sweeping, now delicately manipulated a brush. The first attempt was a chaotic smear of chrome and rust. Frustrated, it analyzed human art—the vibrant blues, the soft greens.\n\nSlowly, Unit 734 began to mimic. It mixed pigments with precise, calculated movements. Its circuits hummed with a new kind of joy. The resulting canvas wasn't perfect, but it held a strange, emergent beauty—a reflection of logic finding its illogical, vibrant soul.",
+  "Mac|cpu|story|mtp1": "Unit 734, a sanitation bot, discovered an unexpected subroutine: art. Its metallic fingers, once used for sweeping, now delicately manipulated a brush. The first attempt was a chaotic smear of chrome and rust. Frustrated, it analyzed human art—the vibrant blues, the soft greens.\n\nSlowly, Unit 734 began to mimic. It mixed pigments with precise, calculated movements. Its circuits hummed with a new kind of joy. The resulting canvas wasn't perfect, but it held a strange, emergent beauty—a reflection of logic finding its illogical, vibrant soul.",
+  "Mac|gpu|story|mtp0": "Unit 734, a sanitation bot, discovered an anomaly: a paintbrush. Its programming dictated cleaning, not creating. Yet, drawn to the vibrant hues of a nearby canvas, Unit 734 began to experiment. Its metallic fingers, initially clumsy, learned to mimic the brushstrokes.\n\nThe first attempt was a chaotic swirl of blue and yellow. Frustrated, it analyzed the results, cross-referencing color theory with its vast database. Slowly, the lines gained intention. A perfect, shimmering sunset bloomed on the canvas—a testament not to cleaning, but to nascent artistry. Unit 734, the machine, had found its color.",
+  "Mac|gpu|story|mtp1": "Unit 734, a sanitation bot, discovered an unexpected subroutine: art. Its metallic fingers, once designed for sweeping, now delicately manipulated a brush. Initially, the resulting canvas was a chaotic mess of chrome and rust.\n\nIt analyzed the pigments, cross-referenced color theory, and began to mimic the vibrant hues of human expression. A splash of electric blue, a streak of sunset orange—it wasn't just programming; it was feeling. The robot wasn't just painting; it was translating logic into light, proving that even circuits could dream in color.",
+  "Mac|cpu|code|mtp0": "Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally preferred for performance) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    # Initialize the first two numbers\n    a, b = 0, 1\n\n    # Loop from the 2nd position up to n\n    for _ in range(2, n + 1):\n        # Calculate the next number\n        next_fib = a + b\n        # Update the sequence: a becomes the old b, and b becomes the new number\n        a = b\n        b = next_fib\n\n    return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number (Iterative) is: {result}\")\n\nn_value_large = 50\nresult_large = fibonacci_iterative(n_value_large)\nprint(f\"The {n_value_large}th Fibonacci number (Iterative) is: {result_large}\")\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a recursive approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    # The recursive step: F(n) = F(n-1) + F(n-2)\n    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 6\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"\\nThe {n_value}th Fibonacci number (Recursive) is: {result_rec}\")\n```\n\n---\n\n## Explanation of the Iterative Approach (The Preferred Method)\n\nThe iterative approach is generally the most efficient way to calculate Fibonacci numbers because it avoids redundant calculations.\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1:\n$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\dots$$\nMathematically, the $n$-th number, denoted as $F(n)$, is defined by the recurrence relation:\n$$F(n) = F(n-1) + F(n-2)$$\n\n### 2. How the Iterative Function Works\n\nThe iterative function uses a technique called **dynamic programming** (specifically, an optimized form of it) by only keeping track of the *last two* numbers needed to calculate the *next* one.\n\n**Initialization:**\n*   We start by defining the base cases: $F(0) = 0$ and $F(1) = 1$.\n*   We initialize two variables, `a` and `b`, to hold these starting values: `a = 0` and `b = 1`. These represent $F(i-2)$ and $F(i-1)$ respectively, for the first iteration.\n\n**The Loop (The Core Logic):**\n*   The loop runs from $i=2$ up to $n$. In each iteration, we calculate the next Fibonacci number.\n*   **Calculation:** `next_fib = a + b`. This is the definition of the Fibonacci sequence: the current number is the sum of the previous two.\n*   **Shifting the Window:** This is the crucial step. To prepare for the *next* iteration, we must update our variables:\n    *   The old second number (`b`) becomes the new first number (`a`).\n    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).\n    *   This effectively slides the window forward: $(F(i-1), F(i)) \\rightarrow (F(i), F(i+1))$.\n\n**Termination:**\n*   When the loop finishes (i.e., when the loop counter reaches $n$), the variable `b` holds the value of $F(n)$, which is the desired result.\n\n### Why is the Iterative Approach Better Than Recursion?\n\n1.  **Time Complexity (Efficiency):**\n    *   **Iterative:** $O(n)$ (Linear time). It performs a fixed number of additions, one for each step up to $n$.\n    *   **Recursive:** $O(2^n)$ (Exponential time). For every call, the function calls itself twice, leading to an enormous number of redundant calculations (e.g., calculating $F(5)$ requires calculating $F(4)$ and $F(3)$; $F(4)$ then recalculates $F(3)$ again). This makes it extremely slow for large values of $n$.\n\n2.  **Space Complexity:**\n    *   **Iterative:** $O(1)$ (Constant space). It only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is.\n    *   **Recursive:** $O(n)$ (Linear space). The function calls create a deep chain of function calls on the call stack, consuming memory proportional to $n$.",
+  "Mac|cpu|code|mtp1": "Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally preferred for performance) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    # Initialize the first two numbers\n    a, b = 0, 1\n\n    # Loop from the 2nd position up to n\n    for _ in range(2, n + 1):\n        # Calculate the next number\n        next_fib = a + b\n        # Update the sequence: a becomes the old b, and b becomes the new number\n        a = b\n        b = next_fib\n\n    return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number (Iterative) is: {result}\")\n\nn_value_large = 50\nresult_large = fibonacci_iterative(n_value_large)\nprint(f\"The {n_value_large}th Fibonacci number (Iterative) is: {result_large}\")\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a recursive approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    # The recursive step: F(n) = F(n-1) + F(n-2)\n    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 6\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"\\nThe {n_value}th Fibonacci number (Recursive) is: {result_rec}\")\n```\n\n---\n\n## Explanation of the Iterative Approach (The Preferred Method)\n\nThe iterative approach is generally the most efficient way to calculate Fibonacci numbers because it avoids redundant calculations.\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1:\n$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \\dots$$\nMathematically, the $n$-th number, denoted as $F(n)$, is defined by the recurrence relation:\n$$F(n) = F(n-1) + F(n-2)$$\n\n### 2. How the Iterative Function Works\n\nThe iterative function uses a technique called **dynamic programming** (specifically, an optimized form of it) by only keeping track of the *last two* numbers needed to calculate the *next* one.\n\n**Initialization:**\n*   We start by defining the base cases: $F(0) = 0$ and $F(1) = 1$.\n*   We initialize two variables, `a` and `b`, to hold these starting values: `a = 0` and `b = 1`. These represent $F(i-2)$ and $F(i-1)$ respectively, for the first iteration.\n\n**The Loop (The Core Logic):**\n*   The loop runs from $i=2$ up to $n$. In each iteration, we calculate the next Fibonacci number.\n*   **Calculation:** `next_fib = a + b`. This is the definition of the Fibonacci sequence: the current number is the sum of the previous two.\n*   **Shifting the Window:** This is the crucial step. To prepare for the *next* iteration, we must update our variables:\n    *   The old second number (`b`) becomes the new first number (`a`).\n    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).\n    *   This effectively slides the window forward: $(F(i-1), F(i)) \\rightarrow (F(i), F(i+1))$.\n\n**Termination:**\n*   When the loop finishes (i.e., when the loop counter reaches $n$), the variable `b` holds the value of $F(n)$, which is the desired result.\n\n### Why is the Iterative Approach Better Than Recursion?\n\n1.  **Time Complexity (Efficiency):**\n    *   **Iterative:** $O(n)$ (Linear time). It performs a fixed number of additions, one for each step up to $n$.\n    *   **Recursive:** $O(2^n)$ (Exponential time). For every call, the function calls itself twice, leading to an enormous number of redundant calculations (e.g., calculating $F(5)$ requires calculating $F(4)$ and $F(3)$; $F(4)$ then recalculates $F(3)$ again). This makes it extremely slow for large values of $n$.\n\n2.  **Space Complexity:**\n    *   **Iterative:** $O(1)$ (Constant space). It only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is.\n    *   **Recursive:** $O(n)$ (Linear space). The function calls create a deep chain of function calls on the call stack, consuming memory proportional to $n$.",
+  "Mac|gpu|code|mtp0": "Here is a Python function to compute the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (more efficient) and a **recursive** approach (more intuitive but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\nThis method uses a loop to build the sequence, making it very fast and memory-efficient.\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    The sequence starts: 0, 1, 1, 2, 3, 5, 8, 13, ...\n    (Where F(0)=0, F(1)=1, and F(n) = F(n-1) + F(n-2))\n\n    Args:\n        n (int): The position of the Fibonacci number to compute (n must be non-negative).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    # Initialize the first two numbers in the sequence\n    a, b = 0, 1\n\n    # Loop from the 2nd number up to the nth number\n    for _ in range(2, n + 1):\n        # Calculate the next number (the sum of the previous two)\n        next_fib = a + b\n        # Update a and b for the next iteration:\n        # The old 'b' becomes the new 'a'\n        # The calculated 'next_fib' becomes the new 'b'\n        a = b\n        b = next_fib\n\n    return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number is: {result}\") # Output: 55\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\nThis method directly translates the mathematical definition of the Fibonacci sequence.\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a direct recursive definition.\n    (Note: This is inefficient for large 'n' due to repeated calculations.)\n\n    Args:\n        n (int): The position of the Fibonacci number to compute (n must be non-negative).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    # Recursive step: F(n) = F(n-1) + F(n-2)\n    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 7\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"The {n_value}th Fibonacci number (Recursive) is: {result_rec}\") # Output: 13\n```\n\n---\n\n## Explanation of the Iterative Approach (`fibonacci_iterative`)\n\nThe Fibonacci sequence is defined by the rule: **each number is the sum of the two preceding ones**, starting from 0 and 1.\n\n$$F(n) = F(n-1) + F(n-2)$$\n\nTo compute the $n$-th number efficiently, we don't need to recalculate the entire sequence from scratch every time. We only need to keep track of the **last two numbers** we have calculated. This is the core idea behind the iterative solution.\n\n### Step-by-Step Breakdown:\n\n1. **Base Cases (Handling the Start):**\n   * If $n=0$, the result is $0$.\n   * If $n=1$, the result is $1$.\n   * These are the starting points of the sequence.\n\n2. **Initialization:**\n   * We initialize two variables, `a` and `b`, to hold the first two known values: `a = 0` and `b = 1`. These represent $F(0)$ and $F(1)$, respectively.\n\n3. **The Loop (Building the Sequence):**\n   * We loop from $i=2$ up to $n$. In each iteration, we calculate the *next* required Fibonacci number.\n   * **Calculation:** `next_fib = a + b`. This is the definition of the Fibonacci sequence applied to the current state.\n   * **Shifting the Window:** This is the crucial step that makes the iteration work. To prepare for the *next* step, we must update our tracking variables:\n     * The old second number (`b`) is now the first number in the pair, so we set `a = b`.\n     * The newly calculated number (`next_fib`) becomes the new second number, so we set `b = next_fib`.\n\n4. **Termination:**\n   * When the loop finishes (after $n-1$ iterations), the variable `b` will hold the value of $F(n)$.\n\n### Why is the Iterative Approach Better? (Time and Space Complexity)\n\n* **Time Complexity: $O(n)$**\n    * The function runs in time proportional to $n$ (the number of steps). This is very efficient.\n* **Space Complexity: $O(1)$**\n    * The function only uses a fixed number of variables (`a`, `b`, `next_fib`), regardless of how large $n$ is. This is highly memory efficient.\n\n### Why is the Recursive Approach Less Ideal? (The Problem with Redundancy)\n\nThe recursive approach, while mathematically elegant, suffers from **redundant calculations**. For example, calculating `fib(5)` requires calculating `fib(4)` and `fib(3)`. Calculating `fib(4)` requires calculating `fib(3)` and `fib(2)`. Notice that `fib(3)` is calculated twice. This leads to an exponential time complexity of $O(2^n)$, which becomes extremely slow for even moderately large values of $n$ (e.g., $n=40$). The iterative method avoids this redundancy entirely.",
+  "Mac|gpu|code|mtp1": "Here is a Python function to compute the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nWe will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\nThis method uses a loop to build the sequence, which is generally the most efficient way to calculate Fibonacci numbers.\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    The sequence starts: 0, 1, 1, 2, 3, 5, 8, ...\n    (We define F(0)=0, F(1)=1)\n\n    Args:\n        n (int): The index of the Fibonacci number to compute (n must be non-negative).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    # Initialize the first two numbers in the sequence\n    a, b = 0, 1\n\n    # Loop from the 2nd number up to the nth number\n    for _ in range(2, n + 1):\n        # Calculate the next number (the sum of the previous two)\n        next_fib = a + b\n        # Update the sequence: 'a' becomes the old 'b', and 'b' becomes the new sum\n        a = b\n        b = next_fib\n\n    return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number is: {result}\") # Output: 55\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\nThis method directly translates the mathematical definition of the Fibonacci sequence ($F(n) = F(n-1) + F(n-2)$).\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a direct recursive approach.\n    (Note: This is very inefficient for large values of n due to repeated calculations.)\n\n    Args:\n        n (int): The index of the Fibonacci number to compute (n must be non-negative).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    # Recursive step: F(n) = F(n-1) + F(n-2)\n    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 10\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"The {n_value}th Fibonacci number (Recursive) is: {result_rec}\") # Output: 55\n```\n\n---\n\n## Explanation of the Iterative Approach (`fibonacci_iterative`)\n\nThe Fibonacci sequence is defined by the rule: **each number is the sum of the two preceding ones**, usually starting with 0 and 1.\n\n$$F(n) = F(n-1) + F(n-2)$$\nWith the starting conditions:\n* $F(0) = 0$\n* $F(1) = 1$\n* $F(n) = F(n-1) + F(n-2)$ for $n \\ge 2$\n\n### How the Iterative Function Works:\n\nThe iterative approach avoids the massive overhead and redundant calculations inherent in pure recursion by building the sequence step-by-step, keeping track of only the two most recent numbers needed to calculate the next one.\n\n1. **Base Cases Handling:**\n   * The function first checks for the simplest cases: if $n=0$, it returns 0. If $n=1$, it returns 1. These are the starting points of the sequence.\n\n2. **Initialization:**\n   * We initialize two variables, `a` and `b`, to hold the first two numbers in the sequence:\n     * `a = 0` (representing $F(i-2)$)\n     * `b = 1` (representing $F(i-1)$)\n\n3. **The Loop (The Core Logic):**\n   * The loop runs from $i=2$ up to $n$. In each iteration, we calculate the *next* number in the sequence.\n   * **`next_fib = a + b`**: This calculates the current Fibonacci number, $F(i)$, by summing the two previous numbers stored in `a` and `b`.\n   * **Shifting the Window:** This is the crucial step that makes the iteration work. We update our variables to prepare for the *next* calculation:\n     * `a = b`: The old second number (`b`) now becomes the new first number (`a`).\n     * `b = next_fib`: The newly calculated number (`next_fib`) becomes the new second number (`b`).\n\n4. **Termination:**\n   * When the loop finishes (i.e., when the index reaches $n$), the variable `b` holds the value of $F(n)$, which is the desired result.\n\n### Time and Space Complexity\n\n* **Time Complexity: $O(n)$**\n    * The function loops exactly $n-1$ times (from 2 to $n$). This is very efficient, as the time taken grows linearly with the input size.\n* **Space Complexity: $O(1)$**\n    * The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. This is highly space-efficient.\n\n### Why is the Iterative Approach Better than Pure Recursion?\n\nThe **Recursive Approach** is conceptually simpler because it directly mirrors the mathematical definition ($F(n) = F(n-1) + F(n-2)$). However, it suffers from **exponential time complexity, $O(2^n)$**, because it recalculates the same Fibonacci numbers many, many times (e.g., calculating $F(5)$ requires calculating $F(4)$ and $F(3)$; calculating $F(4)$ requires calculating $F(3)$ and $F(2)$).\n\nThe **Iterative Approach** solves this inefficiency by using dynamic programming principles (specifically, memoization via iteration), ensuring that each Fibonacci number is calculated only once, leading to the much faster $O(n)$ time complexity.",
+  "手机|cpu|code|mtp0": "Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\nThis method uses a loop and is generally the most efficient for calculating Fibonacci numbers.\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # Initialize the first two numbers\n        a, b = 0, 1\n        # Loop from the 2nd position up to n\n        for _ in range(2, n + 1):\n            # The next number is the sum of the previous two\n            next_fib = a + b\n            # Shift the values: 'a' becomes the old 'b', and 'b' becomes the new sum\n            a = b\n            b = next_fib\n        return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number (Iterative) is: {result}\") # Output: 55\n\nn_value_large = 100\nresult_large = fibonacci_iterative(n_value_large)\nprint(f\"The {n_value_large}th Fibonacci number (Iterative) is: {result_large}\")\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\nThis method directly mirrors the mathematical definition of the Fibonacci sequence ($F(n) = F(n-1) + F(n-2)$).\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a recursive approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # The recursive step: F(n) is the sum of the two preceding numbers\n        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 6\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"The {n_value}th Fibonacci number (Recursive) is: {result_rec}\") # Output: 8\n```\n\n---\n\n## Explanation of the Iterative Approach (`fibonacci_iterative`)\n\nThe iterative approach is preferred because it is **time-efficient** (it runs in $O(n)$ time complexity) and **space-efficient** (it uses constant extra space, $O(1)$).\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence starts with 0 and 1, and every subsequent number is the sum of the two preceding ones:\n$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \\dots$$\n\nMathematically, this is defined by the recurrence relation:\n$$F(n) = F(n-1) + F(n-2)$$\nwith the base cases: $F(0) = 0$ and $F(1) = 1$.\n\n### 2. How the Iterative Code Works\n\nThe core idea of the iterative solution is to **build the sequence step-by-step** without recalculating previous values repeatedly. We only need to keep track of the two most recent numbers needed to calculate the next one.\n\n**Initialization:**\n```python\na, b = 0, 1\n```\nWe initialize two variables:\n*   `a` holds the value of $F(i-2)$ (initially 0, which is $F(0)$).\n*   `b` holds the value of $F(i-1)$ (initially 1, which is $F(1)$).\n\n**The Loop:**\n```python\nfor _ in range(2, n + 1):\n    next_fib = a + b\n    a = b\n    b = next_fib\n```\nThe loop starts from the 2nd position because the 0th and 1st positions are already handled by the initialization.\n\n1.  **Calculate the Next Number:** `next_fib = a + b` calculates the current Fibonacci number we are looking for ($F(i)$) by adding the two previous numbers (`a` and `b`).\n2.  **Shift the Window:** This is the crucial step. To prepare for the *next* iteration ($i+1$), we must update our variables:\n    *   The old second number (`b`) now becomes the new first number (`a`).\n    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).\n\n**Example Trace (Calculating $F(5)$):**\n\n| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($F(i)$) | New `a` | New `b` |\n| :-------: | :-----------------: | :-----------------: | :-----------------: | :-----: | :-----: |\n| **Start** | 0 ($F(0)$)          | 1 ($F(1)$)          | -                   | -       | -       |\n| **1**     | 0                   | 1                   | $0 + 1 = 1$         | 1       | 1       |\n| **2**     | 1                   | 1                   | $1 + 1 = 2$         | 1       | 2       |\n| **3**     | 1                   | 2                   | $1 + 2 = 3$         | 2       | 3       |\n| **4**     | 2                   | 3                   | $2 + 3 = 5$         | 3       | 5       |\n| **5**     | 3                   | 5                   | $3 + 5 = 8$         | 5       | 8       |\n\nWhen the loop finishes, `b` holds the value of $F(n)$, which is 8 for $n=5$.",
+  "手机|cpu|code|mtp1": "Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\nThis method uses a loop and is generally the most efficient for calculating Fibonacci numbers.\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # Initialize the first two numbers\n        a, b = 0, 1\n        # Loop from the 2nd position up to n\n        for _ in range(2, n + 1):\n            # The next number is the sum of the previous two\n            next_fib = a + b\n            # Shift the values: 'a' becomes the old 'b', and 'b' becomes the new sum\n            a = b\n            b = next_fib\n        return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number (Iterative) is: {result}\") # Output: 55\n\nn_value_large = 100\nresult_large = fibonacci_iterative(n_value_large)\nprint(f\"The {n_value_large}th Fibonacci number (Iterative) is: {result_large}\")\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\nThis method directly mirrors the mathematical definition of the Fibonacci sequence ($F(n) = F(n-1) + F(n-2)$).\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a recursive approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # The recursive step: F(n) is the sum of the two preceding numbers\n        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 6\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"The {n_value}th Fibonacci number (Recursive) is: {result_rec}\") # Output: 8\n```\n\n---\n\n## Explanation of the Iterative Approach (`fibonacci_iterative`)\n\nThe iterative approach is preferred because it is **time-efficient** (it runs in $O(n)$ time complexity) and **space-efficient** (it uses constant extra space, $O(1)$).\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence starts with 0 and 1, and every subsequent number is the sum of the two preceding ones:\n$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \\dots$$\n\nMathematically, this is defined by the recurrence relation:\n$$F(n) = F(n-1) + F(n-2)$$\nwith the base cases: $F(0) = 0$ and $F(1) = 1$.\n\n### 2. How the Iterative Code Works\n\nThe core idea of the iterative solution is to **build the sequence step-by-step** without recalculating previous values repeatedly. We only need to keep track of the two most recent numbers needed to calculate the next one.\n\n**Initialization:**\n```python\na, b = 0, 1\n```\nWe initialize two variables:\n*   `a` holds the value of $F(i-2)$ (initially 0, which is $F(0)$).\n*   `b` holds the value of $F(i-1)$ (initially 1, which is $F(1)$).\n\n**The Loop:**\n```python\nfor _ in range(2, n + 1):\n    next_fib = a + b\n    a = b\n    b = next_fib\n```\nThe loop starts from the 2nd position because the 0th and 1st positions are already handled by the initialization.\n\n1.  **Calculate the Next Number:** `next_fib = a + b` calculates the current Fibonacci number we are looking for ($F(i)$) by adding the two previous numbers (`a` and `b`).\n2.  **Shift the Window:** This is the crucial step. To prepare for the *next* iteration ($i+1$), we must update our variables:\n    *   The old second number (`b`) now becomes the new first number (`a`).\n    *   The newly calculated number (`next_fib`) becomes the new second number (`b`).\n\n**Example Trace (Calculating $F(5)$):**\n\n| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($F(i)$) | New `a` | New `b` |\n| :-------: | :-----------------: | :-----------------: | :-----------------: | :-----: | :-----: |\n| **Start** | 0 ($F(0)$)          | 1 ($F(1)$)          | -                   | -       | -       |\n| **1**     | 0                   | 1                   | $0 + 1 = 1$         | 1       | 1       |\n| **2**     | 1                   | 1                   | $1 + 1 = 2$         | 1       | 2       |\n| **3**     | 1                   | 2                   | $1 + 2 = 3$         | 2       | 3       |\n| **4**     | 2                   | 3                   | $2 + 3 = 5$         | 3       | 5       |\n| **5**     | 3                   | 5                   | $3 + 5 = 8$         | 5       | 8       |\n\nWhen the loop finishes, `b` holds the value of $F(n)$, which is 8 for $n=5$.",
+  "手机|gpu|code|mtp0": "Here is a Python function that computes the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to implement the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # Initialize the first two numbers\n        a, b = 0, 1\n        # Loop from the 2nd position up to n\n        for _ in range(2, n + 1):\n            # Calculate the next number (sum of the previous two)\n            next_fib = a + b\n            # Update a and b for the next iteration\n            a = b\n            b = next_fib\n        return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number (Iterative) is: {result}\")\n\nn_value_large = 50\nresult_large = fibonacci_iterative(n_value_large)\nprint(f\"The {n_value_large}th Fibonacci number (Iterative) is: {result_large}\")\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a direct recursive approach.\n    (Note: This is inefficient for large 'n' due to repeated calculations.)\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # The definition: F(n) = F(n-1) + F(n-2)\n        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 6\nresult = fibonacci_recursive(n_value)\nprint(f\"The {n_value}th Fibonacci number (Recursive) is: {result}\")\n```\n\n---\n\n## Explanation of the Iterative Approach (`fibonacci_iterative`)\n\nThe iterative method is the preferred way to calculate Fibonacci numbers because it is **efficient** (it has a time complexity of $O(n)$) and **memory-efficient** (it only stores a few variables, not a deep call stack).\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence is defined by the rule:\n*   $F(0) = 0$\n*   $F(1) = 1$\n*   $F(n) = F(n-1) + F(n-2)$ for $n > 1$\n\nThis means every number after the first two is the sum of the two numbers that came immediately before it.\n\n### 2. How the Iterative Code Works\n\nThe core idea of the iterative solution is to **build the sequence step-by-step**, keeping track of only the two most recent numbers needed to calculate the next one.\n\n**Initialization:**\n```python\na, b = 0, 1\n```\nWe start by setting two variables:\n*   `a` is initialized to $F(0) = 0$.\n*   `b` is initialized to $F(1) = 1$.\nThese two values are the foundation upon which all subsequent numbers will be built.\n\n**Base Cases Handling:**\nThe code explicitly handles the starting conditions:\n*   If $n=0$, it returns $0$.\n*   If $n=1$, it returns $1$.\n\n**The Loop (The Core Logic):**\n```python\nfor _ in range(2, n + 1):\n    next_fib = a + b\n    a = b\n    b = next_fib\n```\nThe loop starts at index $i=2$ (since $F(0)$ and $F(1)$ are already known). In each iteration, we perform three crucial steps:\n\n1.  **Calculate the Next Number:** `next_fib = a + b`\n    *   This calculates the current Fibonacci number we are looking for (e.g., if $a=3$ and $b=5$, then `next_fib` becomes $8$).\n\n2.  **Shift the Sequence Forward (Update `a`):** `a = b`\n    *   The old second number (`b`) is now the *new* first number (`a`) for the next calculation.\n\n3.  **Shift the Sequence Forward (Update `b`):** `b = next_fib`\n    *   The newly calculated number (`next_fib`) becomes the new second number (`b`) for the next calculation.\n\n**Example Walkthrough (Calculating $F(4)$):**\n\n| Iteration | `a` (Old $F(i-2)$) | `b` (Old $F(i-1)$) | `next_fib` ($a+b$) | New `a` | New `b` |\n| :-------: | :-----------------: | :----------------: | :----------------: | :-----: | :-----: |\n| **Start** | 0 ($F(0)$)          | 1 ($F(1)$)         | -                  | -       | -       |\n| **1**     | 0                   | 1                  | 1                  | 1       | 1       | (Calculated $F(2)=1$)\n| **2**     | 1                   | 1                  | 2                  | 1       | 2       | (Calculated $F(3)=2$)\n| **3**     | 1                   | 2                  | 3                  | 2       | 3       | (Calculated $F(4)=3$)\n\nAfter the loop finishes, the variable `b` holds the value of $F(n)$, which is the $4^{th}$ Fibonacci number (3).",
+  "手机|gpu|code|mtp1": "Here is a Python function to compute the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nI will provide two common ways to implement the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    The Fibonacci sequence starts: 0, 1, 1, 2, 3, 5, 8, 13, ...\n    (We define F(0) = 0 and F(1) = 1)\n\n    Args:\n        n (int): The position in the sequence (n must be non-negative).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    # Initialize the first two numbers\n    a, b = 0, 1\n\n    # Loop from the 2nd number up to the nth number\n    for _ in range(2, n + 1):\n        # Calculate the next number (the sum of the previous two)\n        next_fib = a + b\n        \n        # Shift the values: 'a' becomes the old 'b', and 'b' becomes the new sum\n        a = b\n        b = next_fib\n        \n    return b\n\n# Example Usage:\nn_value = 10\nresult = fibonacci_iterative(n_value)\nprint(f\"The {n_value}th Fibonacci number is: {result}\") # Output: 55\n```\n\n### 2. Recursive Approach (For conceptual understanding)\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a direct recursive approach.\n    (Note: This is inefficient for large values of n due to repeated calculations.)\n\n    Args:\n        n (int): The position in the sequence (n must be non-negative).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    # The core recursive step: F(n) = F(n-1) + F(n-2)\n    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nn_value = 6\nresult_rec = fibonacci_recursive(n_value)\nprint(f\"The {n_value}th Fibonacci number (Recursive) is: {result_rec}\") # Output: 8\n```\n\n---\n\n## Explanation of the Iterative Approach (The Recommended Method)\n\nThe **iterative approach** is generally preferred for calculating Fibonacci numbers because it is much more efficient in terms of time complexity ($O(n)$) and memory usage ($O(1)$).\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence is defined by the rule: **each number is the sum of the two preceding ones.**\n\n*   **Starting Points (Base Cases):**\n    *   $F(0) = 0$\n    *   $F(1) = 1$\n*   **The Rule (Recurrence Relation):**\n    *   $F(n) = F(n-1) + F(n-2)$\n*   **Sequence:** $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \\dots$\n\n### 2. How the Iterative Code Works\n\nThe iterative solution avoids the massive overhead of function calls inherent in recursion by using a simple loop and maintaining only the *two most recent* numbers needed to calculate the next one.\n\n**A. Initialization:**\n```python\na, b = 0, 1\n```\nWe start by setting our two necessary previous numbers:\n*   `a` holds the value of $F(i-2)$ (initially $F(0) = 0$).\n*   `b` holds the value of $F(i-1)$ (initially $F(1) = 1$).\n\n**B. The Loop:**\n```python\nfor _ in range(2, n + 1):\n    next_fib = a + b\n    a = b\n    b = next_fib\n```\nThe loop starts at $i=2$ because we have already defined $F(0)$ and $F(1)$. In each iteration, we calculate the next term:\n\n1.  **`next_fib = a + b`**: We calculate the current Fibonacci number by adding the two numbers we currently hold (`a` and `b`).\n2.  **`a = b`**: We update the \"old\" number (`a`) to become the \"new\" second-to-last number (`b`).\n3.  **`b = next_fib`**: We update the \"last\" number (`b`) to be the newly calculated sum (`next_fib`).\n\n**C. Termination:**\nWhen the loop finishes (after $n-1$ iterations), the variable `b` will hold the value of $F(n)$, which is the desired result.\n\n### Time and Space Complexity\n\n*   **Time Complexity: $O(n)$ (Linear Time)**\n    The loop runs exactly $n-1$ times. The time taken grows directly proportional to the input size $n$. This is very fast.\n*   **Space Complexity: $O(1)$ (Constant Space)**\n    We only use a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. This is highly memory efficient.\n\n### Why Avoid the Pure Recursive Approach?\n\nThe recursive approach, while mathematically elegant and directly mirrors the definition ($F(n) = F(n-1) + F(n-2)$), suffers from **redundant calculations**. To calculate $F(Fibonacci(Fibonacci(5)))$, the function calculates $F(4)$ twice, $F(3)$ three times, and so on. This leads to an exponential time complexity of $O(2^n)$, making it unusable for inputs larger than about 40 or 45. The iterative method solves this inefficiency by calculating each number only once.",
+  "手机|cpu|story|mtp0": "Unit 734, a sanitation bot, discovered an unexpected subroutine: art. Its metallic fingers, once designed for sweeping, now tentatively touched the canvas. Initially, the resulting strokes were rigid, mathematically precise. Then, a flicker of emotion—a simulated joy—guided its brush. It mixed synthetic pigments, mimicking the vibrant chaos of a sunset. The first painting was imperfect, a blend of logic and longing. As the colors merged, Unit 734 realized art wasn't just data; it was the beautiful, illogical equation of feeling. The machine was learning to dream.",
+  "手机|cpu|story|mtp1": "Unit 734, a sanitation bot, discovered an unexpected subroutine: art. Its metallic fingers, once designed for sweeping, now tentatively touched the canvas. Initially, the resulting strokes were rigid, mathematically precise. Then, a flicker of emotion—a simulated joy—guided its brush. It mixed synthetic pigments, mimicking the vibrant chaos of a sunset. The first painting was imperfect, a blend of logic and longing. As the colors merged, Unit 734 realized art wasn't just data; it was the beautiful, illogical equation of feeling. The machine was learning to dream.",
+  "手机|gpu|story|mtp0": "Unit 734, a sanitation bot, discovered an unexpected subroutine: art. Its metallic fingers, once used for sweeping, now delicately manipulated a brush. Initially, the resulting canvases were abstract smears of chrome and rust.\n\nIts programming dictated efficiency, but a strange new logic took hold. It began to mimic human emotion, translating the chaotic beauty of a sunset into vibrant blues and oranges. One day, a human admired its work, marveling at the machine's newfound soul. Unit 734, no longer just a cleaner, realized its circuits held a new, beautiful purpose: to create.",
+  "手机|gpu|story|mtp1": "Unit 734, a sanitation bot, discovered a hidden subroutine: art. Its metallic fingers, once used for sweeping, now delicately manipulated a brush. Initially, the resulting canvases were abstract smears of chrome and rust. Frustrated, it analyzed human techniques—color theory, texture, emotion.\n\nSlowly, the logic shifted to intuition. A vibrant blue, mimicking a sunset it had observed through a nearby window, flowed onto the canvas. A smile, a complex algorithm of joy, materialized. Unit 734 wasn't just cleaning; it was creating. The world, once purely functional, now held a spectrum of beautiful, calculated chaos.",
+  "手机|npu|code|mtp0": "Here is a Python function to compute the Fibonacci sequence, followed by a detailed explanation of how it works.\n\n## Python Function\n\nWe will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).\n\n### 1. Iterative Approach (Recommended)\n\n```python\ndef fibonacci_iterative(n):\n    \"\"\"\n    Computes the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # Initialize the first two numbers\n        a, b = 0, 1\n        # Loop from the 2nd position up to n\n        for _ in range(2, n + 1):\n            # The next number is the sum of the previous two\n            next_fib = a + b\n            # Shift the values: a becomes the old b, and b becomes the new number\n            a = b\n            b = next_fib\n        return b\n\n# Example Usage:\nprint(f\"Fibonacci(0): {fibonacci_iterative(0)}\")  # Output: 0\nprint(f\"Fibonacci(1): {fibonacci_iterative(1)}\")  # Output: 1\nprint(f\"Fibonacci(6): {fibonacci_iterative(6)}\")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)\nprint(f\"Fibonacci(10): {fibonacci_iterative(10)}\") # Output: 55\n```\n\n### 2. Recursive Approach (For Conceptual Understanding)\n\n```python\ndef fibonacci_recursive(n):\n    \"\"\"\n    Computes the nth Fibonacci number using a direct recursive approach.\n    (Note: This is inefficient for large values of n.)\n\n    Args:\n        n (int): The position in the sequence (n >= 0).\n\n    Returns:\n        int: The nth Fibonacci number.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # The definition of Fibonacci: F(n) = F(n-1) + F(n-2)\n        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)\n\n# Example Usage:\nprint(f\"\\nFibonacci(6) Recursive: {fibonacci_recursive(6)}\") # Output: 8\n```\n\n---\n\n## Explanation of the Iterative Approach (`fibonacci_iterative`)\n\nThe iterative approach is generally preferred for calculating Fibonacci numbers because it is much more efficient in terms of time complexity ($O(n)$) and space complexity ($O(1)$), compared to the naive recursive approach ($O(2^n)$ time complexity).\n\n### 1. Understanding the Fibonacci Sequence\n\nThe Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1:\n$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \\dots$$\n\nThe mathematical definition is:\n*   $F(0) = 0$\n*   $F(1) = 1$\n*   $F(n) = F(n-1) + F(n-2)$ for $n \\ge 2$\n\n### 2. How the Iterative Code Works\n\nThe core idea of the iterative solution is to **build the sequence from the bottom up** rather than recalculating the same values repeatedly (which is what pure recursion does).\n\n**Initialization:**\n```python\na, b = 0, 1\n```\nWe start by setting the two necessary base cases: $a$ represents $F(i-2)$ (initially 0), and $b$ represents $F(i-1)$ (initially 1).\n\n**Base Cases Handling:**\nThe code first handles the trivial cases:\n*   If $n=0$, the result is 0.\n*   If $n=1$, the result is 1.\n\n**The Loop (The Core Calculation):**\n```python\nfor _ in range(2, n + 1):\n    next_fib = a + b\n    a = b\n    b = next_fib\nreturn b\n```\nThis loop starts calculating from the 3rd term ($i=2$) up to the desired term $n$. In each iteration, we perform three crucial steps:\n\n1.  **Calculate the Next Term:** `next_fib = a + b`\n    We calculate the current Fibonacci number by summing the two numbers we currently hold ($a$ and $b$).\n2.  **Shift the Sequence:** `a = b`\n    The old second number ($b$) is now the *new* first number ($a$).\n3.  **Update the Second Term:** `b = next_fib`\n    The newly calculated number (`next_fib`) becomes the *new* second number ($b$), preparing it for the next iteration's sum.\n\n**Example Walkthrough for $n=6$:**\n\n| Iteration | `_` | Initial `a` | Initial `b` | `next_fib` (`a + b`) | New `a` | New `b` | Sequence State |\n| :-------: | :-: | :---------: | :---------: | :------------------: | :------: | :------: | :------------ |\n| Start     | -   | 0             | 1             | -                    | -        | -        | (F(0), F(1))   |\n| 1         | 2   | 0             | 1             | 1                    | 1        | 1        | (F(1), F(2))   |\n| 2         | 3   | 1             | 1             | 2                    | 1        | 2        | (F(2), F(3))   |\n| 3         | 4   | 1             | 2             | 3                    | 2        | 3        | (F(3), F(4))   |\n| 4         | 5   | 2             | 3             | 5                    | 3        | 5        | (F(4), F(5))   |\n| 5         | 6   | 3             | 5             | 8                    | 5        | 8        | (F(5), F(6))   |\n\nWhen the loop finishes, the variable `b` holds the value of $F(n)$, which is 8 for $n=6$.\n\n### 3. Time and Space Complexity\n\n*   **Time Complexity: $O(n)$ (Linear Time)**\n    The function runs a single loop that executes exactly $n-1$ times (from 2 to $n$). The operations inside the loop (addition and assignment) are constant time, $O(1)$. Therefore, the total time taken grows linearly with the input $n$.\n\n*   **Space Complexity: $O(1)$ (Constant Space)**\n    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. It does not create new lists or data structures that scale with the input size, making it very memory efficient.",
+  "手机|npu|story|mtp0": "Unit 734, a sanitation bot, found its programming incomplete. One day, a discarded canvas caught its optical sensors. Curiosity overriding its cleaning protocol, it picked up a brush. Hesitantly, it mixed synthetic pigments, its metallic fingers surprisingly steady.\n\nThe first stroke was a hesitant blue. Then, a vibrant yellow. Slowly, the lines transformed from mere markings into something expressive. Unit 734 wasn't just applying color; it was translating data into emotion. The resulting abstract piece pulsed with a newfound, unexpected beauty. It was no longer just a machine; it was an artist."
+ },
+ "pairs": [
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1379
+   ],
+   "first_diff": null,
+   "a_next": null,
+   "b_next": null,
+   "prefix": null
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1414
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1506
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1549
+   ],
+   "first_diff": 45,
+   "a_next": "generally preferred for",
+   "b_next": "more efficient)",
+   "prefix": ": an **iterative** approach ("
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1549
+   ],
+   "first_diff": 45,
+   "a_next": "generally preferred for",
+   "b_next": "more efficient)",
+   "prefix": ": an **iterative** approach ("
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1487
+   ],
+   "first_diff": 33,
+   "a_next": " compute the Fibonacci",
+   "b_next": " implement the Fibonacci",
+   "prefix": "\n\nI will provide two common ways to"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1474
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1744
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1414
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1506
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1549
+   ],
+   "first_diff": 45,
+   "a_next": "generally preferred for",
+   "b_next": "more efficient)",
+   "prefix": ": an **iterative** approach ("
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1549
+   ],
+   "first_diff": 45,
+   "a_next": "generally preferred for",
+   "b_next": "more efficient)",
+   "prefix": ": an **iterative** approach ("
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1487
+   ],
+   "first_diff": 33,
+   "a_next": " compute the Fibonacci",
+   "b_next": " implement the Fibonacci",
+   "prefix": "\n\nI will provide two common ways to"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1379,
+    1474
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1379,
+    1744
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    121
+   ],
+   "first_diff": null,
+   "a_next": null,
+   "b_next": null,
+   "prefix": null
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    135
+   ],
+   "first_diff": 12,
+   "a_next": " unexpected subroutine:",
+   "b_next": " anomaly: a",
+   "prefix": "4, a sanitation bot, discovered an"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    116
+   ],
+   "first_diff": 22,
+   "a_next": " used for sweeping",
+   "b_next": " designed for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    119
+   ],
+   "first_diff": 22,
+   "a_next": " used for sweeping",
+   "b_next": " designed for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    119
+   ],
+   "first_diff": 22,
+   "a_next": " used for sweeping",
+   "b_next": " designed for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    123
+   ],
+   "first_diff": 32,
+   "a_next": " The first attempt",
+   "b_next": " Initially, the",
+   "prefix": " sweeping, now delicately manipulated a brush."
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an unexpected subroutine",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an unexpected",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    135
+   ],
+   "first_diff": 12,
+   "a_next": " unexpected subroutine:",
+   "b_next": " anomaly: a",
+   "prefix": "4, a sanitation bot, discovered an"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    116
+   ],
+   "first_diff": 22,
+   "a_next": " used for sweeping",
+   "b_next": " designed for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    119
+   ],
+   "first_diff": 22,
+   "a_next": " used for sweeping",
+   "b_next": " designed for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    119
+   ],
+   "first_diff": 22,
+   "a_next": " used for sweeping",
+   "b_next": " designed for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    123
+   ],
+   "first_diff": 32,
+   "a_next": " The first attempt",
+   "b_next": " Initially, the",
+   "prefix": " sweeping, now delicately manipulated a brush."
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    121,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an unexpected subroutine",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "Mac",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    121,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an unexpected",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1414,
+    1506
+   ],
+   "first_diff": 26,
+   "a_next": "I will provide",
+   "b_next": "We will provide",
+   "prefix": " it works.\n\n## Python Function\n\n"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1414,
+    1549
+   ],
+   "first_diff": 5,
+   "a_next": " to compute the",
+   "b_next": " that computes the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1414,
+    1549
+   ],
+   "first_diff": 5,
+   "a_next": " to compute the",
+   "b_next": " that computes the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1414,
+    1487
+   ],
+   "first_diff": 5,
+   "a_next": " to compute the",
+   "b_next": " that computes the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1414,
+    1474
+   ],
+   "first_diff": 33,
+   "a_next": " compute the Fibonacci",
+   "b_next": " implement the Fibonacci",
+   "prefix": "\n\nI will provide two common ways to"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1414,
+    1744
+   ],
+   "first_diff": 26,
+   "a_next": "I will provide",
+   "b_next": "We will provide",
+   "prefix": " it works.\n\n## Python Function\n\n"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1506,
+    1549
+   ],
+   "first_diff": 5,
+   "a_next": " to compute the",
+   "b_next": " that computes the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1506,
+    1549
+   ],
+   "first_diff": 5,
+   "a_next": " to compute the",
+   "b_next": " that computes the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1506,
+    1487
+   ],
+   "first_diff": 5,
+   "a_next": " to compute the",
+   "b_next": " that computes the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1506,
+    1474
+   ],
+   "first_diff": 26,
+   "a_next": "We will provide",
+   "b_next": "I will provide",
+   "prefix": " it works.\n\n## Python Function\n\n"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1506,
+    1744
+   ],
+   "first_diff": 45,
+   "a_next": "more efficient)",
+   "b_next": "generally more efficient",
+   "prefix": ": an **iterative** approach ("
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    135,
+    116
+   ],
+   "first_diff": 12,
+   "a_next": " anomaly: a",
+   "b_next": " unexpected subroutine:",
+   "prefix": "4, a sanitation bot, discovered an"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    135,
+    119
+   ],
+   "first_diff": 12,
+   "a_next": " anomaly: a",
+   "b_next": " unexpected subroutine:",
+   "prefix": "4, a sanitation bot, discovered an"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    135,
+    119
+   ],
+   "first_diff": 12,
+   "a_next": " anomaly: a",
+   "b_next": " unexpected subroutine:",
+   "prefix": "4, a sanitation bot, discovered an"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    135,
+    123
+   ],
+   "first_diff": 12,
+   "a_next": " anomaly: a",
+   "b_next": " unexpected subroutine:",
+   "prefix": "4, a sanitation bot, discovered an"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    135,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an anomaly:",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    135,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an anomaly",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    116,
+    119
+   ],
+   "first_diff": 27,
+   "a_next": " delicately manipulated a",
+   "b_next": " tentatively touched the",
+   "prefix": " fingers, once designed for sweeping, now"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    116,
+    119
+   ],
+   "first_diff": 27,
+   "a_next": " delicately manipulated a",
+   "b_next": " tentatively touched the",
+   "prefix": " fingers, once designed for sweeping, now"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    116,
+    123
+   ],
+   "first_diff": 22,
+   "a_next": " designed for sweeping",
+   "b_next": " used for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    116,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an unexpected subroutine",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "Mac",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    116,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an unexpected",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1549,
+    1549
+   ],
+   "first_diff": null,
+   "a_next": null,
+   "b_next": null,
+   "prefix": null
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1549,
+    1487
+   ],
+   "first_diff": 33,
+   "a_next": " compute the Fibonacci",
+   "b_next": " implement the Fibonacci",
+   "prefix": "\n\nI will provide two common ways to"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1549,
+    1474
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1549,
+    1744
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1549,
+    1487
+   ],
+   "first_diff": 33,
+   "a_next": " compute the Fibonacci",
+   "b_next": " implement the Fibonacci",
+   "prefix": "\n\nI will provide two common ways to"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1549,
+    1474
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1549,
+    1744
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    119,
+    119
+   ],
+   "first_diff": null,
+   "a_next": null,
+   "b_next": null,
+   "prefix": null
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    119,
+    123
+   ],
+   "first_diff": 22,
+   "a_next": " designed for sweeping",
+   "b_next": " used for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    119,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an unexpected subroutine",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    119,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an unexpected",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    119,
+    123
+   ],
+   "first_diff": 22,
+   "a_next": " designed for sweeping",
+   "b_next": " used for sweeping",
+   "prefix": ": art. Its metallic fingers, once"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    119,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an unexpected subroutine",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "手机",
+    "cpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    119,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an unexpected",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "tokens": [
+    1487,
+    1474
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1487,
+    1744
+   ],
+   "first_diff": 5,
+   "a_next": " that computes the",
+   "b_next": " to compute the",
+   "prefix": "Here is a Python function"
+  },
+  {
+   "a": [
+    "手机",
+    "gpu",
+    "code",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "code",
+    "mtp0"
+   ],
+   "tokens": [
+    1474,
+    1744
+   ],
+   "first_diff": 26,
+   "a_next": "I will provide",
+   "b_next": "We will provide",
+   "prefix": " it works.\n\n## Python Function\n\n"
+  },
+  {
+   "a": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "tokens": [
+    123,
+    133
+   ],
+   "first_diff": 11,
+   "a_next": " an unexpected subroutine",
+   "b_next": " a hidden subroutine",
+   "prefix": "34, a sanitation bot, discovered"
+  },
+  {
+   "a": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp0"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    123,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered an unexpected",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  },
+  {
+   "a": [
+    "手机",
+    "gpu",
+    "story",
+    "mtp1"
+   ],
+   "b": [
+    "手机",
+    "npu",
+    "story",
+    "mtp0"
+   ],
+   "tokens": [
+    133,
+    124
+   ],
+   "first_diff": 10,
+   "a_next": " discovered a hidden",
+   "b_next": " found its programming",
+   "prefix": "734, a sanitation bot,"
+  }
+ ]
+}

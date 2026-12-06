@@ -1,0 +1,671 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796495692.556501   14733 litert_lm_lib.cc:824] Choose backend: npu
+I0000 00:00:1796495692.556660   14733 litert_lm_lib.cc:1083] executor_settings: backend: NPU
+backend_config:
+enable_neon_for_npu_greedy_sampling: nullopt
+use_hw_masking_for_npu: nullopt
+use_hw_cache_update_for_npu: nullopt
+use_hw_ple_for_npu: nullopt
+enable_npu_debug_logging: false
+
+max_tokens: 4096
+activation_data_type: Not set
+max_num_images: 4
+lora_rank: 0
+pad_token_id: -1
+cache_dir: 
+cache_file: Not set
+litert_dispatch_lib_dir: /data/local/tmp/litertlm-v020/npu
+model_assets: model_path: /data/local/tmp/litertlm/model-e2b-npu.litertlm
+fake_weights_mode: FAKE_WEIGHTS_NONE
+
+advanced_settings: prefill_batch_sizes: []
+num_output_candidates: 1
+configure_magic_numbers: true
+allow_context_length_expansion: false
+verify_magic_numbers: false
+clear_kv_cache_before_prefill: true
+num_logits_to_print_after_decode: 0
+gpu_madvise_original_shared_tensors: true
+gpu_enable_metal_residency_set: false
+is_benchmark: true
+enable_profiling: false
+preferred_device_substr: 
+num_threads_to_upload: -1
+num_threads_to_compile: -1
+convert_weights_on_gpu: true
+wait_for_weights_conversion_complete_in_benchmark: true
+optimize_shader_compilation: true
+cache_compiled_shaders_only: false
+share_constant_tensors: true
+sampler_handles_input: true
+allow_src_quantized_fc_conv_ops: Not set
+hint_waiting_for_completion: Not set
+gpu_context_low_priority: Not set
+enable_speculative_decoding: false
+disable_delegate_clustering: false
+hint_kernel_batch_size: Not set
+error_on_invalid_sampled_token_id: false
+mtp_gating_config: Not set
+
+speculative_decoding_config: SpeculativeDecodingConfig{mode: Not set, lenience: Not set}
+
+I0000 00:00:1796495692.556726   14733 litert_lm_lib.cc:1090] vision_executor_settings: not set
+I0000 00:00:1796495692.556732   14733 litert_lm_lib.cc:1096] audio_executor_settings: not set
+I0000 00:00:1796495692.556741   14733 litert_lm_lib.cc:1119] Creating engine
+W0000 00:00:1796495692.558867   14734 litert_lm_loader.cc:441] Section not found: SP_Tokenizer (tf_lite_prefill_decode)
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007bd8c90e20, name=NpuAccelerator
+INFO: [npu_registry.cc:30] NPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007bd8c91fa0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796495692.559181   14733 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+I0000 00:00:1796495692.559884   14733 llm_litert_npu_compiled_model_executor.cc:3175] Detected NPU prefill size: 128 (signature "prefill_128").
+WARNING: [compiled_model.cc:1003] Compiler plugin path is provided in the environment, but the model is pre-compiled. Plugins won't be applied.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [litert_dispatch.cc:208] Loading shared library: /data/local/tmp/litertlm-v020/npu/libLiteRtDispatch_Qualcomm.so
+INFO: [common.h:190] 
+
++------------------------------------------+
+|              ::qnn::Options              |
++------------------------------------------+
+[GENERAL]
+  LogLevel                 : Off(0)
+  BackendType              : Htp(2)
+  Profiling                : Off(0)
+  QnnLibDir                :
+  DspSkelDir               :
+  UseInt64BiasAsInt32      : true
+  OpNameFormat             : Basic(0)
+  EnableWeightSharing      : false
+  EnableJustInTime         : false
+  GraphPriority            : Default(0)
+  GraphIOTensorMemType     : MemHandle(1)
+  CustomOpPackage          :
+    name                   :
+    interface_provider     :
+    compile_package_path   :
+    dispatch_package_path  :
+    target                 :
+    GraphTransform         :
+[HTP]
+  UseConvHMX               : true
+  UseFoldReLU              : true
+  HtpDlbc                  : false
+  HtpDlbcWeights           : false
+  HtpPPoint                : 0
+  HtpWeightSharingChannelTileSize : 0
+  HtpPerformanceMode       : Burst(2)
+  HtpPerfCtrlMode          : Manual(0)
+  HtpPdSession             : Unsigned(0)
+  VtcmSize                 : 0
+  HtpDeviceId              : 0
+  HtpContextInitAcceleration : false
+  NumHvxThreads            : 0
+  HtpFileReadMemoryBudgetMB : 16
+  OptimizationLevel        : HtpOptimizeForInferenceO3(2)
+[IR]
+  IrJsonDir                :
+  DlcDir                   :
+[SAVER]
+  SaverOutputDir           :
+[DSP]
+  DspPerformanceMode       : Default(0)
+  DspPerfCtrlMode          : Manual(0)
+  DspPdSession             : Unsigned(0)
+  DspEncoding              : Static(0)
+[GPU]
+  GpuPerformanceMode       : High(1)
+  GpuPrecision             : Fp16(2)
+[LPAI]
+  LpaiTarget               : Adsp(2)
+  LpaiFps                  : 1
+  LpaiFtrtRatio            : 10
+  LpaiClientPerfType       : Default(0)
+  LpaiCoreAffinityType     : Default(0)
+  LpaiCoreSelection        : 0
+[DEBUG]
+  DumpTensorIds            :
+  SchematicDir             :
+
+INFO: [qnn_manager.cc:568] Configuring ADSP_LIBRARY_PATH with dir: /data/local/tmp/litertlm-v020/npu
+INFO: [qnn_manager.cc:212] Loading qnn shared library from "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so"
+INFO: [qnn_manager.cc:212] Loading qnn shared library from "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so"
+INFO: [qnn_manager.cc:249] Loaded qnn shared library
+INFO: [compiled_model.cc:1293] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:248] Creating new QNN context for bytecode 0x7b710c3d70 (size 1182060544)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 1 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:243] Reusing cached QNN context for bytecode 0x7b710c3d70 (size 1182060544)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796495693.355335   14733 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+WARNING: [compiled_model.cc:1003] Compiler plugin path is provided in the environment, but the model is pre-compiled. Plugins won't be applied.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [dispatch_delegate.cc:103] DispatchDelegate::DispatchDelegate
+INFO: [dispatch_accelerator.cc:138] Dispatch delegate getting hooks.
+INFO: [dispatch_delegate.cc:192] Lazy initializing Dispatch API for GetHooks.
+INFO: [compiled_model.cc:1293] Accelerator returned null hooks.
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 1 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:248] Creating new QNN context for bytecode 0x7ee9129170 (size 430080)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 4 ().
+WARNING: [context_binary_info.cc:227] Context binary (2.44.0) is older than the current SDK (2.51.1). Consider regenerating it for optimal performance and compatibility.
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_0
+INFO: [context_binary_info.cc:112] Found qnn graph: qnn_partition_1
+INFO: [litert_dispatch_device_context.cc:243] Reusing cached QNN context for bytecode 0x7ee9129170 (size 430080)
+INFO: [dispatch_delegate.cc:133] DispatchDelegate::Initialize 
+VERBOSE: Replacing 18 out of 20 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 2 ().
+VERBOSE: Replacing 18 out of 20 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 5 ().
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_embedder).
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_embedder_128).
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_embedder).
+VERBOSE: Replacing 2 out of 8 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_embedder_128).
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoi_embedding with locked address
+WARNING: [compiled_model.cc:1732] Failed to apply compiler plugins: No compiler plugin found
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2208] Tracked constant output tensor eoa_embedding with locked address
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (decode_per_layer_embedder).
+VERBOSE: Replacing 1 out of 42 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 1 (prefill_per_layer_embedder_128).
+I0000 00:00:1796495693.757907   14733 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796495693.759436   14733 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796495693.759506   14733 litert_lm_lib.cc:1430] Running single-turn conversation
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007bd8c9a660, name=LiteRT GPU
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb400007bd8c99e80, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1796495693.783605   14733 tasks.cc:736] Failed to get prefill profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+W0000 00:00:1796495736.543342   14733 tasks.cc:826] Failed to get decode profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796495736.543713   14733 litert_lm_lib.cc:257] Captured model output: Here is a Python function to compute the Fibonacci sequence, followed by a detailed explanation of how it works.
+
+## Python Function
+
+We will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).
+
+### 1. Iterative Approach (Recommended)
+
+```python
+def fibonacci_iterative(n):
+    """
+    Computes the nth Fibonacci number using an iterative approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # Initialize the first two numbers
+        a, b = 0, 1
+        # Loop from the 2nd position up to n
+        for _ in range(2, n + 1):
+            # The next number is the sum of the previous two
+            next_fib = a + b
+            # Shift the values: a becomes the old b, and b becomes the new number
+            a = b
+            b = next_fib
+        return b
+
+# Example Usage:
+print(f"Fibonacci(0): {fibonacci_iterative(0)}")  # Output: 0
+print(f"Fibonacci(1): {fibonacci_iterative(1)}")  # Output: 1
+print(f"Fibonacci(6): {fibonacci_iterative(6)}")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)
+print(f"Fibonacci(10): {fibonacci_iterative(10)}") # Output: 55
+```
+
+### 2. Recursive Approach (For Conceptual Understanding)
+
+```python
+def fibonacci_recursive(n):
+    """
+    Computes the nth Fibonacci number using a direct recursive approach.
+    (Note: This is inefficient for large values of n.)
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # The definition of Fibonacci: F(n) = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+# Example Usage:
+print(f"\nFibonacci(6) Recursive: {fibonacci_recursive(6)}") # Output: 8
+```
+
+---
+
+## Explanation of the Iterative Approach (`fibonacci_iterative`)
+
+The iterative approach is generally preferred for calculating Fibonacci numbers because it is much more efficient in terms of time complexity ($O(n)$) and space complexity ($O(1)$), compared to the naive recursive approach ($O(2^n)$ time complexity).
+
+### 1. Understanding the Fibonacci Sequence
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1:
+$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \dots$$
+
+The mathematical definition is:
+*   $F(0) = 0$
+*   $F(1) = 1$
+*   $F(n) = F(n-1) + F(n-2)$ for $n \ge 2$
+
+### 2. How the Iterative Code Works
+
+The core idea of the iterative solution is to **build the sequence from the bottom up** rather than recalculating the same values repeatedly (which is what pure recursion does).
+
+**Initialization:**
+```python
+a, b = 0, 1
+```
+We start by setting the two necessary base cases: $a$ represents $F(i-2)$ (initially 0), and $b$ represents $F(i-1)$ (initially 1).
+
+**Base Cases Handling:**
+The code first handles the trivial cases:
+*   If $n=0$, the result is 0.
+*   If $n=1$, the result is 1.
+
+**The Loop (The Core Calculation):**
+```python
+for _ in range(2, n + 1):
+    next_fib = a + b
+    a = b
+    b = next_fib
+return b
+```
+This loop starts calculating from the 3rd term ($i=2$) up to the desired term $n$. In each iteration, we perform three crucial steps:
+
+1.  **Calculate the Next Term:** `next_fib = a + b`
+    We calculate the current Fibonacci number by summing the two numbers we currently hold ($a$ and $b$).
+2.  **Shift the Sequence:** `a = b`
+    The old second number ($b$) is now the *new* first number ($a$).
+3.  **Update the Second Term:** `b = next_fib`
+    The newly calculated number (`next_fib`) becomes the *new* second number ($b$), preparing it for the next iteration's sum.
+
+**Example Walkthrough for $n=6$:**
+
+| Iteration | `_` | Initial `a` | Initial `b` | `next_fib` (`a + b`) | New `a` | New `b` | Sequence State |
+| :-------: | :-: | :---------: | :---------: | :------------------: | :------: | :------: | :------------ |
+| Start     | -   | 0             | 1             | -                    | -        | -        | (F(0), F(1))   |
+| 1         | 2   | 0             | 1             | 1                    | 1        | 1        | (F(1), F(2))   |
+| 2         | 3   | 1             | 1             | 2                    | 1        | 2        | (F(2), F(3))   |
+| 3         | 4   | 1             | 2             | 3                    | 2        | 3        | (F(3), F(4))   |
+| 4         | 5   | 2             | 3             | 5                    | 3        | 5        | (F(4), F(5))   |
+| 5         | 6   | 3             | 5             | 8                    | 5        | 8        | (F(5), F(6))   |
+
+When the loop finishes, the variable `b` holds the value of $F(n)$, which is 8 for $n=6$.
+
+### 3. Time and Space Complexity
+
+*   **Time Complexity: $O(n)$ (Linear Time)**
+    The function runs a single loop that executes exactly $n-1$ times (from 2 to $n$). The operations inside the loop (addition and assignment) are constant time, $O(1)$. Therefore, the total time taken grows linearly with the input $n$.
+
+*   **Space Complexity: $O(1)$ (Constant Space)**
+    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. It does not create new lists or data structures that scale with the input size, making it very memory efficient.
+I0000 00:00:1796495736.543819   14733 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.13 ms
+    - Init Executor: 1197.17 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.92 ms
+    - Init Tokenizer: 99.72 ms
+    - Init Total: 1199.37 ms
+--------------------------------------------------
+  Time to first token: 0.04 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 26 tokens in 20.089375ms duration.
+      Prefill Speed: 1294.22 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 1745 tokens in 42.759668265s duration.
+      Decode Speed: 40.81 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796495736.573248   14733 litert_lm_lib.cc:612] Peak system ram usage: 517.406MB.
+I0000 00:00:1796495736.573275   14733 litert_lm_lib.cc:613] Memory usage: max resident set size/physical footprint = 529.824 MB, total non-mmapped heap size = 1.84467e+13 MB, in-use heap size = 1.84467e+13 MB, private footprint = 542.54 MB
+I0000 00:00:1796495736.573311   14733 litert_lm_lib.cc:615] Peak private footprint: 517.406MB.
+I0000 00:00:1796495736.573324   14733 litert_lm_lib.cc:589] Peak accelerator memory usage: 1357.51MB.
+I0000 00:00:1796495736.573347   14733 litert_lm_lib.cc:599] Peak accelerator memory usage breakdown: system=1357.51 MB
+I0000 00:00:1796495736.573419   14733 litert_lm_lib.cc:604]   -   848.00 MB  NSW:c1:g256<qnn...on0> (Inode 16339)
+I0000 00:00:1796495736.573436   14733 litert_lm_lib.cc:604]   -   270.00 MB  SW:c1 (Inode 16332)
+I0000 00:00:1796495736.573441   14733 litert_lm_lib.cc:604]   -    38.35 MB  system (Inode 16341)
+I0000 00:00:1796495736.573458   14733 litert_lm_lib.cc:604]   -    36.05 MB  system (Inode 16335)
+I0000 00:00:1796495736.573486   14733 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 16350)
+I0000 00:00:1796495736.573504   14733 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 16351)
+I0000 00:00:1796495736.573509   14733 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 16349)
+I0000 00:00:1796495736.573525   14733 litert_lm_lib.cc:604]   -    12.61 MB  system (Inode 16321)
+I0000 00:00:1796495736.573543   14733 litert_lm_lib.cc:604]   -     4.38 MB  system (Inode 16396)
+I0000 00:00:1796495736.573548   14733 litert_lm_lib.cc:604]   -     4.00 MB  system (Inode 16324)
+I0000 00:00:1796495736.573565   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16384)
+I0000 00:00:1796495736.573584   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16364)
+I0000 00:00:1796495736.573589   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16389)
+I0000 00:00:1796495736.573605   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16392)
+I0000 00:00:1796495736.573622   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16365)
+I0000 00:00:1796495736.573627   14733 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g256<qnn...on0> (Inode 16466)
+I0000 00:00:1796495736.573631   14733 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c1:g257<qnn...on1> (Inode 16345)
+I0000 00:00:1796495736.573675   14733 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g257<qnn...on1> (Inode 16472)
+I0000 00:00:1796495736.573693   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16376)
+I0000 00:00:1796495736.573697   14733 litert_lm_lib.cc:604]   -     1.13 MB  system (Inode 16342)
+I0000 00:00:1796495736.573707   14733 litert_lm_lib.cc:604]   -     1.04 MB  system (Inode 16469)
+I0000 00:00:1796495736.573721   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16366)
+I0000 00:00:1796495736.573736   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16355)
+I0000 00:00:1796495736.573755   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16371)
+I0000 00:00:1796495736.573760   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16379)
+I0000 00:00:1796495736.573777   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16387)
+I0000 00:00:1796495736.573795   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16386)
+I0000 00:00:1796495736.573800   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16375)
+I0000 00:00:1796495736.573817   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16368)
+I0000 00:00:1796495736.573835   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16356)
+I0000 00:00:1796495736.573840   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16391)
+I0000 00:00:1796495736.573857   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16374)
+I0000 00:00:1796495736.573903   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16357)
+I0000 00:00:1796495736.573926   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16359)
+I0000 00:00:1796495736.573931   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16363)
+I0000 00:00:1796495736.573952   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16390)
+I0000 00:00:1796495736.573958   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16367)
+I0000 00:00:1796495736.573966   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16369)
+I0000 00:00:1796495736.573989   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16370)
+I0000 00:00:1796495736.573993   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16372)
+I0000 00:00:1796495736.573998   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16378)
+I0000 00:00:1796495736.574032   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16380)
+I0000 00:00:1796495736.574052   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16381)
+I0000 00:00:1796495736.574057   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16383)
+I0000 00:00:1796495736.574073   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16385)
+I0000 00:00:1796495736.575629   14733 litert_lm_lib.cc:1418] Creating conversation
+W0000 00:00:1796495736.577052   14733 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1796495736.577097   14733 litert_lm_lib.cc:1430] Running single-turn conversation
+W0000 00:00:1796495736.596418   14733 tasks.cc:736] Failed to get prefill profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+W0000 00:00:1796495781.826901   14733 tasks.cc:826] Failed to get decode profile summary: UNIMPLEMENTED: GetProfileSummary not implemented for backend: LiteRT NPU Compiled Model
+=== Source Location Trace: ===
+./runtime/executor/llm_executor_base.h:284
+
+I0000 00:00:1796495781.827444   14733 litert_lm_lib.cc:257] Captured model output: Here is a Python function to compute the Fibonacci sequence, followed by a detailed explanation of how it works.
+
+## Python Function
+
+We will provide two common ways to compute the Fibonacci sequence: an **iterative** approach (generally more efficient) and a **recursive** approach (more elegant but less efficient for large numbers).
+
+### 1. Iterative Approach (Recommended)
+
+```python
+def fibonacci_iterative(n):
+    """
+    Computes the nth Fibonacci number using an iterative approach.
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # Initialize the first two numbers
+        a, b = 0, 1
+        # Loop from the 2nd position up to n
+        for _ in range(2, n + 1):
+            # The next number is the sum of the previous two
+            next_fib = a + b
+            # Shift the values: a becomes the old b, and b becomes the new number
+            a = b
+            b = next_fib
+        return b
+
+# Example Usage:
+print(f"Fibonacci(0): {fibonacci_iterative(0)}")  # Output: 0
+print(f"Fibonacci(1): {fibonacci_iterative(1)}")  # Output: 1
+print(f"Fibonacci(6): {fibonacci_iterative(6)}")  # Output: 8 (Sequence: 0, 1, 1, 2, 3, 5, 8)
+print(f"Fibonacci(10): {fibonacci_iterative(10)}") # Output: 55
+```
+
+### 2. Recursive Approach (For Conceptual Understanding)
+
+```python
+def fibonacci_recursive(n):
+    """
+    Computes the nth Fibonacci number using a direct recursive approach.
+    (Note: This is inefficient for large values of n.)
+
+    Args:
+        n (int): The position in the sequence (n >= 0).
+
+    Returns:
+        int: The nth Fibonacci number.
+    """
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    elif n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        # The definition of Fibonacci: F(n) = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+# Example Usage:
+print(f"\nFibonacci(6) Recursive: {fibonacci_recursive(6)}") # Output: 8
+```
+
+---
+
+## Explanation of the Iterative Approach (`fibonacci_iterative`)
+
+The iterative approach is generally preferred for calculating Fibonacci numbers because it is much more efficient in terms of time complexity ($O(n)$) and space complexity ($O(1)$), compared to the naive recursive approach ($O(2^n)$ time complexity).
+
+### 1. Understanding the Fibonacci Sequence
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1:
+$$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \dots$$
+
+The mathematical definition is:
+*   $F(0) = 0$
+*   $F(1) = 1$
+*   $F(n) = F(n-1) + F(n-2)$ for $n \ge 2$
+
+### 2. How the Iterative Code Works
+
+The core idea of the iterative solution is to **build the sequence from the bottom up** rather than recalculating the same values repeatedly (which is what pure recursion does).
+
+**Initialization:**
+```python
+a, b = 0, 1
+```
+We start by setting the two necessary base cases: $a$ represents $F(i-2)$ (initially 0), and $b$ represents $F(i-1)$ (initially 1).
+
+**Base Cases Handling:**
+The code first handles the trivial cases:
+*   If $n=0$, the result is 0.
+*   If $n=1$, the result is 1.
+
+**The Loop (The Core Calculation):**
+```python
+for _ in range(2, n + 1):
+    next_fib = a + b
+    a = b
+    b = next_fib
+return b
+```
+This loop starts calculating from the 3rd term ($i=2$) up to the desired term $n$. In each iteration, we perform three crucial steps:
+
+1.  **Calculate the Next Term:** `next_fib = a + b`
+    We calculate the current Fibonacci number by summing the two numbers we currently hold ($a$ and $b$).
+2.  **Shift the Sequence:** `a = b`
+    The old second number ($b$) is now the *new* first number ($a$).
+3.  **Update the Second Term:** `b = next_fib`
+    The newly calculated number (`next_fib`) becomes the *new* second number ($b$), preparing it for the next iteration's sum.
+
+**Example Walkthrough for $n=6$:**
+
+| Iteration | `_` | Initial `a` | Initial `b` | `next_fib` (`a + b`) | New `a` | New `b` | Sequence State |
+| :-------: | :-: | :---------: | :---------: | :------------------: | :------: | :------: | :------------ |
+| Start     | -   | 0             | 1             | -                    | -        | -        | (F(0), F(1))   |
+| 1         | 2   | 0             | 1             | 1                    | 1        | 1        | (F(1), F(2))   |
+| 2         | 3   | 1             | 1             | 2                    | 1        | 2        | (F(2), F(3))   |
+| 3         | 4   | 1             | 2             | 3                    | 2        | 3        | (F(3), F(4))   |
+| 4         | 5   | 2             | 3             | 5                    | 3        | 5        | (F(4), F(5))   |
+| 5         | 6   | 3             | 5             | 8                    | 5        | 8        | (F(5), F(6))   |
+
+When the loop finishes, the variable `b` holds the value of $F(n)$, which is 8 for $n=6$.
+
+### 3. Time and Space Complexity
+
+*   **Time Complexity: $O(n)$ (Linear Time)**
+    The function runs a single loop that executes exactly $n-1$ times (from 2 to $n$). The operations inside the loop (addition and assignment) are constant time, $O(1)$. Therefore, the total time taken grows linearly with the input $n$.
+
+*   **Space Complexity: $O(1)$ (Constant Space)**
+    The function only uses a fixed number of variables (`a`, `b`, `next_fib`) regardless of how large $n$ is. It does not create new lists or data structures that scale with the input size, making it very memory efficient.
+I0000 00:00:1796495781.827534   14733 litert_lm_lib.cc:535] BenchmarkInfo:
+  Init Phases (7):
+    - Init Conversation: 0.08 ms
+    - Init Executor: 1197.17 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.92 ms
+    - Init Tokenizer: 99.72 ms
+    - Init Total: 1199.37 ms
+--------------------------------------------------
+  Time to first token: 0.04 s
+--------------------------------------------------
+  Prefill Turns (Total 1 turns):
+    Prefill Turn 1: Processed 26 tokens in 17.238907ms duration.
+      Prefill Speed: 1508.22 tokens/sec.
+--------------------------------------------------
+  Decode Turns (Total 1 turns):
+    Decode Turn 1: Processed 1745 tokens in 45.230431181s duration.
+      Decode Speed: 38.58 tokens/sec.
+--------------------------------------------------
+  TextToTokenIds Turns (Total 0 turns):
+    No text to token ids turns recorded.
+--------------------------------------------------
+I0000 00:00:1796495781.837920   14733 litert_lm_lib.cc:612] Peak system ram usage: 517.531MB.
+I0000 00:00:1796495781.837948   14733 litert_lm_lib.cc:613] Memory usage: max resident set size/physical footprint = 529.952 MB, total non-mmapped heap size = 1.84467e+13 MB, in-use heap size = 1.84467e+13 MB, private footprint = 542.671 MB
+I0000 00:00:1796495781.837995   14733 litert_lm_lib.cc:615] Peak private footprint: 517.531MB.
+I0000 00:00:1796495781.838012   14733 litert_lm_lib.cc:589] Peak accelerator memory usage: 1357.51MB.
+I0000 00:00:1796495781.838034   14733 litert_lm_lib.cc:599] Peak accelerator memory usage breakdown: system=1357.51 MB
+I0000 00:00:1796495781.838119   14733 litert_lm_lib.cc:604]   -   848.00 MB  NSW:c1:g256<qnn...on0> (Inode 16339)
+I0000 00:00:1796495781.838141   14733 litert_lm_lib.cc:604]   -   270.00 MB  SW:c1 (Inode 16332)
+I0000 00:00:1796495781.838149   14733 litert_lm_lib.cc:604]   -    38.35 MB  system (Inode 16341)
+I0000 00:00:1796495781.838172   14733 litert_lm_lib.cc:604]   -    36.05 MB  system (Inode 16335)
+I0000 00:00:1796495781.838201   14733 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 16350)
+I0000 00:00:1796495781.838208   14733 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 16351)
+I0000 00:00:1796495781.838229   14733 litert_lm_lib.cc:604]   -    32.00 MB  system (Inode 16349)
+I0000 00:00:1796495781.838282   14733 litert_lm_lib.cc:604]   -    12.61 MB  system (Inode 16321)
+I0000 00:00:1796495781.838289   14733 litert_lm_lib.cc:604]   -     4.38 MB  system (Inode 16396)
+I0000 00:00:1796495781.838302   14733 litert_lm_lib.cc:604]   -     4.00 MB  system (Inode 16324)
+I0000 00:00:1796495781.838336   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16384)
+I0000 00:00:1796495781.838364   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16364)
+I0000 00:00:1796495781.838392   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16389)
+I0000 00:00:1796495781.838460   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16392)
+I0000 00:00:1796495781.838471   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16365)
+I0000 00:00:1796495781.838488   14733 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g256<qnn...on0> (Inode 16466)
+I0000 00:00:1796495781.838496   14733 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c1:g257<qnn...on1> (Inode 16345)
+I0000 00:00:1796495781.838522   14733 litert_lm_lib.cc:604]   -     2.00 MB  NSW:c2:g257<qnn...on1> (Inode 16472)
+I0000 00:00:1796495781.838530   14733 litert_lm_lib.cc:604]   -     2.00 MB  system (Inode 16376)
+I0000 00:00:1796495781.838598   14733 litert_lm_lib.cc:604]   -     1.13 MB  system (Inode 16342)
+I0000 00:00:1796495781.838628   14733 litert_lm_lib.cc:604]   -     1.04 MB  system (Inode 16469)
+I0000 00:00:1796495781.838654   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16366)
+I0000 00:00:1796495781.838712   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16355)
+I0000 00:00:1796495781.838735   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16371)
+I0000 00:00:1796495781.838742   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16379)
+I0000 00:00:1796495781.838764   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16387)
+I0000 00:00:1796495781.838771   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16386)
+I0000 00:00:1796495781.838791   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16375)
+I0000 00:00:1796495781.838818   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16368)
+I0000 00:00:1796495781.838845   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16356)
+I0000 00:00:1796495781.838872   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16391)
+I0000 00:00:1796495781.838922   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16374)
+I0000 00:00:1796495781.838946   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16357)
+I0000 00:00:1796495781.838953   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16359)
+I0000 00:00:1796495781.838969   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16363)
+I0000 00:00:1796495781.839004   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16390)
+I0000 00:00:1796495781.839068   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16367)
+I0000 00:00:1796495781.839098   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16369)
+I0000 00:00:1796495781.839124   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16370)
+I0000 00:00:1796495781.839146   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16372)
+I0000 00:00:1796495781.839190   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16378)
+I0000 00:00:1796495781.839214   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16380)
+I0000 00:00:1796495781.839221   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16381)
+I0000 00:00:1796495781.839244   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16383)
+I0000 00:00:1796495781.839272   14733 litert_lm_lib.cc:604]   -     1.00 MB  system (Inode 16385)
+I0000 00:00:1796495781.839384   14733 litert_lm_lib.cc:769] Aggregated BenchmarkInfo (median of 2 iterations):
+  Init Phases (7):
+    - Init Conversation: 0.11 ms
+    - Init Executor: 1197.17 ms
+    - Init LLM metadata: 0.04 ms
+    - Init Model assets: 1.92 ms
+    - Init Session: 0.03 ms
+    - Init Tokenizer: 99.72 ms
+    - Init Total: 1199.37 ms
+--------------------------------------------------
+  Time to first token: 0.04 s
+--------------------------------------------------
+    Prefill Turn 1:
+      Prefill Speed: 1401.22 tokens/sec.
+    Decode Turn 1:
+      Decode Speed: 39.69 tokens/sec.
+--------------------------------------------------
+  Peak system ram usage: 517.47MB.
+  Peak private footprint: 517.47MB.
+  Peak accelerator memory usage: 1357.51 MB.
+  Peak accelerator memory usage breakdown: system=1357.51 MB
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007bd8c91fa0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007bd8c90e20, name=NpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007bd8c99e80, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb400007bd8c9a660, name=LiteRT GPU

@@ -1,0 +1,5820 @@
+{
+  "runner": {
+    "path": "experiments/android_ch12_memory.py",
+    "sha256": "7f1740c2fcf3a27c242c9b2089701ff9dd245b2e045d8ce73a1e6268f0bf5cb6",
+    "helpers_sha256": "0ad812711fb701da197a58fd28755d94fc9445d01a58a5acc5890e205d70d0d2",
+    "iterations_sha256": "500903e02dadd8736185a1edd0c74df5c07b532c005fd57ecf1bb60399c3a3e2",
+    "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839"
+  },
+  "started_utc": "2026-12-05T17:41:42.429002+00:00",
+  "serial": "AWPQUT6116001779",
+  "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  model-e2b.litertlm\n41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e  /data/local/tmp/litertlm/model-e2b-npu.litertlm\n",
+  "memtotal": "MemTotal:       15606144 kB",
+  "protocol": {
+    "rounds": 4,
+    "warmup_rounds": 1,
+    "num_iterations": 2,
+    "sample_period_s": 0.2,
+    "snapshot_every_samples": 10,
+    "start_gate": "phone_gate.cool_down_strict",
+    "stop": "thermal status >= 4 after a run"
+  },
+  "cases": [
+    {
+      "group": "memory",
+      "backend": "cpu",
+      "prefill": 1024,
+      "decode": 256,
+      "capacity": 4096,
+      "mtp": false,
+      "threads": 0,
+      "prompt": "",
+      "model": "e2b"
+    },
+    {
+      "group": "memory",
+      "backend": "gpu",
+      "prefill": 1024,
+      "decode": 256,
+      "capacity": 4096,
+      "mtp": false,
+      "threads": 0,
+      "prompt": "",
+      "model": "e2b"
+    },
+    {
+      "group": "memory",
+      "backend": "npu",
+      "prefill": 1024,
+      "decode": 256,
+      "capacity": 4096,
+      "mtp": false,
+      "threads": 0,
+      "prompt": "",
+      "model": "e2b-npu"
+    }
+  ],
+  "runs": [
+    {
+      "case_index": 0,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-memory-cpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 34.253,
+      "before": {
+        "time_utc": "2026-12-05T17:42:18.714282+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:42:53.153019+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 900.38,
+          "ttft_s": 6.51,
+          "prefill_tps": 158.38,
+          "decode_tps": 24.9,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 900.38,
+          "ttft_s": 5.9,
+          "prefill_tps": 174.63,
+          "decode_tps": 25.44,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 100,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 86.1875,
+          "MemAvailable": 8533.375,
+          "Cached": 8213.63671875,
+          "AnonPages": 1477.26171875,
+          "Mapped": 899.76171875
+        },
+        "snapshot_decode2": {
+          "t": 1796492569.033368,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 807.203125,
+                "private_dirty": 807.203125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 807.203125
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.11328125,
+                "private_dirty": 0.11328125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.11328125
+              },
+              "Other dev": {
+                "pss": 0.00390625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.37890625
+              },
+              ".so mmap": {
+                "pss": 18.7470703125,
+                "private_dirty": 6.3984375,
+                "private_clean": 10.6640625,
+                "swap_pss": 0.0,
+                "rss": 33.03125
+              },
+              "Other mmap": {
+                "pss": 912.3056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 910.1640625,
+                "swap_pss": 0.0,
+                "rss": 912.81640625
+              },
+              "Unknown": {
+                "pss": 2.171875,
+                "private_dirty": 2.171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.171875
+              },
+              "TOTAL": {
+                "pss": 1740.544921875,
+                "private_dirty": 818.03125,
+                "private_clean": 920.828125,
+                "swap_pss": 0.0,
+                "rss": 1755.71484375
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 807.203125,
+                "rss": 807.203125
+              },
+              "Code": {
+                "pss": 17.0625,
+                "rss": 33.03125
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 914.48046875,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.685546875,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 915.3671875,
+                "rss": null
+              }
+            },
+            "total_pss": 1740.544921875,
+            "total_rss": 1755.71484375
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm_1788155316_2588147712.xnnpack_cache": {
+              "regions": 1,
+              "Size": 751.890625,
+              "Rss": 751.890625,
+              "Pss": 751.890625,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 150,
+              "Size": 692.2109375,
+              "Rss": 668.4765625,
+              "Pss": 668.4765625,
+              "Private_Dirty": 668.4765625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 146.25,
+              "Rss": 138.7265625,
+              "Pss": 138.7265625,
+              "Private_Dirty": 138.7265625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.50390625,
+              "Pss": 5.50390625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.375,
+              "Pss": 2.375,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 141,
+              "Size": 4.34765625,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.7421875,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.53515625,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicuuc.so": {
+              "regions": 4,
+              "Size": 2.0546875,
+              "Rss": 0.4296875,
+              "Pss": 0.107421875,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "[anon:linker_alloc]": {
+              "regions": 4,
+              "Size": 1.875,
+              "Rss": 0.39453125,
+              "Pss": 0.39453125,
+              "Private_Dirty": 0.39453125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libminikin.so": {
+              "regions": 4,
+              "Size": 1.96875,
+              "Rss": 0.3671875,
+              "Pss": 0.19921875,
+              "Private_Dirty": 0.171875,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 10,
+        "engine_ready": {
+          "t": 1796492539.0478995,
+          "Rss": 450.55859375,
+          "Pss": 435.423828125,
+          "Pss_Anon": 268.91015625,
+          "Pss_File": 166.5087890625,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 268.9140625,
+          "Swap": 0.0,
+          "VmRSS": 450.19140625,
+          "RssAnon": 268.54296875,
+          "RssFile": 181.26953125,
+          "RssShmem": 0.37890625,
+          "MemFree": 93.55859375,
+          "MemAvailable": 7875.765625,
+          "Cached": 7552.83203125,
+          "AnonPages": 2182.61328125,
+          "Mapped": 1096.9375,
+          "sys_MemAvailable_delta": -657.609375,
+          "sys_MemFree_delta": 7.37109375,
+          "sys_Cached_delta": -660.8046875,
+          "sys_AnonPages_delta": 705.3515625,
+          "sys_Mapped_delta": 197.17578125
+        },
+        "request1_max": {
+          "Rss": 1755.6484375,
+          "Pss": 1740.48828125,
+          "Pss_Anon": 818.01953125,
+          "Pss_File": 922.466796875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 818.0234375,
+          "Swap": 0.0,
+          "VmRSS": 1755.6484375,
+          "RssAnon": 818.01953125,
+          "RssFile": 937.25390625,
+          "RssShmem": 0.37890625
+        },
+        "request1_system_used_max": 1342.4296875,
+        "request1_end": {
+          "t": 1796492556.039889,
+          "Rss": 1755.71484375,
+          "Pss": 1740.54296875,
+          "Pss_Anon": 818.02734375,
+          "Pss_File": 922.5107421875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 818.03125,
+          "Swap": 0.0,
+          "VmRSS": 1755.71484375,
+          "RssAnon": 818.02734375,
+          "RssFile": 937.30859375,
+          "RssShmem": 0.37890625,
+          "MemFree": 186.859375,
+          "MemAvailable": 7635.4375,
+          "Cached": 7218.23046875,
+          "AnonPages": 2612.8828125,
+          "Mapped": 1868.08203125,
+          "sys_MemAvailable_delta": -897.9375,
+          "sys_MemFree_delta": 100.671875,
+          "sys_Cached_delta": -995.40625,
+          "sys_AnonPages_delta": 1135.62109375,
+          "sys_Mapped_delta": 968.3203125
+        },
+        "request2_max": {
+          "Rss": 1755.71484375,
+          "Pss": 1740.54296875,
+          "Pss_Anon": 818.02734375,
+          "Pss_File": 922.5107421875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 818.03125,
+          "Swap": 0.0,
+          "VmRSS": 1755.71484375,
+          "RssAnon": 818.02734375,
+          "RssFile": 937.30859375,
+          "RssShmem": 0.37890625
+        },
+        "request2_system_used_max": 907.29296875,
+        "request2_end": {
+          "t": 1796492572.0036657,
+          "Rss": 1179.5234375,
+          "Pss": 1164.3515625,
+          "Pss_Anon": 241.828125,
+          "Pss_File": 922.5185546875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 241.83203125,
+          "Swap": 0.0,
+          "VmRSS": 1064.5703125,
+          "RssAnon": 126.875,
+          "RssFile": 937.31640625,
+          "RssShmem": 0.37890625,
+          "MemFree": 885.01953125,
+          "MemAvailable": 8347.46875,
+          "Cached": 7232.0625,
+          "AnonPages": 1895.75,
+          "Mapped": 1804.26171875,
+          "sys_MemAvailable_delta": -185.90625,
+          "sys_MemFree_delta": 798.83203125,
+          "sys_Cached_delta": -981.57421875,
+          "sys_AnonPages_delta": 418.48828125,
+          "sys_Mapped_delta": 904.5
+        },
+        "peak": {
+          "Rss": 1755.71484375,
+          "Pss": 1740.54296875,
+          "Pss_Anon": 818.02734375,
+          "Pss_File": 922.5185546875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 818.03125,
+          "Swap": 0.0,
+          "VmRSS": 1755.71484375,
+          "RssAnon": 818.02734375,
+          "RssFile": 937.31640625,
+          "RssShmem": 0.37890625
+        },
+        "system_used_peak": 1342.4296875,
+        "process_s": 33.78
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 1,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-memory-gpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 20.12,
+      "before": {
+        "time_utc": "2026-12-05T17:43:23.585930+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:43:43.896144+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3911.15,
+          "ttft_s": 1.55,
+          "prefill_tps": 672.82,
+          "decode_tps": 40.81,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 3911.15,
+          "ttft_s": 1.5,
+          "prefill_tps": 694.84,
+          "decode_tps": 43.42,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 69,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1093.69140625,
+          "MemAvailable": 8540.27734375,
+          "Cached": 7216.2109375,
+          "AnonPages": 1719.72265625,
+          "Mapped": 947.71484375
+        },
+        "snapshot_decode2": {
+          "t": 1796492620.4609714,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 298.47265625,
+                "private_dirty": 298.47265625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 298.47265625
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.15625,
+                "private_dirty": 0.15625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.15625
+              },
+              "Gfx dev": {
+                "pss": 173.65234375,
+                "private_dirty": 173.65234375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 173.65625
+              },
+              "Other dev": {
+                "pss": 0.01953125,
+                "private_dirty": 0.015625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.43359375
+              },
+              ".so mmap": {
+                "pss": 36.41796875,
+                "private_dirty": 8.28125,
+                "private_clean": 25.9765625,
+                "swap_pss": 0.0,
+                "rss": 54.2421875
+              },
+              "Other mmap": {
+                "pss": 160.8056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 158.66015625,
+                "swap_pss": 0.0,
+                "rss": 161.3203125
+              },
+              "GL mtrack": {
+                "pss": 0.75,
+                "private_dirty": 0.75,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.75
+              },
+              "Unknown": {
+                "pss": 2.76171875,
+                "private_dirty": 2.76171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.76171875
+              },
+              "TOTAL": {
+                "pss": 673.0361328125,
+                "private_dirty": 486.23046875,
+                "private_clean": 184.640625,
+                "swap_pss": 0.0,
+                "rss": 691.79296875
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 298.47265625,
+                "rss": 298.47265625
+              },
+              "Code": {
+                "pss": 34.2578125,
+                "rss": 54.2421875
+              },
+              "Graphics": {
+                "pss": 174.40234375,
+                "rss": 174.40625
+              },
+              "Private Other": {
+                "pss": 163.58203125,
+                "rss": null
+              },
+              "System": {
+                "pss": 2.1650390625,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 164.515625,
+                "rss": null
+              }
+            },
+            "total_pss": 673.0361328125,
+            "total_rss": 691.79296875
+          },
+          "smaps_top": {
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 220.5,
+              "Rss": 195.7421875,
+              "Pss": 195.7421875,
+              "Private_Dirty": 195.7421875,
+              "Swap": 0.0
+            },
+            "/dev/kgsl-3d0": {
+              "regions": 2896,
+              "Size": 1436.01171875,
+              "Rss": 173.65625,
+              "Pss": 173.65234375,
+              "Private_Dirty": 173.65234375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 106,
+              "Size": 118.16015625,
+              "Rss": 102.73046875,
+              "Pss": 102.73046875,
+              "Private_Dirty": 102.73046875,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libadreno_compiler_cl.so": {
+              "regions": 4,
+              "Size": 30.8671875,
+              "Rss": 13.24609375,
+              "Pss": 13.24609375,
+              "Private_Dirty": 1.171875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.890625,
+              "Pss": 5.890625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 2.53515625,
+              "Pss": 2.53515625,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.046875,
+              "Pss": 2.046875,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 166,
+              "Size": 4.984375,
+              "Rss": 1.859375,
+              "Pss": 1.859375,
+              "Private_Dirty": 1.859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/egl/libGLESv2_adreno.so": {
+              "regions": 4,
+              "Size": 5.75,
+              "Rss": 1.0625,
+              "Pss": 0.203125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.76953125,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libCB.so": {
+              "regions": 4,
+              "Size": 9.41796875,
+              "Rss": 0.7265625,
+              "Pss": 0.7265625,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.54296875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.51953125,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 7,
+        "engine_ready": {
+          "t": 1796492606.8653736,
+          "Rss": 501.984375,
+          "Pss": 483.271484375,
+          "Pss_Anon": 268.74609375,
+          "Pss_File": 214.5078125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 359.4921875,
+          "Swap": 0.0,
+          "VmRSS": 514.58984375,
+          "RssAnon": 273.90234375,
+          "RssFile": 240.2578125,
+          "RssShmem": 0.4296875,
+          "MemFree": 148.03515625,
+          "MemAvailable": 6968.1171875,
+          "Cached": 6821.28125,
+          "AnonPages": 2015.08203125,
+          "Mapped": 1156.203125,
+          "sys_MemAvailable_delta": -1572.16015625,
+          "sys_MemFree_delta": -945.65625,
+          "sys_Cached_delta": -394.9296875,
+          "sys_AnonPages_delta": 295.359375,
+          "sys_Mapped_delta": 208.48828125
+        },
+        "request1_max": {
+          "Rss": 693.3515625,
+          "Pss": 674.626953125,
+          "Pss_Anon": 314.59765625,
+          "Pss_File": 360.44921875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 487.96875,
+          "Swap": 0.0,
+          "VmRSS": 693.55859375,
+          "RssAnon": 314.7734375,
+          "RssFile": 378.79296875,
+          "RssShmem": 0.4296875
+        },
+        "request1_system_used_max": 1717.04296875,
+        "request1_end": {
+          "t": 1796492615.165878,
+          "Rss": 691.078125,
+          "Pss": 672.345703125,
+          "Pss_Anon": 311.84765625,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.515625,
+          "Swap": 0.0,
+          "VmRSS": 691.078125,
+          "RssAnon": 311.84765625,
+          "RssFile": 378.80078125,
+          "RssShmem": 0.4296875,
+          "MemFree": 109.109375,
+          "MemAvailable": 6821.7890625,
+          "Cached": 6719.98828125,
+          "AnonPages": 2046.06640625,
+          "Mapped": 1276.53125,
+          "sys_MemAvailable_delta": -1718.48828125,
+          "sys_MemFree_delta": -984.58203125,
+          "sys_Cached_delta": -496.22265625,
+          "sys_AnonPages_delta": 326.34375,
+          "sys_Mapped_delta": 328.81640625
+        },
+        "request2_max": {
+          "Rss": 691.125,
+          "Pss": 672.392578125,
+          "Pss_Anon": 311.89453125,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.5625,
+          "Swap": 0.0,
+          "VmRSS": 691.125,
+          "RssAnon": 311.89453125,
+          "RssFile": 378.80078125,
+          "RssShmem": 0.4296875
+        },
+        "request2_system_used_max": 1724.26953125,
+        "request2_end": {
+          "t": 1796492622.5314806,
+          "Rss": 691.1015625,
+          "Pss": 672.365234375,
+          "Pss_Anon": 311.8671875,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.53515625,
+          "Swap": 0.0,
+          "VmRSS": 691.1015625,
+          "RssAnon": 311.8671875,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.4296875,
+          "MemFree": 94.69921875,
+          "MemAvailable": 6816.07421875,
+          "Cached": 6728.69921875,
+          "AnonPages": 2047.07421875,
+          "Mapped": 1276.87890625,
+          "sys_MemAvailable_delta": -1724.203125,
+          "sys_MemFree_delta": -998.9921875,
+          "sys_Cached_delta": -487.51171875,
+          "sys_AnonPages_delta": 327.3515625,
+          "sys_Mapped_delta": 329.1640625
+        },
+        "peak": {
+          "Rss": 693.3515625,
+          "Pss": 674.626953125,
+          "Pss_Anon": 314.59765625,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 487.96875,
+          "Swap": 0.0,
+          "VmRSS": 693.55859375,
+          "RssAnon": 314.7734375,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.44140625
+        },
+        "system_used_peak": 1724.26953125,
+        "process_s": 19.72
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 2,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-memory-npu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 14.464,
+      "before": {
+        "time_utc": "2026-12-05T17:44:44.751258+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.5,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:44:59.394119+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1193.25,
+          "ttft_s": 0.16,
+          "prefill_tps": 7752.97,
+          "decode_tps": 41.9,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 1193.25,
+          "ttft_s": 0.15,
+          "prefill_tps": 8019.98,
+          "decode_tps": 41.2,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 51,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1594.9375,
+          "MemAvailable": 8543.2421875,
+          "Cached": 6717.08203125,
+          "AnonPages": 1781.5390625,
+          "Mapped": 920.26953125
+        },
+        "snapshot_decode2": {
+          "t": 1796492695.428806,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 213.24609375,
+                "private_dirty": 213.24609375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 213.24609375
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.23046875,
+                "private_dirty": 0.23046875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.23046875
+              },
+              "Other dev": {
+                "pss": 0.009765625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.40625
+              },
+              ".so mmap": {
+                "pss": 22.9736328125,
+                "private_dirty": 6.60546875,
+                "private_clean": 14.55859375,
+                "swap_pss": 0.0,
+                "rss": 37.88671875
+              },
+              "Other mmap": {
+                "pss": 229.8525390625,
+                "private_dirty": 0.875,
+                "private_clean": 228.9765625,
+                "swap_pss": 0.0,
+                "rss": 230.36328125
+              },
+              "Unknown": {
+                "pss": 2.1953125,
+                "private_dirty": 2.1953125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.1953125
+              },
+              "TOTAL": {
+                "pss": 468.5078125,
+                "private_dirty": 223.15625,
+                "private_clean": 243.5390625,
+                "swap_pss": 0.0,
+                "rss": 484.328125
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 213.24609375,
+                "rss": 213.24609375
+              },
+              "Code": {
+                "pss": 21.1640625,
+                "rss": 37.88671875
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 232.0546875,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.8125,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 232.96484375,
+                "rss": null
+              }
+            },
+            "total_pss": 468.5078125,
+            "total_rss": 484.328125
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm/model-e2b-npu.litertlm": {
+              "regions": 14,
+              "Size": 2773.73046875,
+              "Rss": 224.42578125,
+              "Pss": 224.42578125,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 153,
+              "Size": 174.75390625,
+              "Rss": 172.6015625,
+              "Pss": 172.6015625,
+              "Private_Dirty": 172.6015625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 36,
+              "Size": 47.0,
+              "Rss": 40.64453125,
+              "Pss": 40.64453125,
+              "Private_Dirty": 40.64453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.37109375,
+              "Pss": 5.37109375,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so": {
+              "regions": 4,
+              "Size": 3.9765625,
+              "Rss": 2.25,
+              "Pss": 2.25,
+              "Private_Dirty": 0.05859375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.09765625,
+              "Pss": 2.09765625,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 148,
+              "Size": 4.42578125,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so": {
+              "regions": 4,
+              "Size": 3.9453125,
+              "Rss": 1.2578125,
+              "Pss": 1.2578125,
+              "Private_Dirty": 0.07421875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.1953125,
+              "Pss": 1.1953125,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.75390625,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.54296875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.52734375,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtpV79Stub.so": {
+              "regions": 4,
+              "Size": 0.77734375,
+              "Rss": 0.51953125,
+              "Pss": 0.51953125,
+              "Private_Dirty": 0.02734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 6,
+        "engine_ready": {
+          "t": 1796492685.3150895,
+          "Rss": 365.0234375,
+          "Pss": 349.2294921875,
+          "Pss_Anon": 170.359375,
+          "Pss_File": 178.86328125,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 170.36328125,
+          "Swap": 0.0,
+          "VmRSS": 382.65625,
+          "RssAnon": 177.72265625,
+          "RssFile": 204.53125,
+          "RssShmem": 0.40234375,
+          "MemFree": 139.44140625,
+          "MemAvailable": 6946.89453125,
+          "Cached": 6722.35546875,
+          "AnonPages": 1969.0078125,
+          "Mapped": 1112.88671875,
+          "sys_MemAvailable_delta": -1596.34765625,
+          "sys_MemFree_delta": -1455.49609375,
+          "sys_Cached_delta": 5.2734375,
+          "sys_AnonPages_delta": 187.46875,
+          "sys_Mapped_delta": 192.6171875
+        },
+        "request1_max": {
+          "Rss": 484.22265625,
+          "Pss": 468.412109375,
+          "Pss_Anon": 223.109375,
+          "Pss_File": 245.294921875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.11328125,
+          "Swap": 0.0,
+          "VmRSS": 484.22265625,
+          "RssAnon": 223.109375,
+          "RssFile": 260.7109375,
+          "RssShmem": 0.40234375
+        },
+        "request1_system_used_max": 1642.80859375,
+        "request1_end": {
+          "t": 1796492691.7656815,
+          "Rss": 484.24609375,
+          "Pss": 468.431640625,
+          "Pss_Anon": 223.08203125,
+          "Pss_File": 245.341796875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.0859375,
+          "Swap": 0.0,
+          "VmRSS": 484.24609375,
+          "RssAnon": 223.08203125,
+          "RssFile": 260.76171875,
+          "RssShmem": 0.40234375,
+          "MemFree": 89.2109375,
+          "MemAvailable": 6900.98828125,
+          "Cached": 6726.6875,
+          "AnonPages": 2011.60546875,
+          "Mapped": 1163.77734375,
+          "sys_MemAvailable_delta": -1642.25390625,
+          "sys_MemFree_delta": -1505.7265625,
+          "sys_Cached_delta": 9.60546875,
+          "sys_AnonPages_delta": 230.06640625,
+          "sys_Mapped_delta": 243.5078125
+        },
+        "request2_max": {
+          "Rss": 484.328125,
+          "Pss": 468.509765625,
+          "Pss_Anon": 223.15234375,
+          "Pss_File": 245.349609375,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.15625,
+          "Swap": 0.0,
+          "VmRSS": 484.328125,
+          "RssAnon": 223.15234375,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375
+        },
+        "request2_system_used_max": 1656.90234375,
+        "request2_end": {
+          "t": 1796492698.2300775,
+          "Rss": 484.2578125,
+          "Pss": 468.439453125,
+          "Pss_Anon": 223.04296875,
+          "Pss_File": 245.388671875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.046875,
+          "Swap": 0.0,
+          "VmRSS": 484.2578125,
+          "RssAnon": 223.04296875,
+          "RssFile": 260.8125,
+          "RssShmem": 0.40234375,
+          "MemFree": 117.046875,
+          "MemAvailable": 6937.06640625,
+          "Cached": 6696.05078125,
+          "AnonPages": 2029.2421875,
+          "Mapped": 1160.6796875,
+          "sys_MemAvailable_delta": -1606.17578125,
+          "sys_MemFree_delta": -1477.890625,
+          "sys_Cached_delta": -21.03125,
+          "sys_AnonPages_delta": 247.703125,
+          "sys_Mapped_delta": 240.41015625
+        },
+        "peak": {
+          "Rss": 484.328125,
+          "Pss": 468.509765625,
+          "Pss_Anon": 223.15234375,
+          "Pss_File": 245.388671875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.15625,
+          "Swap": 0.0,
+          "VmRSS": 484.328125,
+          "RssAnon": 223.15234375,
+          "RssFile": 260.8125,
+          "RssShmem": 0.40234375
+        },
+        "system_used_peak": 1656.90234375,
+        "process_s": 14.0
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 0,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-memory-cpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 33.77,
+      "before": {
+        "time_utc": "2026-12-05T17:45:29.824784+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:46:03.749021+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 662.1,
+          "ttft_s": 6.29,
+          "prefill_tps": 163.72,
+          "decode_tps": 25.19,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 662.1,
+          "ttft_s": 5.91,
+          "prefill_tps": 174.48,
+          "decode_tps": 25.35,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 100,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1577.19140625,
+          "MemAvailable": 8494.41796875,
+          "Cached": 6685.890625,
+          "AnonPages": 1817.828125,
+          "Mapped": 916.9375
+        },
+        "snapshot_decode2": {
+          "t": 1796492759.6922312,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 806.98046875,
+                "private_dirty": 806.98046875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 806.98046875
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.1171875,
+                "private_dirty": 0.1171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.1171875
+              },
+              "Other dev": {
+                "pss": 0.00390625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.37890625
+              },
+              ".so mmap": {
+                "pss": 18.7470703125,
+                "private_dirty": 6.3984375,
+                "private_clean": 10.6640625,
+                "swap_pss": 0.0,
+                "rss": 33.03125
+              },
+              "Other mmap": {
+                "pss": 912.3056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 910.1640625,
+                "swap_pss": 0.0,
+                "rss": 912.81640625
+              },
+              "Unknown": {
+                "pss": 2.17578125,
+                "private_dirty": 2.17578125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.17578125
+              },
+              "TOTAL": {
+                "pss": 1740.330078125,
+                "private_dirty": 817.81640625,
+                "private_clean": 920.828125,
+                "swap_pss": 0.0,
+                "rss": 1755.5
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 806.98046875,
+                "rss": 806.98046875
+              },
+              "Code": {
+                "pss": 17.0625,
+                "rss": 33.03125
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 914.484375,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.685546875,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 915.37109375,
+                "rss": null
+              }
+            },
+            "total_pss": 1740.330078125,
+            "total_rss": 1755.5
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm_1788155316_2588147712.xnnpack_cache": {
+              "regions": 1,
+              "Size": 751.890625,
+              "Rss": 751.890625,
+              "Pss": 751.890625,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 150,
+              "Size": 692.2109375,
+              "Rss": 668.4765625,
+              "Pss": 668.4765625,
+              "Private_Dirty": 668.4765625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 146.5,
+              "Rss": 138.50390625,
+              "Pss": 138.50390625,
+              "Private_Dirty": 138.50390625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.50390625,
+              "Pss": 5.50390625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.375,
+              "Pss": 2.375,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 141,
+              "Size": 4.34765625,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.7421875,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.53515625,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicuuc.so": {
+              "regions": 4,
+              "Size": 2.0546875,
+              "Rss": 0.4296875,
+              "Pss": 0.107421875,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "[anon:linker_alloc]": {
+              "regions": 4,
+              "Size": 1.875,
+              "Rss": 0.39453125,
+              "Pss": 0.39453125,
+              "Private_Dirty": 0.39453125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libminikin.so": {
+              "regions": 4,
+              "Size": 1.96875,
+              "Rss": 0.3671875,
+              "Pss": 0.19921875,
+              "Private_Dirty": 0.171875,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 10,
+        "engine_ready": {
+          "t": 1796492729.9126832,
+          "Rss": 450.4140625,
+          "Pss": 435.2734375,
+          "Pss_Anon": 268.765625,
+          "Pss_File": 166.501953125,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 268.76953125,
+          "Swap": 0.0,
+          "VmRSS": 450.140625,
+          "RssAnon": 268.4921875,
+          "RssFile": 181.26953125,
+          "RssShmem": 0.37890625,
+          "MemFree": 1293.8828125,
+          "MemAvailable": 8213.34765625,
+          "Cached": 6687.91796875,
+          "AnonPages": 2088.96484375,
+          "Mapped": 1081.41796875,
+          "sys_MemAvailable_delta": -281.0703125,
+          "sys_MemFree_delta": -283.30859375,
+          "sys_Cached_delta": 2.02734375,
+          "sys_AnonPages_delta": 271.13671875,
+          "sys_Mapped_delta": 164.48046875
+        },
+        "request1_max": {
+          "Rss": 1755.4296875,
+          "Pss": 1740.26953125,
+          "Pss_Anon": 817.80859375,
+          "Pss_File": 922.466796875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.8125,
+          "Swap": 0.0,
+          "VmRSS": 1755.4296875,
+          "RssAnon": 817.80859375,
+          "RssFile": 937.25390625,
+          "RssShmem": 0.37890625
+        },
+        "request1_system_used_max": 833.01171875,
+        "request1_end": {
+          "t": 1796492746.6420667,
+          "Rss": 1755.5,
+          "Pss": 1740.328125,
+          "Pss_Anon": 817.8125,
+          "Pss_File": 922.5107421875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.81640625,
+          "Swap": 0.0,
+          "VmRSS": 1755.5,
+          "RssAnon": 817.8125,
+          "RssFile": 937.30859375,
+          "RssShmem": 0.37890625,
+          "MemFree": 718.49609375,
+          "MemAvailable": 7666.9453125,
+          "Cached": 6716.87109375,
+          "AnonPages": 2636.96484375,
+          "Mapped": 1834.94921875,
+          "sys_MemAvailable_delta": -827.47265625,
+          "sys_MemFree_delta": -858.6953125,
+          "sys_Cached_delta": 30.98046875,
+          "sys_AnonPages_delta": 819.13671875,
+          "sys_Mapped_delta": 918.01171875
+        },
+        "request2_max": {
+          "Rss": 1755.5,
+          "Pss": 1740.328125,
+          "Pss_Anon": 817.8125,
+          "Pss_File": 922.5107421875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.81640625,
+          "Swap": 0.0,
+          "VmRSS": 1755.5,
+          "RssAnon": 817.8125,
+          "RssFile": 937.30859375,
+          "RssShmem": 0.37890625
+        },
+        "request2_system_used_max": 840.06640625,
+        "request2_end": {
+          "t": 1796492762.6720889,
+          "Rss": 228.77734375,
+          "Pss": 213.60546875,
+          "Pss_Anon": 42.96875,
+          "Pss_File": 170.6318359375,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 42.97265625,
+          "Swap": 0.0,
+          "VmRSS": 78.53515625,
+          "RssAnon": 37.53515625,
+          "RssFile": 40.62109375,
+          "RssShmem": 0.37890625,
+          "MemFree": 1473.3046875,
+          "MemAvailable": 8434.95703125,
+          "Cached": 6729.98828125,
+          "AnonPages": 1870.6875,
+          "Mapped": 929.21875,
+          "sys_MemAvailable_delta": -59.4609375,
+          "sys_MemFree_delta": -103.88671875,
+          "sys_Cached_delta": 44.09765625,
+          "sys_AnonPages_delta": 52.859375,
+          "sys_Mapped_delta": 12.28125
+        },
+        "peak": {
+          "Rss": 1755.5,
+          "Pss": 1740.328125,
+          "Pss_Anon": 817.8125,
+          "Pss_File": 922.5107421875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.81640625,
+          "Swap": 0.0,
+          "VmRSS": 1755.5,
+          "RssAnon": 817.8125,
+          "RssFile": 937.30859375,
+          "RssShmem": 0.37890625
+        },
+        "system_used_peak": 840.06640625,
+        "process_s": 33.37
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 1,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-memory-gpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 20.081,
+      "before": {
+        "time_utc": "2026-12-05T17:47:04.418894+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:47:24.655908+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3844.42,
+          "ttft_s": 1.53,
+          "prefill_tps": 681.77,
+          "decode_tps": 40.48,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 3844.42,
+          "ttft_s": 1.49,
+          "prefill_tps": 697.05,
+          "decode_tps": 43.32,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 69,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1591.05859375,
+          "MemAvailable": 8540.60546875,
+          "Cached": 6718.0625,
+          "AnonPages": 1781.23046875,
+          "Mapped": 917.80078125
+        },
+        "snapshot_decode2": {
+          "t": 1796492841.245355,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 298.05078125,
+                "private_dirty": 298.05078125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 298.05078125
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.15625,
+                "private_dirty": 0.15625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.15625
+              },
+              "Gfx dev": {
+                "pss": 173.65234375,
+                "private_dirty": 173.65234375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 173.65625
+              },
+              "Other dev": {
+                "pss": 0.01953125,
+                "private_dirty": 0.015625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.43359375
+              },
+              ".so mmap": {
+                "pss": 36.41796875,
+                "private_dirty": 8.28125,
+                "private_clean": 25.9765625,
+                "swap_pss": 0.0,
+                "rss": 54.24609375
+              },
+              "Other mmap": {
+                "pss": 160.8056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 158.66015625,
+                "swap_pss": 0.0,
+                "rss": 161.3203125
+              },
+              "GL mtrack": {
+                "pss": 0.75,
+                "private_dirty": 0.75,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.75
+              },
+              "Unknown": {
+                "pss": 2.76171875,
+                "private_dirty": 2.76171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.76171875
+              },
+              "TOTAL": {
+                "pss": 672.6142578125,
+                "private_dirty": 485.80859375,
+                "private_clean": 184.640625,
+                "swap_pss": 0.0,
+                "rss": 691.375
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 298.05078125,
+                "rss": 298.05078125
+              },
+              "Code": {
+                "pss": 34.2578125,
+                "rss": 54.24609375
+              },
+              "Graphics": {
+                "pss": 174.40234375,
+                "rss": 174.40625
+              },
+              "Private Other": {
+                "pss": 163.58203125,
+                "rss": null
+              },
+              "System": {
+                "pss": 2.1650390625,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 164.515625,
+                "rss": null
+              }
+            },
+            "total_pss": 672.6142578125,
+            "total_rss": 691.375
+          },
+          "smaps_top": {
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 220.5,
+              "Rss": 195.3203125,
+              "Pss": 195.3203125,
+              "Private_Dirty": 195.3203125,
+              "Swap": 0.0
+            },
+            "/dev/kgsl-3d0": {
+              "regions": 2896,
+              "Size": 1436.01171875,
+              "Rss": 173.65625,
+              "Pss": 173.65234375,
+              "Private_Dirty": 173.65234375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 106,
+              "Size": 118.16015625,
+              "Rss": 102.73046875,
+              "Pss": 102.73046875,
+              "Private_Dirty": 102.73046875,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libadreno_compiler_cl.so": {
+              "regions": 4,
+              "Size": 30.8671875,
+              "Rss": 13.24609375,
+              "Pss": 13.24609375,
+              "Private_Dirty": 1.171875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.890625,
+              "Pss": 5.890625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 2.53515625,
+              "Pss": 2.53515625,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.046875,
+              "Pss": 2.046875,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 166,
+              "Size": 4.984375,
+              "Rss": 1.859375,
+              "Pss": 1.859375,
+              "Private_Dirty": 1.859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/egl/libGLESv2_adreno.so": {
+              "regions": 4,
+              "Size": 5.75,
+              "Rss": 1.0625,
+              "Pss": 0.203125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.76953125,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libCB.so": {
+              "regions": 4,
+              "Size": 9.41796875,
+              "Rss": 0.7265625,
+              "Pss": 0.7265625,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.546875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.51953125,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 7,
+        "engine_ready": {
+          "t": 1796492827.6798162,
+          "Rss": 608.359375,
+          "Pss": 589.646484375,
+          "Pss_Anon": 310.43359375,
+          "Pss_File": 279.1953125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 406.484375,
+          "Swap": 0.0,
+          "VmRSS": 615.05078125,
+          "RssAnon": 308.4296875,
+          "RssFile": 306.19140625,
+          "RssShmem": 0.4296875,
+          "MemFree": 112.50390625,
+          "MemAvailable": 6833.390625,
+          "Cached": 6719.765625,
+          "AnonPages": 2092.54296875,
+          "Mapped": 1205.77734375,
+          "sys_MemAvailable_delta": -1707.21484375,
+          "sys_MemFree_delta": -1478.5546875,
+          "sys_Cached_delta": 1.703125,
+          "sys_AnonPages_delta": 311.3125,
+          "sys_Mapped_delta": 287.9765625
+        },
+        "request1_max": {
+          "Rss": 693.5703125,
+          "Pss": 674.841796875,
+          "Pss_Anon": 314.5625,
+          "Pss_File": 360.44921875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 488.05859375,
+          "Swap": 0.0,
+          "VmRSS": 693.90625,
+          "RssAnon": 314.89453125,
+          "RssFile": 378.765625,
+          "RssShmem": 0.4296875
+        },
+        "request1_system_used_max": 1777.83203125,
+        "request1_end": {
+          "t": 1796492835.7128122,
+          "Rss": 690.61328125,
+          "Pss": 671.884765625,
+          "Pss_Anon": 311.38671875,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.0546875,
+          "Swap": 0.0,
+          "VmRSS": 690.7265625,
+          "RssAnon": 311.4921875,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.4296875,
+          "MemFree": 75.08203125,
+          "MemAvailable": 6761.37109375,
+          "Cached": 6685.15625,
+          "AnonPages": 2097.29296875,
+          "Mapped": 1274.7734375,
+          "sys_MemAvailable_delta": -1779.234375,
+          "sys_MemFree_delta": -1515.9765625,
+          "sys_Cached_delta": -32.90625,
+          "sys_AnonPages_delta": 316.0625,
+          "sys_Mapped_delta": 356.97265625
+        },
+        "request2_max": {
+          "Rss": 690.72265625,
+          "Pss": 671.986328125,
+          "Pss_Anon": 311.48828125,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.15625,
+          "Swap": 0.0,
+          "VmRSS": 690.72265625,
+          "RssAnon": 311.48828125,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.4296875
+        },
+        "request2_system_used_max": 1779.078125,
+        "request2_end": {
+          "t": 1796492843.3138978,
+          "Rss": 555.609375,
+          "Pss": 536.873046875,
+          "Pss_Anon": 198.8984375,
+          "Pss_File": 337.95703125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 350.03125,
+          "Swap": 0.0,
+          "VmRSS": 546.4375,
+          "RssAnon": 190.375,
+          "RssFile": 355.6328125,
+          "RssShmem": 0.4296875,
+          "MemFree": 278.96484375,
+          "MemAvailable": 6994.54296875,
+          "Cached": 6697.828125,
+          "AnonPages": 1947.390625,
+          "Mapped": 1236.4375,
+          "sys_MemAvailable_delta": -1546.0625,
+          "sys_MemFree_delta": -1312.09375,
+          "sys_Cached_delta": -20.234375,
+          "sys_AnonPages_delta": 166.16015625,
+          "sys_Mapped_delta": 318.63671875
+        },
+        "peak": {
+          "Rss": 693.5703125,
+          "Pss": 674.841796875,
+          "Pss_Anon": 314.5625,
+          "Pss_File": 360.48046875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 488.05859375,
+          "Swap": 0.0,
+          "VmRSS": 693.90625,
+          "RssAnon": 314.89453125,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.44140625
+        },
+        "system_used_peak": 1779.234375,
+        "process_s": 19.71
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 2,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-memory-npu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 14.085,
+      "before": {
+        "time_utc": "2026-12-05T17:48:10.281523+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:48:24.513417+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1185.36,
+          "ttft_s": 0.16,
+          "prefill_tps": 7754.0,
+          "decode_tps": 42.54,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 1185.36,
+          "ttft_s": 0.15,
+          "prefill_tps": 7949.08,
+          "decode_tps": 42.46,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 50,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1603.76171875,
+          "MemAvailable": 8530.83984375,
+          "Cached": 6695.4375,
+          "AnonPages": 1797.87890625,
+          "Mapped": 917.8203125
+        },
+        "snapshot_decode2": {
+          "t": 1796492900.9145133,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 213.26171875,
+                "private_dirty": 213.26171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 213.26171875
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.23046875,
+                "private_dirty": 0.23046875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.23046875
+              },
+              "Other dev": {
+                "pss": 0.009765625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.40625
+              },
+              ".so mmap": {
+                "pss": 22.9697265625,
+                "private_dirty": 6.60546875,
+                "private_clean": 14.5546875,
+                "swap_pss": 0.0,
+                "rss": 37.88671875
+              },
+              "Other mmap": {
+                "pss": 229.8525390625,
+                "private_dirty": 0.875,
+                "private_clean": 228.9765625,
+                "swap_pss": 0.0,
+                "rss": 230.36328125
+              },
+              "Unknown": {
+                "pss": 2.19140625,
+                "private_dirty": 2.19140625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.19140625
+              },
+              "TOTAL": {
+                "pss": 468.515625,
+                "private_dirty": 223.16796875,
+                "private_clean": 243.53515625,
+                "swap_pss": 0.0,
+                "rss": 484.33984375
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 213.26171875,
+                "rss": 213.26171875
+              },
+              "Code": {
+                "pss": 21.16015625,
+                "rss": 37.88671875
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 232.05078125,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.8125,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 232.9609375,
+                "rss": null
+              }
+            },
+            "total_pss": 468.515625,
+            "total_rss": 484.33984375
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm/model-e2b-npu.litertlm": {
+              "regions": 14,
+              "Size": 2773.73046875,
+              "Rss": 224.42578125,
+              "Pss": 224.42578125,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 153,
+              "Size": 174.75390625,
+              "Rss": 172.6015625,
+              "Pss": 172.6015625,
+              "Private_Dirty": 172.6015625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 36,
+              "Size": 47.0,
+              "Rss": 40.66015625,
+              "Pss": 40.66015625,
+              "Private_Dirty": 40.66015625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.37109375,
+              "Pss": 5.37109375,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so": {
+              "regions": 4,
+              "Size": 3.9765625,
+              "Rss": 2.25,
+              "Pss": 2.25,
+              "Private_Dirty": 0.05859375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.09765625,
+              "Pss": 2.09765625,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 148,
+              "Size": 4.42578125,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so": {
+              "regions": 4,
+              "Size": 3.9453125,
+              "Rss": 1.2578125,
+              "Pss": 1.2578125,
+              "Private_Dirty": 0.07421875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.75390625,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.546875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.52734375,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtpV79Stub.so": {
+              "regions": 4,
+              "Size": 0.77734375,
+              "Rss": 0.51953125,
+              "Pss": 0.51953125,
+              "Private_Dirty": 0.02734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 5,
+        "engine_ready": {
+          "t": 1796492890.8174791,
+          "Rss": 356.9609375,
+          "Pss": 341.1669921875,
+          "Pss_Anon": 167.390625,
+          "Pss_File": 173.76953125,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 167.39453125,
+          "Swap": 0.0,
+          "VmRSS": 370.90625,
+          "RssAnon": 172.93359375,
+          "RssFile": 197.5703125,
+          "RssShmem": 0.40234375,
+          "MemFree": 139.33203125,
+          "MemAvailable": 6947.01953125,
+          "Cached": 6722.6875,
+          "AnonPages": 1973.359375,
+          "Mapped": 1105.06640625,
+          "sys_MemAvailable_delta": -1583.8203125,
+          "sys_MemFree_delta": -1464.4296875,
+          "sys_Cached_delta": 27.25,
+          "sys_AnonPages_delta": 175.48046875,
+          "sys_Mapped_delta": 187.24609375
+        },
+        "request1_max": {
+          "Rss": 484.23046875,
+          "Pss": 468.419921875,
+          "Pss_Anon": 223.12109375,
+          "Pss_File": 245.291015625,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.125,
+          "Swap": 0.0,
+          "VmRSS": 484.23046875,
+          "RssAnon": 223.12109375,
+          "RssFile": 260.70703125,
+          "RssShmem": 0.40234375
+        },
+        "request1_system_used_max": 1659.2734375,
+        "request1_end": {
+          "t": 1796492897.263685,
+          "Rss": 484.33984375,
+          "Pss": 468.517578125,
+          "Pss_Anon": 223.1640625,
+          "Pss_File": 245.345703125,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.16796875,
+          "Swap": 0.0,
+          "VmRSS": 484.33984375,
+          "RssAnon": 223.1640625,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375,
+          "MemFree": 95.66015625,
+          "MemAvailable": 6876.05078125,
+          "Cached": 6697.1796875,
+          "AnonPages": 2045.05859375,
+          "Mapped": 1172.88671875,
+          "sys_MemAvailable_delta": -1654.7890625,
+          "sys_MemFree_delta": -1508.1015625,
+          "sys_Cached_delta": 1.7421875,
+          "sys_AnonPages_delta": 247.1796875,
+          "sys_Mapped_delta": 255.06640625
+        },
+        "request2_max": {
+          "Rss": 484.33984375,
+          "Pss": 468.517578125,
+          "Pss_Anon": 223.1640625,
+          "Pss_File": 245.345703125,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.16796875,
+          "Swap": 0.0,
+          "VmRSS": 484.33984375,
+          "RssAnon": 223.1640625,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375
+        },
+        "request2_system_used_max": 1665.8671875,
+        "request2_end": {
+          "t": 1796492903.437496,
+          "Rss": 309.25390625,
+          "Pss": 293.4287109375,
+          "Pss_Anon": 48.015625,
+          "Pss_File": 245.40625,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 48.01953125,
+          "Swap": 0.0,
+          "VmRSS": 301.1015625,
+          "RssAnon": 39.86328125,
+          "RssFile": 260.8359375,
+          "RssShmem": 0.40234375,
+          "MemFree": 1226.55078125,
+          "MemAvailable": 8061.40234375,
+          "Cached": 6697.90625,
+          "AnonPages": 1847.12109375,
+          "Mapped": 1155.99609375,
+          "sys_MemAvailable_delta": -469.4375,
+          "sys_MemFree_delta": -377.2109375,
+          "sys_Cached_delta": 2.46875,
+          "sys_AnonPages_delta": 49.2421875,
+          "sys_Mapped_delta": 238.17578125
+        },
+        "peak": {
+          "Rss": 484.33984375,
+          "Pss": 468.517578125,
+          "Pss_Anon": 223.1640625,
+          "Pss_File": 245.40625,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.16796875,
+          "Swap": 0.0,
+          "VmRSS": 484.33984375,
+          "RssAnon": 223.1640625,
+          "RssFile": 260.8359375,
+          "RssShmem": 0.40234375
+        },
+        "system_used_peak": 1665.8671875,
+        "process_s": 13.7
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 0,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-memory-cpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 33.482,
+      "before": {
+        "time_utc": "2026-12-05T17:49:10.033072+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:49:43.654238+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 672.63,
+          "ttft_s": 6.25,
+          "prefill_tps": 164.93,
+          "decode_tps": 25.19,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 672.63,
+          "ttft_s": 5.87,
+          "prefill_tps": 175.61,
+          "decode_tps": 25.39,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 99,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1540.390625,
+          "MemAvailable": 8495.3125,
+          "Cached": 6724.09375,
+          "AnonPages": 1821.375,
+          "Mapped": 915.796875
+        },
+        "snapshot_decode2": {
+          "t": 1796492979.868786,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 807.046875,
+                "private_dirty": 807.046875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 807.046875
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.1171875,
+                "private_dirty": 0.1171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.1171875
+              },
+              "Other dev": {
+                "pss": 0.00390625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.37890625
+              },
+              ".so mmap": {
+                "pss": 18.7470703125,
+                "private_dirty": 6.3984375,
+                "private_clean": 10.6640625,
+                "swap_pss": 0.0,
+                "rss": 33.02734375
+              },
+              "Other mmap": {
+                "pss": 912.3056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 910.1640625,
+                "swap_pss": 0.0,
+                "rss": 912.81640625
+              },
+              "Unknown": {
+                "pss": 2.171875,
+                "private_dirty": 2.171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.171875
+              },
+              "TOTAL": {
+                "pss": 1740.392578125,
+                "private_dirty": 817.87890625,
+                "private_clean": 920.828125,
+                "swap_pss": 0.0,
+                "rss": 1755.55859375
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 807.046875,
+                "rss": 807.046875
+              },
+              "Code": {
+                "pss": 17.0625,
+                "rss": 33.02734375
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 914.48046875,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.685546875,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 915.3671875,
+                "rss": null
+              }
+            },
+            "total_pss": 1740.392578125,
+            "total_rss": 1755.55859375
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm_1788155316_2588147712.xnnpack_cache": {
+              "regions": 1,
+              "Size": 751.890625,
+              "Rss": 751.890625,
+              "Pss": 751.890625,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 150,
+              "Size": 692.2109375,
+              "Rss": 668.4765625,
+              "Pss": 668.4765625,
+              "Private_Dirty": 668.4765625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 146.5,
+              "Rss": 138.5703125,
+              "Pss": 138.5703125,
+              "Private_Dirty": 138.5703125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.50390625,
+              "Pss": 5.50390625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.375,
+              "Pss": 2.375,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 141,
+              "Size": 4.34765625,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.7421875,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.53125,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicuuc.so": {
+              "regions": 4,
+              "Size": 2.0546875,
+              "Rss": 0.4296875,
+              "Pss": 0.107421875,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "[anon:linker_alloc]": {
+              "regions": 4,
+              "Size": 1.875,
+              "Rss": 0.39453125,
+              "Pss": 0.39453125,
+              "Private_Dirty": 0.39453125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libminikin.so": {
+              "regions": 4,
+              "Size": 1.96875,
+              "Rss": 0.3671875,
+              "Pss": 0.19921875,
+              "Private_Dirty": 0.171875,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 10,
+        "engine_ready": {
+          "t": 1796492950.0849538,
+          "Rss": 449.84375,
+          "Pss": 434.703125,
+          "Pss_Anon": 268.1953125,
+          "Pss_File": 166.501953125,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 268.19921875,
+          "Swap": 0.0,
+          "VmRSS": 450.671875,
+          "RssAnon": 269.0234375,
+          "RssFile": 181.26953125,
+          "RssShmem": 0.37890625,
+          "MemFree": 1358.046875,
+          "MemAvailable": 8315.15625,
+          "Cached": 6726.16796875,
+          "AnonPages": 1998.6640625,
+          "Mapped": 1080.19921875,
+          "sys_MemAvailable_delta": -180.15625,
+          "sys_MemFree_delta": -182.34375,
+          "sys_Cached_delta": 2.07421875,
+          "sys_AnonPages_delta": 177.2890625,
+          "sys_Mapped_delta": 164.40234375
+        },
+        "request1_max": {
+          "Rss": 1755.49609375,
+          "Pss": 1740.3359375,
+          "Pss_Anon": 817.86328125,
+          "Pss_File": 922.466796875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.8671875,
+          "Swap": 0.0,
+          "VmRSS": 1755.49609375,
+          "RssAnon": 817.86328125,
+          "RssFile": 937.25390625,
+          "RssShmem": 0.37890625
+        },
+        "request1_system_used_max": 777.578125,
+        "request1_end": {
+          "t": 1796492966.8036263,
+          "Rss": 1755.5546875,
+          "Pss": 1740.38671875,
+          "Pss_Anon": 817.87109375,
+          "Pss_File": 922.5107421875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.875,
+          "Swap": 0.0,
+          "VmRSS": 1755.5546875,
+          "RssAnon": 817.87109375,
+          "RssFile": 937.3046875,
+          "RssShmem": 0.37890625,
+          "MemFree": 763.46484375,
+          "MemAvailable": 7730.7734375,
+          "Cached": 6736.2890625,
+          "AnonPages": 2575.9140625,
+          "Mapped": 1836.49609375,
+          "sys_MemAvailable_delta": -764.5390625,
+          "sys_MemFree_delta": -776.92578125,
+          "sys_Cached_delta": 12.1953125,
+          "sys_AnonPages_delta": 754.5390625,
+          "sys_Mapped_delta": 920.69921875
+        },
+        "request2_max": {
+          "Rss": 1755.55859375,
+          "Pss": 1740.390625,
+          "Pss_Anon": 817.875,
+          "Pss_File": 922.5185546875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.87890625,
+          "Swap": 0.0,
+          "VmRSS": 1755.55859375,
+          "RssAnon": 817.875,
+          "RssFile": 937.31640625,
+          "RssShmem": 0.37890625
+        },
+        "request2_system_used_max": 770.3671875,
+        "request2_end": null,
+        "peak": {
+          "Rss": 1755.55859375,
+          "Pss": 1740.390625,
+          "Pss_Anon": 817.875,
+          "Pss_File": 922.5185546875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.87890625,
+          "Swap": 0.0,
+          "VmRSS": 1755.55859375,
+          "RssAnon": 817.875,
+          "RssFile": 937.31640625,
+          "RssShmem": 0.37890625
+        },
+        "system_used_peak": 777.578125,
+        "process_s": 33.05
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 1,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-memory-gpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 19.99,
+      "before": {
+        "time_utc": "2026-12-05T17:50:29.179249+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:50:49.322053+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3849.62,
+          "ttft_s": 1.53,
+          "prefill_tps": 681.82,
+          "decode_tps": 40.54,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 3849.62,
+          "ttft_s": 1.5,
+          "prefill_tps": 691.83,
+          "decode_tps": 43.22,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 68,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1564.0859375,
+          "MemAvailable": 8536.26953125,
+          "Cached": 6741.265625,
+          "AnonPages": 1788.33984375,
+          "Mapped": 916.3203125
+        },
+        "snapshot_decode2": {
+          "t": 1796493046.1813605,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 298.5234375,
+                "private_dirty": 298.5234375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 298.5234375
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.15234375,
+                "private_dirty": 0.15234375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.15234375
+              },
+              "Gfx dev": {
+                "pss": 173.6484375,
+                "private_dirty": 173.6484375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 173.65234375
+              },
+              "Other dev": {
+                "pss": 0.01953125,
+                "private_dirty": 0.015625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.43359375
+              },
+              ".so mmap": {
+                "pss": 36.41796875,
+                "private_dirty": 8.28125,
+                "private_clean": 25.9765625,
+                "swap_pss": 0.0,
+                "rss": 54.24609375
+              },
+              "Other mmap": {
+                "pss": 160.8056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 158.66015625,
+                "swap_pss": 0.0,
+                "rss": 161.3203125
+              },
+              "GL mtrack": {
+                "pss": 0.75,
+                "private_dirty": 0.75,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.75
+              },
+              "Unknown": {
+                "pss": 2.76953125,
+                "private_dirty": 2.76953125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.76953125
+              },
+              "TOTAL": {
+                "pss": 673.0869140625,
+                "private_dirty": 486.28125,
+                "private_clean": 184.640625,
+                "swap_pss": 0.0,
+                "rss": 691.84765625
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 298.5234375,
+                "rss": 298.5234375
+              },
+              "Code": {
+                "pss": 34.2578125,
+                "rss": 54.24609375
+              },
+              "Graphics": {
+                "pss": 174.3984375,
+                "rss": 174.40234375
+              },
+              "Private Other": {
+                "pss": 163.58984375,
+                "rss": null
+              },
+              "System": {
+                "pss": 2.1650390625,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 164.5234375,
+                "rss": null
+              }
+            },
+            "total_pss": 673.0869140625,
+            "total_rss": 691.84765625
+          },
+          "smaps_top": {
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 220.5,
+              "Rss": 195.79296875,
+              "Pss": 195.79296875,
+              "Private_Dirty": 195.79296875,
+              "Swap": 0.0
+            },
+            "/dev/kgsl-3d0": {
+              "regions": 2895,
+              "Size": 1436.0078125,
+              "Rss": 173.65234375,
+              "Pss": 173.6484375,
+              "Private_Dirty": 173.6484375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 106,
+              "Size": 118.16015625,
+              "Rss": 102.73046875,
+              "Pss": 102.73046875,
+              "Private_Dirty": 102.73046875,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libadreno_compiler_cl.so": {
+              "regions": 4,
+              "Size": 30.8671875,
+              "Rss": 13.24609375,
+              "Pss": 13.24609375,
+              "Private_Dirty": 1.171875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.890625,
+              "Pss": 5.890625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 2.53515625,
+              "Pss": 2.53515625,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.046875,
+              "Pss": 2.046875,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 166,
+              "Size": 4.984375,
+              "Rss": 1.859375,
+              "Pss": 1.859375,
+              "Private_Dirty": 1.859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/egl/libGLESv2_adreno.so": {
+              "regions": 4,
+              "Size": 5.75,
+              "Rss": 1.0625,
+              "Pss": 0.203125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.76953125,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libCB.so": {
+              "regions": 4,
+              "Size": 9.41796875,
+              "Rss": 0.7265625,
+              "Pss": 0.7265625,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.546875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.51953125,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 7,
+        "engine_ready": {
+          "t": 1796493032.475408,
+          "Rss": 615.62890625,
+          "Pss": 596.916015625,
+          "Pss_Anon": 309.00390625,
+          "Pss_File": 287.89453125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 413.75,
+          "Swap": 0.0,
+          "VmRSS": 623.35546875,
+          "RssAnon": 308.73046875,
+          "RssFile": 314.1953125,
+          "RssShmem": 0.4296875,
+          "MemFree": 72.39453125,
+          "MemAvailable": 6818.859375,
+          "Cached": 6744.50390625,
+          "AnonPages": 2098.82421875,
+          "Mapped": 1213.921875,
+          "sys_MemAvailable_delta": -1717.41015625,
+          "sys_MemFree_delta": -1491.69140625,
+          "sys_Cached_delta": 3.23828125,
+          "sys_AnonPages_delta": 310.484375,
+          "sys_Mapped_delta": 297.6015625
+        },
+        "request1_max": {
+          "Rss": 691.26953125,
+          "Pss": 672.541015625,
+          "Pss_Anon": 312.078125,
+          "Pss_File": 360.44921875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.73828125,
+          "Swap": 0.0,
+          "VmRSS": 691.64453125,
+          "RssAnon": 313.2265625,
+          "RssFile": 378.765625,
+          "RssShmem": 0.4296875
+        },
+        "request1_system_used_max": 1775.7578125,
+        "request1_end": {
+          "t": 1796493040.596902,
+          "Rss": 691.1640625,
+          "Pss": 672.427734375,
+          "Pss_Anon": 311.93359375,
+          "Pss_File": 360.4765625,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.59765625,
+          "Swap": 0.0,
+          "VmRSS": 691.1640625,
+          "RssAnon": 311.93359375,
+          "RssFile": 378.80078125,
+          "RssShmem": 0.4296875,
+          "MemFree": 79.0234375,
+          "MemAvailable": 6758.91796875,
+          "Cached": 6685.859375,
+          "AnonPages": 2104.80078125,
+          "Mapped": 1274.0390625,
+          "sys_MemAvailable_delta": -1777.3515625,
+          "sys_MemFree_delta": -1485.0625,
+          "sys_Cached_delta": -55.40625,
+          "sys_AnonPages_delta": 316.4609375,
+          "sys_Mapped_delta": 357.71875
+        },
+        "request2_max": {
+          "Rss": 691.1640625,
+          "Pss": 672.427734375,
+          "Pss_Anon": 311.93359375,
+          "Pss_File": 360.4765625,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.59765625,
+          "Swap": 0.0,
+          "VmRSS": 692.03125,
+          "RssAnon": 312.80078125,
+          "RssFile": 378.80078125,
+          "RssShmem": 0.4296875
+        },
+        "request2_system_used_max": 1781.078125,
+        "request2_end": {
+          "t": 1796493048.2381146,
+          "Rss": 436.265625,
+          "Pss": 417.529296875,
+          "Pss_Anon": 142.1796875,
+          "Pss_File": 275.33203125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 230.6875,
+          "Swap": 0.0,
+          "VmRSS": 353.73828125,
+          "RssAnon": 141.53125,
+          "RssFile": 211.77734375,
+          "RssShmem": 0.4296875,
+          "MemFree": 1130.69140625,
+          "MemAvailable": 8002.35546875,
+          "Cached": 6658.58984375,
+          "AnonPages": 1924.046875,
+          "Mapped": 1105.75390625,
+          "sys_MemAvailable_delta": -533.9140625,
+          "sys_MemFree_delta": -433.39453125,
+          "sys_Cached_delta": -82.67578125,
+          "sys_AnonPages_delta": 135.70703125,
+          "sys_Mapped_delta": 189.43359375
+        },
+        "peak": {
+          "Rss": 691.26953125,
+          "Pss": 672.541015625,
+          "Pss_Anon": 312.078125,
+          "Pss_File": 360.4765625,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.73828125,
+          "Swap": 0.0,
+          "VmRSS": 692.03125,
+          "RssAnon": 313.2265625,
+          "RssFile": 378.80078125,
+          "RssShmem": 0.4296875
+        },
+        "system_used_peak": 1781.078125,
+        "process_s": 19.58
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 2,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-memory-npu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 13.878,
+      "before": {
+        "time_utc": "2026-12-05T17:51:50.068882+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:52:04.089314+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1175.89,
+          "ttft_s": 0.16,
+          "prefill_tps": 7702.23,
+          "decode_tps": 42.88,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 1175.89,
+          "ttft_s": 0.15,
+          "prefill_tps": 8115.98,
+          "decode_tps": 43.5,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 49,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1545.40625,
+          "MemAvailable": 8456.6328125,
+          "Cached": 6679.27734375,
+          "AnonPages": 1861.43359375,
+          "Mapped": 930.40234375
+        },
+        "snapshot_decode2": {
+          "t": 1796493120.7321463,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 213.3359375,
+                "private_dirty": 213.3359375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 213.3359375
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.23046875,
+                "private_dirty": 0.23046875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.23046875
+              },
+              "Other dev": {
+                "pss": 0.009765625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.40625
+              },
+              ".so mmap": {
+                "pss": 22.96875,
+                "private_dirty": 6.60546875,
+                "private_clean": 14.5546875,
+                "swap_pss": 0.0,
+                "rss": 37.88671875
+              },
+              "Other mmap": {
+                "pss": 229.8525390625,
+                "private_dirty": 0.875,
+                "private_clean": 228.9765625,
+                "swap_pss": 0.0,
+                "rss": 230.36328125
+              },
+              "Unknown": {
+                "pss": 2.19140625,
+                "private_dirty": 2.19140625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.19140625
+              },
+              "TOTAL": {
+                "pss": 468.5888671875,
+                "private_dirty": 223.2421875,
+                "private_clean": 243.53515625,
+                "swap_pss": 0.0,
+                "rss": 484.4140625
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 213.3359375,
+                "rss": 213.3359375
+              },
+              "Code": {
+                "pss": 21.16015625,
+                "rss": 37.88671875
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 232.05078125,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.8115234375,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 232.9609375,
+                "rss": null
+              }
+            },
+            "total_pss": 468.5888671875,
+            "total_rss": 484.4140625
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm/model-e2b-npu.litertlm": {
+              "regions": 14,
+              "Size": 2773.73046875,
+              "Rss": 224.42578125,
+              "Pss": 224.42578125,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 153,
+              "Size": 174.75390625,
+              "Rss": 172.6015625,
+              "Pss": 172.6015625,
+              "Private_Dirty": 172.6015625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 36,
+              "Size": 47.0,
+              "Rss": 40.734375,
+              "Pss": 40.734375,
+              "Private_Dirty": 40.734375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.37109375,
+              "Pss": 5.37109375,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so": {
+              "regions": 4,
+              "Size": 3.9765625,
+              "Rss": 2.25,
+              "Pss": 2.25,
+              "Private_Dirty": 0.05859375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.09765625,
+              "Pss": 2.09765625,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 148,
+              "Size": 4.42578125,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so": {
+              "regions": 4,
+              "Size": 3.9453125,
+              "Rss": 1.2578125,
+              "Pss": 1.2578125,
+              "Private_Dirty": 0.07421875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.75390625,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.546875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.52734375,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtpV79Stub.so": {
+              "regions": 4,
+              "Size": 0.77734375,
+              "Rss": 0.51953125,
+              "Pss": 0.51953125,
+              "Private_Dirty": 0.02734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 5,
+        "engine_ready": {
+          "t": 1796493110.577059,
+          "Rss": 371.890625,
+          "Pss": 356.0966796875,
+          "Pss_Anon": 173.34375,
+          "Pss_File": 182.7451171875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 173.34765625,
+          "Swap": 0.0,
+          "VmRSS": 383.56640625,
+          "RssAnon": 178.03515625,
+          "RssFile": 205.12890625,
+          "RssShmem": 0.40234375,
+          "MemFree": 92.92578125,
+          "MemAvailable": 6864.625,
+          "Cached": 6686.11328125,
+          "AnonPages": 2053.95703125,
+          "Mapped": 1136.92578125,
+          "sys_MemAvailable_delta": -1592.0078125,
+          "sys_MemFree_delta": -1452.48046875,
+          "sys_Cached_delta": 6.8359375,
+          "sys_AnonPages_delta": 192.5234375,
+          "sys_Mapped_delta": 206.5234375
+        },
+        "request1_max": {
+          "Rss": 484.23046875,
+          "Pss": 468.4189453125,
+          "Pss_Anon": 223.12109375,
+          "Pss_File": 245.291015625,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.125,
+          "Swap": 0.0,
+          "VmRSS": 484.23046875,
+          "RssAnon": 223.12109375,
+          "RssFile": 260.70703125,
+          "RssShmem": 0.40234375
+        },
+        "request1_system_used_max": 1635.37109375,
+        "request1_end": {
+          "t": 1796493117.0479603,
+          "Rss": 484.4140625,
+          "Pss": 468.591796875,
+          "Pss_Anon": 223.23828125,
+          "Pss_File": 245.345703125,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.2421875,
+          "Swap": 0.0,
+          "VmRSS": 484.4140625,
+          "RssAnon": 223.23828125,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375,
+          "MemFree": 104.546875,
+          "MemAvailable": 6829.29296875,
+          "Cached": 6638.97265625,
+          "AnonPages": 2093.04296875,
+          "Mapped": 1184.2890625,
+          "sys_MemAvailable_delta": -1627.33984375,
+          "sys_MemFree_delta": -1440.859375,
+          "sys_Cached_delta": -40.3046875,
+          "sys_AnonPages_delta": 231.609375,
+          "sys_Mapped_delta": 253.88671875
+        },
+        "request2_max": {
+          "Rss": 484.4140625,
+          "Pss": 468.591796875,
+          "Pss_Anon": 223.23828125,
+          "Pss_File": 245.345703125,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.2421875,
+          "Swap": 0.0,
+          "VmRSS": 484.4140625,
+          "RssAnon": 223.23828125,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375
+        },
+        "request2_system_used_max": 1641.4140625,
+        "request2_end": {
+          "t": 1796493122.990041,
+          "Rss": 484.37890625,
+          "Pss": 468.556640625,
+          "Pss_Anon": 223.1640625,
+          "Pss_File": 245.384765625,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.16796875,
+          "Swap": 0.0,
+          "VmRSS": 482.3203125,
+          "RssAnon": 221.08984375,
+          "RssFile": 260.828125,
+          "RssShmem": 0.40234375,
+          "MemFree": 105.42578125,
+          "MemAvailable": 6873.62890625,
+          "Cached": 6643.8125,
+          "AnonPages": 2093.80859375,
+          "Mapped": 1184.66796875,
+          "sys_MemAvailable_delta": -1583.00390625,
+          "sys_MemFree_delta": -1439.98046875,
+          "sys_Cached_delta": -35.46484375,
+          "sys_AnonPages_delta": 232.375,
+          "sys_Mapped_delta": 254.265625
+        },
+        "peak": {
+          "Rss": 484.4140625,
+          "Pss": 468.591796875,
+          "Pss_Anon": 223.23828125,
+          "Pss_File": 245.384765625,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.2421875,
+          "Swap": 0.0,
+          "VmRSS": 484.4140625,
+          "RssAnon": 223.23828125,
+          "RssFile": 260.828125,
+          "RssShmem": 0.40234375
+        },
+        "system_used_peak": 1641.4140625,
+        "process_s": 13.49
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 0,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-memory-cpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 33.665,
+      "before": {
+        "time_utc": "2026-12-05T17:53:04.758047+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:53:38.557590+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 661.15,
+          "ttft_s": 6.29,
+          "prefill_tps": 163.81,
+          "decode_tps": 25.2,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 661.15,
+          "ttft_s": 5.88,
+          "prefill_tps": 175.46,
+          "decode_tps": 25.48,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 99,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1571.828125,
+          "MemAvailable": 8465.51171875,
+          "Cached": 6660.79296875,
+          "AnonPages": 1845.76171875,
+          "Mapped": 943.99609375
+        },
+        "snapshot_decode2": {
+          "t": 1796493214.5539346,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 807.09375,
+                "private_dirty": 807.09375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 807.09375
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.1171875,
+                "private_dirty": 0.1171875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.1171875
+              },
+              "Other dev": {
+                "pss": 0.00390625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.37890625
+              },
+              ".so mmap": {
+                "pss": 18.74609375,
+                "private_dirty": 6.3984375,
+                "private_clean": 10.6640625,
+                "swap_pss": 0.0,
+                "rss": 33.02734375
+              },
+              "Other mmap": {
+                "pss": 912.3056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 910.1640625,
+                "swap_pss": 0.0,
+                "rss": 912.81640625
+              },
+              "Unknown": {
+                "pss": 2.17578125,
+                "private_dirty": 2.17578125,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.17578125
+              },
+              "TOTAL": {
+                "pss": 1740.4423828125,
+                "private_dirty": 817.9296875,
+                "private_clean": 920.828125,
+                "swap_pss": 0.0,
+                "rss": 1755.609375
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 807.09375,
+                "rss": 807.09375
+              },
+              "Code": {
+                "pss": 17.0625,
+                "rss": 33.02734375
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 914.484375,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.6845703125,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 915.37109375,
+                "rss": null
+              }
+            },
+            "total_pss": 1740.4423828125,
+            "total_rss": 1755.609375
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm_1788155316_2588147712.xnnpack_cache": {
+              "regions": 1,
+              "Size": 751.890625,
+              "Rss": 751.890625,
+              "Pss": 751.890625,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 150,
+              "Size": 692.2109375,
+              "Rss": 668.4765625,
+              "Pss": 668.4765625,
+              "Private_Dirty": 668.4765625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 146.25,
+              "Rss": 138.6171875,
+              "Pss": 138.6171875,
+              "Private_Dirty": 138.6171875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.50390625,
+              "Pss": 5.50390625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.375,
+              "Pss": 2.375,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 141,
+              "Size": 4.34765625,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.7421875,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.53125,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicuuc.so": {
+              "regions": 4,
+              "Size": 2.0546875,
+              "Rss": 0.4296875,
+              "Pss": 0.107421875,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "[anon:linker_alloc]": {
+              "regions": 4,
+              "Size": 1.875,
+              "Rss": 0.39453125,
+              "Pss": 0.39453125,
+              "Private_Dirty": 0.39453125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libminikin.so": {
+              "regions": 4,
+              "Size": 1.96875,
+              "Rss": 0.3671875,
+              "Pss": 0.19921875,
+              "Private_Dirty": 0.171875,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 10,
+        "engine_ready": {
+          "t": 1796493184.8351288,
+          "Rss": 450.90625,
+          "Pss": 435.7646484375,
+          "Pss_Anon": 269.2578125,
+          "Pss_File": 166.501953125,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 269.26171875,
+          "Swap": 0.0,
+          "VmRSS": 450.60546875,
+          "RssAnon": 268.95703125,
+          "RssFile": 181.26953125,
+          "RssShmem": 0.37890625,
+          "MemFree": 1300.84375,
+          "MemAvailable": 8196.375,
+          "Cached": 6662.6640625,
+          "AnonPages": 2114.24609375,
+          "Mapped": 1097.90234375,
+          "sys_MemAvailable_delta": -269.13671875,
+          "sys_MemFree_delta": -270.984375,
+          "sys_Cached_delta": 1.87109375,
+          "sys_AnonPages_delta": 268.484375,
+          "sys_Mapped_delta": 153.90625
+        },
+        "request1_max": {
+          "Rss": 1755.515625,
+          "Pss": 1740.35546875,
+          "Pss_Anon": 817.8828125,
+          "Pss_File": 922.466796875,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.88671875,
+          "Swap": 0.0,
+          "VmRSS": 1755.515625,
+          "RssAnon": 817.8828125,
+          "RssFile": 937.25390625,
+          "RssShmem": 0.37890625
+        },
+        "request1_system_used_max": 833.7265625,
+        "request1_end": {
+          "t": 1796493201.5623233,
+          "Rss": 1755.60546875,
+          "Pss": 1740.4375,
+          "Pss_Anon": 817.921875,
+          "Pss_File": 922.509765625,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.92578125,
+          "Swap": 0.0,
+          "VmRSS": 1755.60546875,
+          "RssAnon": 817.921875,
+          "RssFile": 937.3046875,
+          "RssShmem": 0.37890625,
+          "MemFree": 725.3515625,
+          "MemAvailable": 7632.98828125,
+          "Cached": 6674.75390625,
+          "AnonPages": 2671.0,
+          "Mapped": 1854.29296875,
+          "sys_MemAvailable_delta": -832.5234375,
+          "sys_MemFree_delta": -846.4765625,
+          "sys_Cached_delta": 13.9609375,
+          "sys_AnonPages_delta": 825.23828125,
+          "sys_Mapped_delta": 910.296875
+        },
+        "request2_max": {
+          "Rss": 1755.609375,
+          "Pss": 1740.44140625,
+          "Pss_Anon": 817.92578125,
+          "Pss_File": 922.509765625,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.9296875,
+          "Swap": 0.0,
+          "VmRSS": 1755.609375,
+          "RssAnon": 817.92578125,
+          "RssFile": 937.3125,
+          "RssShmem": 0.37890625
+        },
+        "request2_system_used_max": 849.6953125,
+        "request2_end": null,
+        "peak": {
+          "Rss": 1755.609375,
+          "Pss": 1740.44140625,
+          "Pss_Anon": 817.92578125,
+          "Pss_File": 922.509765625,
+          "Pss_Shmem": 0.0048828125,
+          "Private_Dirty": 817.9296875,
+          "Swap": 0.0,
+          "VmRSS": 1755.609375,
+          "RssAnon": 817.92578125,
+          "RssFile": 937.3125,
+          "RssShmem": 0.37890625
+        },
+        "system_used_peak": 849.6953125,
+        "process_s": 32.97
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 1,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-memory-gpu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 20.039,
+      "before": {
+        "time_utc": "2026-12-05T17:54:24.062115+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:54:44.261626+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3823.89,
+          "ttft_s": 1.53,
+          "prefill_tps": 682.28,
+          "decode_tps": 40.65,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 3823.89,
+          "ttft_s": 1.49,
+          "prefill_tps": 696.51,
+          "decode_tps": 43.29,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 69,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1537.82421875,
+          "MemAvailable": 8437.890625,
+          "Cached": 6667.15234375,
+          "AnonPages": 1885.39453125,
+          "Mapped": 933.9453125
+        },
+        "snapshot_decode2": {
+          "t": 1796493280.842988,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 298.265625,
+                "private_dirty": 298.265625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 298.265625
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.15625,
+                "private_dirty": 0.15625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.15625
+              },
+              "Gfx dev": {
+                "pss": 173.65234375,
+                "private_dirty": 173.65234375,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 173.65625
+              },
+              "Other dev": {
+                "pss": 0.01953125,
+                "private_dirty": 0.015625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.43359375
+              },
+              ".so mmap": {
+                "pss": 36.4072265625,
+                "private_dirty": 8.28125,
+                "private_clean": 25.9609375,
+                "swap_pss": 0.0,
+                "rss": 54.24609375
+              },
+              "Other mmap": {
+                "pss": 160.8056640625,
+                "private_dirty": 2.140625,
+                "private_clean": 158.66015625,
+                "swap_pss": 0.0,
+                "rss": 161.3203125
+              },
+              "GL mtrack": {
+                "pss": 0.75,
+                "private_dirty": 0.75,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.75
+              },
+              "Unknown": {
+                "pss": 2.765625,
+                "private_dirty": 2.765625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.765625
+              },
+              "TOTAL": {
+                "pss": 672.822265625,
+                "private_dirty": 486.02734375,
+                "private_clean": 184.625,
+                "swap_pss": 0.0,
+                "rss": 691.59375
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 298.265625,
+                "rss": 298.265625
+              },
+              "Code": {
+                "pss": 34.2421875,
+                "rss": 54.24609375
+              },
+              "Graphics": {
+                "pss": 174.40234375,
+                "rss": 174.40625
+              },
+              "Private Other": {
+                "pss": 163.5859375,
+                "rss": null
+              },
+              "System": {
+                "pss": 2.169921875,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 164.51953125,
+                "rss": null
+              }
+            },
+            "total_pss": 672.822265625,
+            "total_rss": 691.59375
+          },
+          "smaps_top": {
+            "[anon:scudo:primary]": {
+              "regions": 39,
+              "Size": 220.5,
+              "Rss": 195.53515625,
+              "Pss": 195.53515625,
+              "Private_Dirty": 195.53515625,
+              "Swap": 0.0
+            },
+            "/dev/kgsl-3d0": {
+              "regions": 2896,
+              "Size": 1436.01171875,
+              "Rss": 173.65625,
+              "Pss": 173.65234375,
+              "Private_Dirty": 173.65234375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/model-e2b.litertlm": {
+              "regions": 7,
+              "Size": 2108.890625,
+              "Rss": 154.85546875,
+              "Pss": 154.85546875,
+              "Private_Dirty": 1.265625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 106,
+              "Size": 118.16015625,
+              "Rss": 102.73046875,
+              "Pss": 102.73046875,
+              "Private_Dirty": 102.73046875,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libadreno_compiler_cl.so": {
+              "regions": 4,
+              "Size": 30.8671875,
+              "Rss": 13.24609375,
+              "Pss": 13.24609375,
+              "Private_Dirty": 1.171875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.890625,
+              "Pss": 5.890625,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 2.53515625,
+              "Pss": 2.53515625,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.046875,
+              "Pss": 2.046875,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 166,
+              "Size": 4.984375,
+              "Rss": 1.859375,
+              "Pss": 1.859375,
+              "Private_Dirty": 1.859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/egl/libGLESv2_adreno.so": {
+              "regions": 4,
+              "Size": 5.75,
+              "Rss": 1.0625,
+              "Pss": 0.203125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.76953125,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/vendor/lib64/libCB.so": {
+              "regions": 4,
+              "Size": 9.41796875,
+              "Rss": 0.7265625,
+              "Pss": 0.7265625,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.546875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.51953125,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 7,
+        "engine_ready": {
+          "t": 1796493267.2753038,
+          "Rss": 602.484375,
+          "Pss": 583.76171875,
+          "Pss_Anon": 308.86328125,
+          "Pss_File": 274.8798828125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 400.609375,
+          "Swap": 0.0,
+          "VmRSS": 609.20703125,
+          "RssAnon": 308.5859375,
+          "RssFile": 300.19140625,
+          "RssShmem": 0.4296875,
+          "MemFree": 77.73828125,
+          "MemAvailable": 6752.48828125,
+          "Cached": 6674.80859375,
+          "AnonPages": 2178.78515625,
+          "Mapped": 1216.62890625,
+          "sys_MemAvailable_delta": -1685.40234375,
+          "sys_MemFree_delta": -1460.0859375,
+          "sys_Cached_delta": 7.65625,
+          "sys_AnonPages_delta": 293.390625,
+          "sys_Mapped_delta": 282.68359375
+        },
+        "request1_max": {
+          "Rss": 693.47265625,
+          "Pss": 674.734375,
+          "Pss_Anon": 314.4609375,
+          "Pss_File": 360.435546875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 487.9609375,
+          "Swap": 0.0,
+          "VmRSS": 691.45703125,
+          "RssAnon": 312.265625,
+          "RssFile": 378.76171875,
+          "RssShmem": 0.4296875
+        },
+        "request1_system_used_max": 1759.4375,
+        "request1_end": {
+          "t": 1796493275.3089228,
+          "Rss": 691.33984375,
+          "Pss": 672.59765625,
+          "Pss_Anon": 312.11328125,
+          "Pss_File": 360.466796875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.77734375,
+          "Swap": 0.0,
+          "VmRSS": 691.33984375,
+          "RssAnon": 312.11328125,
+          "RssFile": 378.796875,
+          "RssShmem": 0.4296875,
+          "MemFree": 77.37890625,
+          "MemAvailable": 6685.12890625,
+          "Cached": 6612.77734375,
+          "AnonPages": 2172.359375,
+          "Mapped": 1291.33984375,
+          "sys_MemAvailable_delta": -1752.76171875,
+          "sys_MemFree_delta": -1460.4453125,
+          "sys_Cached_delta": -54.375,
+          "sys_AnonPages_delta": 286.96484375,
+          "sys_Mapped_delta": 357.39453125
+        },
+        "request2_max": {
+          "Rss": 691.359375,
+          "Pss": 672.61328125,
+          "Pss_Anon": 312.125,
+          "Pss_File": 360.470703125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 485.79296875,
+          "Swap": 0.0,
+          "VmRSS": 691.359375,
+          "RssAnon": 312.125,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.4296875
+        },
+        "request2_system_used_max": 1752.75390625,
+        "request2_end": {
+          "t": 1796493282.8951733,
+          "Rss": 578.42578125,
+          "Pss": 559.6796875,
+          "Pss_Anon": 199.9765625,
+          "Pss_File": 359.685546875,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 372.84765625,
+          "Swap": 0.0,
+          "VmRSS": 555.55859375,
+          "RssAnon": 198.8359375,
+          "RssFile": 356.29296875,
+          "RssShmem": 0.4296875,
+          "MemFree": 247.5546875,
+          "MemAvailable": 6866.8984375,
+          "Cached": 6607.78125,
+          "AnonPages": 2053.671875,
+          "Mapped": 1268.50390625,
+          "sys_MemAvailable_delta": -1570.9921875,
+          "sys_MemFree_delta": -1290.26953125,
+          "sys_Cached_delta": -59.37109375,
+          "sys_AnonPages_delta": 168.27734375,
+          "sys_Mapped_delta": 334.55859375
+        },
+        "peak": {
+          "Rss": 693.47265625,
+          "Pss": 674.734375,
+          "Pss_Anon": 314.4609375,
+          "Pss_File": 360.470703125,
+          "Pss_Shmem": 0.017578125,
+          "Private_Dirty": 487.9609375,
+          "Swap": 0.0,
+          "VmRSS": 691.45703125,
+          "RssAnon": 312.265625,
+          "RssFile": 378.8046875,
+          "RssShmem": 0.44140625
+        },
+        "system_used_peak": 1759.4375,
+        "process_s": 19.66
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_index": 2,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-memory-npu",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 14.363,
+      "before": {
+        "time_utc": "2026-12-05T17:55:45.102523+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:55:59.620843+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1174.36,
+          "ttft_s": 0.15,
+          "prefill_tps": 7838.18,
+          "decode_tps": 42.23,
+          "prefill_count": 1024,
+          "decode_count": 256
+        },
+        {
+          "init_ms": 1174.36,
+          "ttft_s": 0.15,
+          "prefill_tps": 8028.5,
+          "decode_tps": 41.5,
+          "prefill_count": 1024,
+          "decode_count": 256
+        }
+      ],
+      "samples": 50,
+      "stages": {
+        "system_base": {
+          "MemTotal": 15240.375,
+          "MemFree": 1715.87890625,
+          "MemAvailable": 8530.390625,
+          "Cached": 6581.33203125,
+          "AnonPages": 1790.00390625,
+          "Mapped": 933.25390625
+        },
+        "snapshot_decode2": {
+          "t": 1796493355.751084,
+          "dumpsys": {
+            "rows": {
+              "Native Heap": {
+                "pss": 213.25390625,
+                "private_dirty": 213.25390625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 213.25390625
+              },
+              "Dalvik Heap": {
+                "pss": 0.0,
+                "private_dirty": 0.0,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.0
+              },
+              "Stack": {
+                "pss": 0.23046875,
+                "private_dirty": 0.23046875,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 0.23046875
+              },
+              "Other dev": {
+                "pss": 0.009765625,
+                "private_dirty": 0.00390625,
+                "private_clean": 0.00390625,
+                "swap_pss": 0.0,
+                "rss": 0.40625
+              },
+              ".so mmap": {
+                "pss": 22.96484375,
+                "private_dirty": 6.60546875,
+                "private_clean": 14.546875,
+                "swap_pss": 0.0,
+                "rss": 37.88671875
+              },
+              "Other mmap": {
+                "pss": 229.8525390625,
+                "private_dirty": 0.875,
+                "private_clean": 228.9765625,
+                "swap_pss": 0.0,
+                "rss": 230.36328125
+              },
+              "Unknown": {
+                "pss": 2.19140625,
+                "private_dirty": 2.19140625,
+                "private_clean": 0.0,
+                "swap_pss": 0.0,
+                "rss": 2.19140625
+              },
+              "TOTAL": {
+                "pss": 468.5029296875,
+                "private_dirty": 223.16015625,
+                "private_clean": 243.52734375,
+                "swap_pss": 0.0,
+                "rss": 484.33203125
+              }
+            },
+            "summary": {
+              "Native Heap": {
+                "pss": 213.25390625,
+                "rss": 213.25390625
+              },
+              "Code": {
+                "pss": 21.15234375,
+                "rss": 37.88671875
+              },
+              "Graphics": {
+                "pss": 0.0,
+                "rss": 0.0
+              },
+              "Private Other": {
+                "pss": 232.05078125,
+                "rss": null
+              },
+              "System": {
+                "pss": 1.8154296875,
+                "rss": null
+              },
+              "Unknown": {
+                "pss": 232.9609375,
+                "rss": null
+              }
+            },
+            "total_pss": 468.5029296875,
+            "total_rss": 484.33203125
+          },
+          "smaps_top": {
+            "/data/local/tmp/litertlm/model-e2b-npu.litertlm": {
+              "regions": 14,
+              "Size": 2773.73046875,
+              "Rss": 224.42578125,
+              "Pss": 224.42578125,
+              "Private_Dirty": 0.0,
+              "Swap": 0.0
+            },
+            "[anon:scudo:secondary]": {
+              "regions": 153,
+              "Size": 174.75390625,
+              "Rss": 172.6015625,
+              "Pss": 172.6015625,
+              "Private_Dirty": 172.6015625,
+              "Swap": 0.0
+            },
+            "[anon:scudo:primary]": {
+              "regions": 36,
+              "Size": 47.0,
+              "Rss": 40.65234375,
+              "Pss": 40.65234375,
+              "Private_Dirty": 40.65234375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/litert_lm_advanced_main": {
+              "regions": 3,
+              "Size": 13.9375,
+              "Rss": 5.37109375,
+              "Pss": 5.37109375,
+              "Private_Dirty": 0.8203125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtp.so": {
+              "regions": 4,
+              "Size": 3.9765625,
+              "Rss": 2.25,
+              "Pss": 2.25,
+              "Private_Dirty": 0.05859375,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRt.so": {
+              "regions": 3,
+              "Size": 5.953125,
+              "Rss": 2.09765625,
+              "Pss": 2.09765625,
+              "Private_Dirty": 0.08984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libhwui.so": {
+              "regions": 4,
+              "Size": 12.83984375,
+              "Rss": 1.45703125,
+              "Pss": 0.486328125,
+              "Private_Dirty": 0.4296875,
+              "Swap": 0.0
+            },
+            "[anon:.bss]": {
+              "regions": 148,
+              "Size": 4.42578125,
+              "Rss": 1.3984375,
+              "Pss": 1.3984375,
+              "Private_Dirty": 1.3984375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libagp.so": {
+              "regions": 4,
+              "Size": 3.59375,
+              "Rss": 1.38671875,
+              "Pss": 0.263671875,
+              "Private_Dirty": 0.15625,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnSystem.so": {
+              "regions": 4,
+              "Size": 3.9453125,
+              "Rss": 1.2578125,
+              "Pss": 1.2578125,
+              "Private_Dirty": 0.07421875,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libGemmaModelConstraintProvider.so": {
+              "regions": 3,
+              "Size": 4.55078125,
+              "Rss": 1.19140625,
+              "Pss": 1.19140625,
+              "Private_Dirty": 0.27734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libandroid_runtime.so": {
+              "regions": 4,
+              "Size": 3.4140625,
+              "Rss": 0.921875,
+              "Pss": 0.244140625,
+              "Private_Dirty": 0.16015625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libgui.so": {
+              "regions": 4,
+              "Size": 2.31640625,
+              "Rss": 0.91796875,
+              "Pss": 0.2275390625,
+              "Private_Dirty": 0.1875,
+              "Swap": 0.0
+            },
+            "/system/lib64/libc++.so": {
+              "regions": 8,
+              "Size": 2.203125,
+              "Rss": 0.75390625,
+              "Pss": 0.0703125,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/system/lib64/libcrypto.so": {
+              "regions": 6,
+              "Size": 1.66796875,
+              "Rss": 0.75390625,
+              "Pss": 0.1865234375,
+              "Private_Dirty": 0.06640625,
+              "Swap": 0.0
+            },
+            "/system/lib64/libinput.so": {
+              "regions": 4,
+              "Size": 3.1484375,
+              "Rss": 0.7109375,
+              "Pss": 0.29296875,
+              "Private_Dirty": 0.234375,
+              "Swap": 0.0
+            },
+            "/apex/com.android.i18n/lib64/libicui18n.so": {
+              "regions": 4,
+              "Size": 2.72265625,
+              "Rss": 0.70703125,
+              "Pss": 0.126953125,
+              "Private_Dirty": 0.0859375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libdng_sdk.so": {
+              "regions": 4,
+              "Size": 2.2578125,
+              "Rss": 0.57421875,
+              "Pss": 0.4189453125,
+              "Private_Dirty": 0.11328125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libLiteRtGpuAccelerator.so": {
+              "regions": 3,
+              "Size": 4.63671875,
+              "Rss": 0.5703125,
+              "Pss": 0.5703125,
+              "Private_Dirty": 0.14453125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/libwebgpu_dawn.so": {
+              "regions": 3,
+              "Size": 5.59765625,
+              "Rss": 0.5625,
+              "Pss": 0.5625,
+              "Private_Dirty": 0.25,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/bin/linker64": {
+              "regions": 4,
+              "Size": 1.75,
+              "Rss": 0.5625,
+              "Pss": 0.0556640625,
+              "Private_Dirty": 0.0546875,
+              "Swap": 0.0
+            },
+            "/apex/com.android.runtime/lib64/bionic/libc.so": {
+              "regions": 4,
+              "Size": 0.984375,
+              "Rss": 0.546875,
+              "Pss": 0.025390625,
+              "Private_Dirty": 0.0234375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libbinder.so": {
+              "regions": 4,
+              "Size": 0.890625,
+              "Rss": 0.52734375,
+              "Pss": 0.072265625,
+              "Private_Dirty": 0.0703125,
+              "Swap": 0.0
+            },
+            "/data/local/tmp/litertlm-v020/npu/libQnnHtpV79Stub.so": {
+              "regions": 4,
+              "Size": 0.77734375,
+              "Rss": 0.51953125,
+              "Pss": 0.51953125,
+              "Private_Dirty": 0.02734375,
+              "Swap": 0.0
+            },
+            "/system/lib64/libstagefright.so": {
+              "regions": 4,
+              "Size": 2.4296875,
+              "Rss": 0.50390625,
+              "Pss": 0.11328125,
+              "Private_Dirty": 0.078125,
+              "Swap": 0.0
+            }
+          }
+        },
+        "snapshots_taken": 6,
+        "engine_ready": {
+          "t": 1796493345.6423514,
+          "Rss": 361.796875,
+          "Pss": 345.9990234375,
+          "Pss_Anon": 169.234375,
+          "Pss_File": 176.7568359375,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 169.23828125,
+          "Swap": 0.0,
+          "VmRSS": 373.84765625,
+          "RssAnon": 174.09765625,
+          "RssFile": 199.34765625,
+          "RssShmem": 0.40234375,
+          "MemFree": 280.671875,
+          "MemAvailable": 6950.4921875,
+          "Cached": 6583.15234375,
+          "AnonPages": 1972.34765625,
+          "Mapped": 1123.96875,
+          "sys_MemAvailable_delta": -1579.8984375,
+          "sys_MemFree_delta": -1435.20703125,
+          "sys_Cached_delta": 1.8203125,
+          "sys_AnonPages_delta": 182.34375,
+          "sys_Mapped_delta": 190.71484375
+        },
+        "request1_max": {
+          "Rss": 484.21484375,
+          "Pss": 468.3994140625,
+          "Pss_Anon": 223.10546875,
+          "Pss_File": 245.287109375,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.109375,
+          "Swap": 0.0,
+          "VmRSS": 484.21484375,
+          "RssAnon": 223.10546875,
+          "RssFile": 260.70703125,
+          "RssShmem": 0.40234375
+        },
+        "request1_system_used_max": 1635.38671875,
+        "request1_end": {
+          "t": 1796493352.0790398,
+          "Rss": 484.3203125,
+          "Pss": 468.494140625,
+          "Pss_Anon": 223.14453125,
+          "Pss_File": 245.341796875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.1484375,
+          "Swap": 0.0,
+          "VmRSS": 484.3203125,
+          "RssAnon": 223.14453125,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375,
+          "MemFree": 226.16015625,
+          "MemAvailable": 6900.36328125,
+          "Cached": 6587.48828125,
+          "AnonPages": 2016.15625,
+          "Mapped": 1176.4375,
+          "sys_MemAvailable_delta": -1630.02734375,
+          "sys_MemFree_delta": -1489.71875,
+          "sys_Cached_delta": 6.15625,
+          "sys_AnonPages_delta": 226.15234375,
+          "sys_Mapped_delta": 243.18359375
+        },
+        "request2_max": {
+          "Rss": 484.33203125,
+          "Pss": 468.505859375,
+          "Pss_Anon": 223.15625,
+          "Pss_File": 245.341796875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.16015625,
+          "Swap": 0.0,
+          "VmRSS": 484.33203125,
+          "RssAnon": 223.15625,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375
+        },
+        "request2_system_used_max": 1671.0703125,
+        "request2_end": null,
+        "peak": {
+          "Rss": 484.33203125,
+          "Pss": 468.505859375,
+          "Pss_Anon": 223.15625,
+          "Pss_File": 245.341796875,
+          "Pss_Shmem": 0.0068359375,
+          "Private_Dirty": 223.16015625,
+          "Swap": 0.0,
+          "VmRSS": 484.33203125,
+          "RssAnon": 223.15625,
+          "RssFile": 260.7734375,
+          "RssShmem": 0.40234375
+        },
+        "system_used_peak": 1671.0703125,
+        "process_s": 13.69
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "stopped": null,
+  "finished_utc": "2026-12-05T17:55:59.926300+00:00"
+}

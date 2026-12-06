@@ -1,0 +1,98 @@
+{"op":"load","t0":36823381266265,"t1":36827182075221,"backend":"gpu"}
+{"op":"mark","line":1,"t0":36827183986107,"t1":36827183989753,"section":"0|on","ok":true,"label":"0|on"}
+{"op":"new","line":2,"t0":36827183992721,"t1":36830941393657,"section":"0|on","ok":true}
+{"op":"send","line":3,"t0":36830941414543,"t1":36832780888292,"section":"0|on","ok":true,"conv":"c","answer":"{\"city\": \"北京\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}","tokens":120}
+{"op":"close","line":4,"t0":36832780896001,"t1":36832922255844,"section":"0|on","ok":true}
+{"op":"mark","line":5,"t0":36832922268188,"t1":36832922268969,"section":"0|off","ok":true,"label":"0|off"}
+{"op":"new","line":6,"t0":36832922270323,"t1":36832923899282,"section":"0|off","ok":true}
+{"op":"send","line":7,"t0":36832923904750,"t1":36834437660427,"section":"0|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"北京\",\u000a  \"date\": \"2026-09-28\",\u000a  \"temperature_c\": 23,\u000a  \"rain\": true\u000a}\u000a```","tokens":135}
+{"op":"close","line":8,"t0":36834437666989,"t1":36834479959073,"section":"0|off","ok":true}
+{"op":"mark","line":9,"t0":36834479965739,"t1":36834479966573,"section":"1|on","ok":true,"label":"1|on"}
+{"op":"new","line":10,"t0":36834479967823,"t1":36838223385113,"section":"1|on","ok":true}
+{"op":"send","line":11,"t0":36838223408446,"t1":36839416215529,"section":"1|on","ok":true,"conv":"c","answer":"{\"city\": \"上海\", \"date\": \"2026-10-03\", \"temperature_c\": 27, \"rain\": false}","tokens":116}
+{"op":"close","line":12,"t0":36839416222561,"t1":36839560279123,"section":"1|on","ok":true}
+{"op":"mark","line":13,"t0":36839560291310,"t1":36839560292404,"section":"1|off","ok":true,"label":"1|off"}
+{"op":"new","line":14,"t0":36839560293810,"t1":36839561905373,"section":"1|off","ok":true}
+{"op":"send","line":15,"t0":36839561910998,"t1":36841059191414,"section":"1|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"上海\",\u000a  \"date\": \"2026-10-03\",\u000a  \"temperature_c\": 27,\u000a  \"rain\": false\u000a}\u000a```","tokens":131}
+{"op":"close","line":16,"t0":36841059198289,"t1":36841101668862,"section":"1|off","ok":true}
+{"op":"mark","line":17,"t0":36841101674487,"t1":36841101675164,"section":"2|on","ok":true,"label":"2|on"}
+{"op":"new","line":18,"t0":36841101676414,"t1":36844848909069,"section":"2|on","ok":true}
+{"op":"send","line":19,"t0":36844848930579,"t1":36846065066985,"section":"2|on","ok":true,"conv":"c","answer":"{\"city\": \"哈尔滨\", \"date\": \"2026-12-01\", \"temperature_c\": -8, \"rain\": false}","tokens":124}
+{"op":"close","line":20,"t0":36846065074068,"t1":36846210512506,"section":"2|on","ok":true}
+{"op":"mark","line":21,"t0":36846210524797,"t1":36846210525631,"section":"2|off","ok":true,"label":"2|off"}
+{"op":"new","line":22,"t0":36846210526985,"t1":36846212086568,"section":"2|off","ok":true}
+{"op":"send","line":23,"t0":36846212092350,"t1":36847744027401,"section":"2|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"哈尔滨\",\u000a  \"date\": \"2026-12-01\",\u000a  \"temperature_c\": -8,\u000a  \"rain\": false\u000a}\u000a```","tokens":139}
+{"op":"close","line":24,"t0":36847744034432,"t1":36847785527557,"section":"2|off","ok":true}
+{"op":"mark","line":25,"t0":36847785533651,"t1":36847785534276,"section":"3|on","ok":true,"label":"3|on"}
+{"op":"new","line":26,"t0":36847785535526,"t1":36851553161723,"section":"3|on","ok":true}
+{"op":"send","line":27,"t0":36851553182556,"t1":36852756254430,"section":"3|on","ok":true,"conv":"c","answer":"{\"city\": \"广州\", \"date\": \"2026-07-15\", \"temperature_c\": 34, \"rain\": true}","tokens":118}
+{"op":"close","line":28,"t0":36852756261305,"t1":36852903270316,"section":"3|on","ok":true}
+{"op":"mark","line":29,"t0":36852903282087,"t1":36852903282868,"section":"3|off","ok":true,"label":"3|off"}
+{"op":"new","line":30,"t0":36852903284222,"t1":36852904885941,"section":"3|off","ok":true}
+{"op":"send","line":31,"t0":36852904892087,"t1":36854398302815,"section":"3|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"广州\",\u000a  \"date\": \"2026-07-15\",\u000a  \"temperature_c\": 34,\u000a  \"rain\": true\u000a}\u000a```","tokens":133}
+{"op":"close","line":32,"t0":36854398331409,"t1":36854440594638,"section":"3|off","ok":true}
+{"op":"mark","line":33,"t0":36854440600107,"t1":36854440600784,"section":"4|on","ok":true,"label":"4|on"}
+{"op":"new","line":34,"t0":36854440602034,"t1":36858191699220,"section":"4|on","ok":true}
+{"op":"send","line":35,"t0":36858191721095,"t1":36859392944272,"section":"4|on","ok":true,"conv":"c","answer":"{\"city\": \"成都\", \"date\": \"2026-11-20\", \"temperature_c\": 17, \"rain\": false}","tokens":119}
+{"op":"close","line":36,"t0":36859392951147,"t1":36859529797813,"section":"4|on","ok":true}
+{"op":"mark","line":37,"t0":36859529810001,"t1":36859529811147,"section":"4|off","ok":true,"label":"4|off"}
+{"op":"new","line":38,"t0":36859529812397,"t1":36859531430626,"section":"4|off","ok":true}
+{"op":"send","line":39,"t0":36859531445834,"t1":36861062475886,"section":"4|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"成都\",\u000a  \"date\": \"2026-11-20\",\u000a  \"temperature_c\": 17,\u000a  \"rain\": \"否\"\u000a}\u000a```","tokens":136}
+{"op":"close","line":40,"t0":36861062482917,"t1":36861096921771,"section":"4|off","ok":true}
+{"op":"mark","line":41,"t0":36861096926458,"t1":36861096927292,"section":"5|on","ok":true,"label":"5|on"}
+{"op":"new","line":42,"t0":36861096928542,"t1":36864864999790,"section":"5|on","ok":true}
+{"op":"send","line":43,"t0":36864865022134,"t1":36866101055675,"section":"5|on","ok":true,"conv":"c","answer":"{\"city\": \"深圳\", \"date\": \"2024-05-20\", \"temperature_c\": 30, \"rain\": true}","tokens":103}
+{"op":"close","line":44,"t0":36866101062707,"t1":36866241714321,"section":"5|on","ok":true}
+{"op":"mark","line":45,"t0":36866241726925,"t1":36866241728019,"section":"5|off","ok":true,"label":"5|off"}
+{"op":"new","line":46,"t0":36866241729477,"t1":36866243391300,"section":"5|off","ok":true}
+{"op":"send","line":47,"t0":36866243396665,"t1":36867620814164,"section":"5|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"深圳\",\u000a  \"date\": \"明天\",\u000a  \"temperature_c\": 30,\u000a  \"rain\": \"可能有阵雨\"\u000a}\u000a```","tokens":113}
+{"op":"close","line":48,"t0":36867620820362,"t1":36867654876977,"section":"5|off","ok":true}
+{"op":"mark","line":49,"t0":36867654881977,"t1":36867654882550,"section":"6|on","ok":true,"label":"6|on"}
+{"op":"new","line":50,"t0":36867654883800,"t1":36871415722600,"section":"6|on","ok":true}
+{"op":"send","line":51,"t0":36871415745569,"t1":36872595600985,"section":"6|on","ok":true,"conv":"c","answer":"{\"city\": \"杭州\", \"date\": \"2026-03-08\", \"temperature_c\": 15, \"rain\": true}","tokens":121}
+{"op":"close","line":52,"t0":36872595607704,"t1":36872734866454,"section":"6|on","ok":true}
+{"op":"mark","line":53,"t0":36872734878017,"t1":36872734879006,"section":"6|off","ok":true,"label":"6|off"}
+{"op":"new","line":54,"t0":36872734880412,"t1":36872736467079,"section":"6|off","ok":true}
+{"op":"send","line":55,"t0":36872736472704,"t1":36874300648068,"section":"6|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"杭州\",\u000a  \"date\": \"2026-03-08\",\u000a  \"temperature_c\": 15,\u000a  \"rain\": \"有雨\"\u000a}\u000a```","tokens":139}
+{"op":"close","line":56,"t0":36874300654110,"t1":36874335482912,"section":"6|off","ok":true}
+{"op":"mark","line":57,"t0":36874335488224,"t1":36874335488849,"section":"7|on","ok":true,"label":"7|on"}
+{"op":"new","line":58,"t0":36874335490099,"t1":36878101053639,"section":"7|on","ok":true}
+{"op":"send","line":59,"t0":36878101078483,"t1":36879303490827,"section":"7|on","ok":true,"conv":"c","answer":"{\"city\": \"西安\", \"date\": \"2026-05-01\", \"temperature_c\": 26, \"rain\": false}","tokens":121}
+{"op":"close","line":60,"t0":36879303497962,"t1":36879443527024,"section":"7|on","ok":true}
+{"op":"mark","line":61,"t0":36879443538639,"t1":36879443539420,"section":"7|off","ok":true,"label":"7|off"}
+{"op":"new","line":62,"t0":36879443540931,"t1":36879445193795,"section":"7|off","ok":true}
+{"op":"send","line":63,"t0":36879445229576,"t1":36880934846295,"section":"7|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"西安\",\u000a  \"date\": \"2026-05-01\",\u000a  \"temperature_c\": 26,\u000a  \"rain\": false\u000a}\u000a```","tokens":136}
+{"op":"close","line":64,"t0":36880934852961,"t1":36880969215357,"section":"7|off","ok":true}
+{"op":"mark","line":65,"t0":36880969220513,"t1":36880969221243,"section":"8|on","ok":true,"label":"8|on"}
+{"op":"new","line":66,"t0":36880969222545,"t1":36884723510616,"section":"8|on","ok":true}
+{"op":"send","line":67,"t0":36884723531449,"t1":36885928683584,"section":"8|on","ok":true,"conv":"c","answer":"{\"city\": \"重庆\", \"date\": \"2026-08-09\", \"temperature_c\": 39, \"rain\": true}","tokens":119}
+{"op":"close","line":68,"t0":36885928690616,"t1":36886076973480,"section":"8|on","ok":true}
+{"op":"mark","line":69,"t0":36886076984730,"t1":36886076985668,"section":"8|off","ok":true,"label":"8|off"}
+{"op":"new","line":70,"t0":36886076987022,"t1":36886078578324,"section":"8|off","ok":true}
+{"op":"send","line":71,"t0":36886078584209,"t1":36887576959365,"section":"8|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"重庆\",\u000a  \"date\": \"2026-08-09\",\u000a  \"temperature_c\": 39,\u000a  \"rain\": true\u000a}\u000a```","tokens":134}
+{"op":"close","line":72,"t0":36887576965823,"t1":36887619083792,"section":"8|off","ok":true}
+{"op":"mark","line":73,"t0":36887619089261,"t1":36887619089886,"section":"9|on","ok":true,"label":"9|on"}
+{"op":"new","line":74,"t0":36887619091136,"t1":36891394417228,"section":"9|on","ok":true}
+{"op":"send","line":75,"t0":36891394451082,"t1":36892590038999,"section":"9|on","ok":true,"conv":"c","answer":"{\"city\": \"南京\", \"date\": \"2026-04-05\", \"temperature_c\": 20, \"rain\": true}","tokens":117}
+{"op":"close","line":76,"t0":36892590046342,"t1":36892736675978,"section":"9|on","ok":true}
+{"op":"mark","line":77,"t0":36892736688061,"t1":36892736689311,"section":"9|off","ok":true,"label":"9|off"}
+{"op":"new","line":78,"t0":36892736690561,"t1":36892738356342,"section":"9|off","ok":true}
+{"op":"send","line":79,"t0":36892738362071,"t1":36894222803269,"section":"9|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"南京\",\u000a  \"date\": \"2026-04-05\",\u000a  \"temperature_c\": 20,\u000a  \"rain\": true\u000a}\u000a```","tokens":132}
+{"op":"close","line":80,"t0":36894222810040,"t1":36894264908165,"section":"9|off","ok":true}
+{"op":"mark","line":81,"t0":36894264914571,"t1":36894264915300,"section":"10|on","ok":true,"label":"10|on"}
+{"op":"new","line":82,"t0":36894264916602,"t1":36898016938944,"section":"10|on","ok":true}
+{"op":"send","line":83,"t0":36898016961549,"t1":36899212518996,"section":"10|on","ok":true,"conv":"c","answer":"{\"city\": \"天津\", \"date\": \"2026-01-10\", \"temperature_c\": 2, \"rain\": false}","tokens":120}
+{"op":"close","line":84,"t0":36899212526027,"t1":36899357921808,"section":"10|on","ok":true}
+{"op":"mark","line":85,"t0":36899357932902,"t1":36899357933840,"section":"10|off","ok":true,"label":"10|off"}
+{"op":"new","line":86,"t0":36899357935350,"t1":36899359535402,"section":"10|off","ok":true}
+{"op":"send","line":87,"t0":36899359541340,"t1":36900814811704,"section":"10|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"天津\",\u000a  \"date\": \"2026-01-10\",\u000a  \"temperature_c\": 2,\u000a  \"rain\": false\u000a}\u000a```","tokens":135}
+{"op":"close","line":88,"t0":36900814818423,"t1":36900848993735,"section":"10|off","ok":true}
+{"op":"mark","line":89,"t0":36900848998370,"t1":36900848998995,"section":"11|on","ok":true,"label":"11|on"}
+{"op":"new","line":90,"t0":36900849000297,"t1":36904622908265,"section":"11|on","ok":true}
+{"op":"send","line":91,"t0":36904622930296,"t1":36905814165608,"section":"11|on","ok":true,"conv":"c","answer":"{\"city\": \"武汉\", \"date\": \"2026-09-01\", \"temperature_c\": 32, \"rain\": false}","tokens":120}
+{"op":"close","line":92,"t0":36905814173264,"t1":36905955173108,"section":"11|on","ok":true}
+{"op":"mark","line":93,"t0":36905955219514,"t1":36905955220452,"section":"11|off","ok":true,"label":"11|off"}
+{"op":"new","line":94,"t0":36905955221806,"t1":36905956852587,"section":"11|off","ok":true}
+{"op":"send","line":95,"t0":36905956858681,"t1":36907440949045,"section":"11|off","ok":true,"conv":"u","answer":"```json\u000a{\u000a  \"city\": \"武汉\",\u000a  \"date\": \"2026-09-01\",\u000a  \"temperature_c\": 32,\u000a  \"rain\": false\u000a}\u000a```","tokens":135}
+{"op":"close","line":96,"t0":36907440955555,"t1":36907479650764,"section":"11|off","ok":true}
+{"op":"mark","line":97,"t0":36907479656701,"t1":36907479657326,"section":"end","ok":true,"label":"end"}

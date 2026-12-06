@@ -1,0 +1,3103 @@
+{
+  "runner": {
+    "path": "experiments/android_ch9_mtp.py",
+    "sha256": "e8ef17f2a5b9402eaf6a6805c3d2d4e802e68d649eddf6d841bcbf667c5b1f0e",
+    "helpers_sha256": "0ad812711fb701da197a58fd28755d94fc9445d01a58a5acc5890e205d70d0d2",
+    "iterations_sha256": "500903e02dadd8736185a1edd0c74df5c07b532c005fd57ecf1bb60399c3a3e2",
+    "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839"
+  },
+  "started_utc": "2026-12-05T18:36:22.849337+00:00",
+  "serial": "AWPQUT6116001779",
+  "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  model-e2b.litertlm\n",
+  "prompts": {
+    "story": "Write a 100-word story about a robot learning to paint.",
+    "code": "Write a Python function that computes the fibonacci sequence, then explain how it works."
+  },
+  "protocol": {
+    "rounds": 4,
+    "warmup_rounds": 1,
+    "num_iterations": 2,
+    "reported_iteration": 2,
+    "width": 4096,
+    "start_gate": "phone_gate.cool_down_strict: thermal status 0, battery <= 33 C, CPU caps 2400/1958.4 MHz, rest >= 30 s",
+    "stop": "thermal status >= 4 after a run"
+  },
+  "cases": [
+    {
+      "group": "synthetic",
+      "prompt": null,
+      "backend": "cpu",
+      "mtp": false,
+      "prefill": 1024,
+      "decode": 128
+    },
+    {
+      "group": "synthetic",
+      "prompt": null,
+      "backend": "cpu",
+      "mtp": true,
+      "prefill": 1024,
+      "decode": 128
+    },
+    {
+      "group": "synthetic",
+      "prompt": null,
+      "backend": "gpu",
+      "mtp": false,
+      "prefill": 1024,
+      "decode": 128
+    },
+    {
+      "group": "synthetic",
+      "prompt": null,
+      "backend": "gpu",
+      "mtp": true,
+      "prefill": 1024,
+      "decode": 128
+    },
+    {
+      "group": "conversation",
+      "prompt": "story",
+      "backend": "cpu",
+      "mtp": false,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "story",
+      "backend": "cpu",
+      "mtp": true,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "story",
+      "backend": "gpu",
+      "mtp": false,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "story",
+      "backend": "gpu",
+      "mtp": true,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "code",
+      "backend": "cpu",
+      "mtp": false,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "code",
+      "backend": "cpu",
+      "mtp": true,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "code",
+      "backend": "gpu",
+      "mtp": false,
+      "prefill": 0,
+      "decode": 0
+    },
+    {
+      "group": "conversation",
+      "prompt": "code",
+      "backend": "gpu",
+      "mtp": true,
+      "prefill": 0,
+      "decode": 0
+    }
+  ],
+  "runs": [
+    {
+      "case_index": 0,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-synthetic-bench-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 23.373,
+      "before": {
+        "time_utc": "2026-12-05T18:39:28.926414+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 181.7,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:39:52.454656+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 658.11,
+          "ttft_s": 6.25,
+          "prefill_tps": 164.95,
+          "decode_tps": 24.81,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 658.11,
+          "ttft_s": 5.9,
+          "prefill_tps": 174.84,
+          "decode_tps": 25.24,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-synthetic-bench-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 42.479,
+      "before": {
+        "time_utc": "2026-12-05T18:40:37.686400+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:41:20.349861+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1107.35,
+          "ttft_s": 6.33,
+          "prefill_tps": 164.73,
+          "decode_tps": 8.84,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1107.35,
+          "ttft_s": 5.97,
+          "prefill_tps": 174.7,
+          "decode_tps": 8.9,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-synthetic-bench-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 14.014,
+      "before": {
+        "time_utc": "2026-12-05T18:42:05.623917+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:42:19.823303+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3941.52,
+          "ttft_s": 1.53,
+          "prefill_tps": 679.66,
+          "decode_tps": 37.46,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 3941.52,
+          "ttft_s": 1.5,
+          "prefill_tps": 694.46,
+          "decode_tps": 43.06,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-synthetic-bench-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 19.869,
+      "before": {
+        "time_utc": "2026-12-05T18:43:05.072017+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:43:25.100110+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5472.94,
+          "ttft_s": 1.54,
+          "prefill_tps": 684.89,
+          "decode_tps": 22.78,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5472.94,
+          "ttft_s": 1.51,
+          "prefill_tps": 695.85,
+          "decode_tps": 24.97,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-story-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.45,
+      "before": {
+        "time_utc": "2026-12-05T18:44:25.554844+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.5,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:44:38.181165+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 652.08,
+          "ttft_s": 0.76,
+          "prefill_tps": 34.62,
+          "decode_tps": 23.31,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 652.08,
+          "ttft_s": 0.63,
+          "prefill_tps": 42.55,
+          "decode_tps": 25.04,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 5,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-story-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 20.709,
+      "before": {
+        "time_utc": "2026-12-05T18:45:08.294861+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:45:29.188504+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 811.25,
+          "ttft_s": 0.77,
+          "prefill_tps": 35.81,
+          "decode_tps": 13.21,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 811.25,
+          "ttft_s": 0.67,
+          "prefill_tps": 42.24,
+          "decode_tps": 13.59,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": 0.177215,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 6,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-story-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 11.161,
+      "before": {
+        "time_utc": "2026-12-05T18:45:59.302098+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:46:10.642043+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3655.39,
+          "ttft_s": 0.31,
+          "prefill_tps": 88.56,
+          "decode_tps": 35.42,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 3655.39,
+          "ttft_s": 0.29,
+          "prefill_tps": 93.21,
+          "decode_tps": 42.79,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "df97131fba9fea724d7d46579fd66d6933b8f29967150fdf48c4034a232bc9ba",
+      "errors": []
+    },
+    {
+      "case_index": 7,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-story-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.547,
+      "before": {
+        "time_utc": "2026-12-05T18:46:40.763925+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:46:53.507184+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4530.25,
+          "ttft_s": 0.31,
+          "prefill_tps": 90.53,
+          "decode_tps": 32.39,
+          "prefill_count": 25,
+          "decode_count": 124
+        },
+        {
+          "init_ms": 4530.25,
+          "ttft_s": 0.29,
+          "prefill_tps": 93.1,
+          "decode_tps": 41.54,
+          "prefill_count": 25,
+          "decode_count": 124
+        }
+      ],
+      "mtp_success_rate": 0.185185,
+      "stdout_text_sha256": "8f325c2c12afcf8efd5345f7c6c6a951fc6ef33cf0f528bc2297e0966baca545",
+      "errors": []
+    },
+    {
+      "case_index": 8,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-code-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 110.575,
+      "before": {
+        "time_utc": "2026-12-05T18:47:23.636223+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:49:14.379510+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 637.95,
+          "ttft_s": 0.76,
+          "prefill_tps": 36.27,
+          "decode_tps": 25.19,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 637.95,
+          "ttft_s": 0.62,
+          "prefill_tps": 44.4,
+          "decode_tps": 25.81,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 9,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-code-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 114.965,
+      "before": {
+        "time_utc": "2026-12-05T18:51:00.314520+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 106.0,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:52:55.465104+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 787.32,
+          "ttft_s": 0.74,
+          "prefill_tps": 37.02,
+          "decode_tps": 24.49,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 787.32,
+          "ttft_s": 0.63,
+          "prefill_tps": 44.28,
+          "decode_tps": 24.58,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": 0.594086,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 10,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-code-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 96.726,
+      "before": {
+        "time_utc": "2026-12-05T18:54:26.199882+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 90.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:56:03.136642+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3627.65,
+          "ttft_s": 0.31,
+          "prefill_tps": 91.62,
+          "decode_tps": 40.54,
+          "prefill_count": 26,
+          "decode_count": 1752
+        },
+        {
+          "init_ms": 3627.65,
+          "ttft_s": 0.29,
+          "prefill_tps": 97.91,
+          "decode_tps": 36.04,
+          "prefill_count": 26,
+          "decode_count": 1752
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "539396196c35e55bab55bcde5016901f8b943d68bd9c1ccec2c0b042d980b1b7",
+      "errors": []
+    },
+    {
+      "case_index": 11,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-conversation-code-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 49.567,
+      "before": {
+        "time_utc": "2026-12-05T18:58:34.463323+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 151.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T18:59:24.247872+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 36.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4538.28,
+          "ttft_s": 0.29,
+          "prefill_tps": 95.1,
+          "decode_tps": 74.97,
+          "prefill_count": 26,
+          "decode_count": 1624
+        },
+        {
+          "init_ms": 4538.28,
+          "ttft_s": 0.28,
+          "prefill_tps": 96.26,
+          "decode_tps": 73.51,
+          "prefill_count": 26,
+          "decode_count": 1624
+        }
+      ],
+      "mtp_success_rate": 0.689981,
+      "stdout_text_sha256": "664d699957a4fd20ca5763838ad16835dd5559f273200deab929820dae8f2692",
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-synthetic-bench-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 23.349,
+      "before": {
+        "time_utc": "2026-12-05T19:01:40.388422+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 136.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:02:03.908951+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 648.64,
+          "ttft_s": 6.24,
+          "prefill_tps": 165.19,
+          "decode_tps": 24.88,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 648.64,
+          "ttft_s": 5.9,
+          "prefill_tps": 174.85,
+          "decode_tps": 25.21,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-synthetic-bench-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 42.268,
+      "before": {
+        "time_utc": "2026-12-05T19:02:49.196478+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:03:31.650285+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 837.27,
+          "ttft_s": 6.33,
+          "prefill_tps": 164.66,
+          "decode_tps": 8.81,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 837.27,
+          "ttft_s": 5.98,
+          "prefill_tps": 174.39,
+          "decode_tps": 8.9,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-synthetic-bench-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 13.607,
+      "before": {
+        "time_utc": "2026-12-05T19:04:16.929150+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:04:30.718002+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3620.74,
+          "ttft_s": 1.53,
+          "prefill_tps": 681.32,
+          "decode_tps": 38.09,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 3620.74,
+          "ttft_s": 1.5,
+          "prefill_tps": 695.16,
+          "decode_tps": 42.72,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-synthetic-bench-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 18.863,
+      "before": {
+        "time_utc": "2026-12-05T19:05:00.845796+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:05:19.891786+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4530.34,
+          "ttft_s": 1.54,
+          "prefill_tps": 682.88,
+          "decode_tps": 23.13,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4530.34,
+          "ttft_s": 1.51,
+          "prefill_tps": 695.99,
+          "decode_tps": 24.97,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-story-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.141,
+      "before": {
+        "time_utc": "2026-12-05T19:06:05.157310+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:06:17.491764+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 634.87,
+          "ttft_s": 0.73,
+          "prefill_tps": 36.47,
+          "decode_tps": 24.4,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 634.87,
+          "ttft_s": 0.62,
+          "prefill_tps": 42.76,
+          "decode_tps": 25.11,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 5,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-story-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 20.548,
+      "before": {
+        "time_utc": "2026-12-05T19:06:47.618594+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:07:08.354385+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 783.94,
+          "ttft_s": 0.78,
+          "prefill_tps": 35.59,
+          "decode_tps": 13.37,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 783.94,
+          "ttft_s": 0.66,
+          "prefill_tps": 42.51,
+          "decode_tps": 13.62,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": 0.177215,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 6,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-story-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 10.887,
+      "before": {
+        "time_utc": "2026-12-05T19:07:38.467428+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:07:49.530365+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3606.55,
+          "ttft_s": 0.3,
+          "prefill_tps": 91.73,
+          "decode_tps": 37.56,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 3606.55,
+          "ttft_s": 0.29,
+          "prefill_tps": 92.99,
+          "decode_tps": 42.88,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "df97131fba9fea724d7d46579fd66d6933b8f29967150fdf48c4034a232bc9ba",
+      "errors": []
+    },
+    {
+      "case_index": 7,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-story-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.33,
+      "before": {
+        "time_utc": "2026-12-05T19:08:19.651990+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:08:32.153662+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4640.33,
+          "ttft_s": 0.3,
+          "prefill_tps": 92.13,
+          "decode_tps": 35.48,
+          "prefill_count": 25,
+          "decode_count": 124
+        },
+        {
+          "init_ms": 4640.33,
+          "ttft_s": 0.29,
+          "prefill_tps": 92.79,
+          "decode_tps": 41.5,
+          "prefill_count": 25,
+          "decode_count": 124
+        }
+      ],
+      "mtp_success_rate": 0.185185,
+      "stdout_text_sha256": "8f325c2c12afcf8efd5345f7c6c6a951fc6ef33cf0f528bc2297e0966baca545",
+      "errors": []
+    },
+    {
+      "case_index": 8,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-code-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 111.41,
+      "before": {
+        "time_utc": "2026-12-05T19:09:02.260219+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:10:53.820791+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 617.55,
+          "ttft_s": 0.72,
+          "prefill_tps": 38.47,
+          "decode_tps": 25.07,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 617.55,
+          "ttft_s": 0.62,
+          "prefill_tps": 44.71,
+          "decode_tps": 25.49,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 9,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-code-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 115.405,
+      "before": {
+        "time_utc": "2026-12-05T19:12:54.894701+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 121.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:14:50.455127+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 777.02,
+          "ttft_s": 0.74,
+          "prefill_tps": 37.08,
+          "decode_tps": 24.35,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 777.02,
+          "ttft_s": 0.63,
+          "prefill_tps": 44.05,
+          "decode_tps": 24.51,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": 0.594086,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 10,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-code-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 96.998,
+      "before": {
+        "time_utc": "2026-12-05T19:16:36.382487+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 106.0,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:18:13.591008+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3709.31,
+          "ttft_s": 0.3,
+          "prefill_tps": 95.96,
+          "decode_tps": 41.34,
+          "prefill_count": 26,
+          "decode_count": 1752
+        },
+        {
+          "init_ms": 3709.31,
+          "ttft_s": 0.29,
+          "prefill_tps": 98.76,
+          "decode_tps": 35.4,
+          "prefill_count": 26,
+          "decode_count": 1752
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "539396196c35e55bab55bcde5016901f8b943d68bd9c1ccec2c0b042d980b1b7",
+      "errors": []
+    },
+    {
+      "case_index": 11,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-conversation-code-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 51.245,
+      "before": {
+        "time_utc": "2026-12-05T19:20:44.985144+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 151.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:21:36.439155+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 36.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4632.75,
+          "ttft_s": 0.29,
+          "prefill_tps": 95.22,
+          "decode_tps": 74.15,
+          "prefill_count": 26,
+          "decode_count": 1624
+        },
+        {
+          "init_ms": 4632.75,
+          "ttft_s": 0.28,
+          "prefill_tps": 97.26,
+          "decode_tps": 69.38,
+          "prefill_count": 26,
+          "decode_count": 1624
+        }
+      ],
+      "mtp_success_rate": 0.689981,
+      "stdout_text_sha256": "664d699957a4fd20ca5763838ad16835dd5559f273200deab929820dae8f2692",
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-synthetic-bench-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 23.439,
+      "before": {
+        "time_utc": "2026-12-05T19:23:52.708397+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 136.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:24:16.346958+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 654.66,
+          "ttft_s": 6.27,
+          "prefill_tps": 164.47,
+          "decode_tps": 24.79,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 654.66,
+          "ttft_s": 5.89,
+          "prefill_tps": 174.97,
+          "decode_tps": 25.02,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-synthetic-bench-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 42.29,
+      "before": {
+        "time_utc": "2026-12-05T19:25:01.627095+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:25:44.112501+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 832.38,
+          "ttft_s": 6.37,
+          "prefill_tps": 163.63,
+          "decode_tps": 8.83,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 832.38,
+          "ttft_s": 5.97,
+          "prefill_tps": 174.8,
+          "decode_tps": 8.89,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-synthetic-bench-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 13.551,
+      "before": {
+        "time_utc": "2026-12-05T19:26:29.409507+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:26:43.145442+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3594.43,
+          "ttft_s": 1.53,
+          "prefill_tps": 681.66,
+          "decode_tps": 38.02,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 3594.43,
+          "ttft_s": 1.49,
+          "prefill_tps": 697.87,
+          "decode_tps": 43.05,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-synthetic-bench-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 18.992,
+      "before": {
+        "time_utc": "2026-12-05T19:27:13.286160+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:27:32.483909+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4645.84,
+          "ttft_s": 1.56,
+          "prefill_tps": 676.34,
+          "decode_tps": 23.1,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4645.84,
+          "ttft_s": 1.51,
+          "prefill_tps": 696.41,
+          "decode_tps": 24.96,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-story-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.191,
+      "before": {
+        "time_utc": "2026-12-05T19:28:17.776511+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:28:30.136633+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 678.25,
+          "ttft_s": 0.75,
+          "prefill_tps": 35.24,
+          "decode_tps": 24.44,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 678.25,
+          "ttft_s": 0.63,
+          "prefill_tps": 42.67,
+          "decode_tps": 25.17,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 5,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-story-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 20.572,
+      "before": {
+        "time_utc": "2026-12-05T19:29:00.241814+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:29:21.000129+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 794.85,
+          "ttft_s": 0.77,
+          "prefill_tps": 35.74,
+          "decode_tps": 13.39,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 794.85,
+          "ttft_s": 0.66,
+          "prefill_tps": 42.52,
+          "decode_tps": 13.59,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": 0.177215,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 6,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-story-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 10.868,
+      "before": {
+        "time_utc": "2026-12-05T19:29:51.113314+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:30:02.176384+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3606.64,
+          "ttft_s": 0.3,
+          "prefill_tps": 91.91,
+          "decode_tps": 37.82,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 3606.64,
+          "ttft_s": 0.29,
+          "prefill_tps": 93.44,
+          "decode_tps": 42.79,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "df97131fba9fea724d7d46579fd66d6933b8f29967150fdf48c4034a232bc9ba",
+      "errors": []
+    },
+    {
+      "case_index": 7,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-story-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.077,
+      "before": {
+        "time_utc": "2026-12-05T19:30:32.288696+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:30:44.552064+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4532.15,
+          "ttft_s": 0.3,
+          "prefill_tps": 91.46,
+          "decode_tps": 36.97,
+          "prefill_count": 25,
+          "decode_count": 124
+        },
+        {
+          "init_ms": 4532.15,
+          "ttft_s": 0.29,
+          "prefill_tps": 93.04,
+          "decode_tps": 41.61,
+          "prefill_count": 25,
+          "decode_count": 124
+        }
+      ],
+      "mtp_success_rate": 0.185185,
+      "stdout_text_sha256": "8f325c2c12afcf8efd5345f7c6c6a951fc6ef33cf0f528bc2297e0966baca545",
+      "errors": []
+    },
+    {
+      "case_index": 8,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-code-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 110.396,
+      "before": {
+        "time_utc": "2026-12-05T19:31:14.665024+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:33:05.233589+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 665.24,
+          "ttft_s": 0.74,
+          "prefill_tps": 37.12,
+          "decode_tps": 25.35,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 665.24,
+          "ttft_s": 0.62,
+          "prefill_tps": 44.85,
+          "decode_tps": 25.73,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 9,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-code-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 114.958,
+      "before": {
+        "time_utc": "2026-12-05T19:35:06.040351+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 120.9,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:37:01.191077+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 814.6,
+          "ttft_s": 0.73,
+          "prefill_tps": 37.47,
+          "decode_tps": 24.5,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 814.6,
+          "ttft_s": 0.63,
+          "prefill_tps": 44.22,
+          "decode_tps": 24.57,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": 0.594086,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 10,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-code-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 95.462,
+      "before": {
+        "time_utc": "2026-12-05T19:38:31.943154+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 90.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:40:07.596690+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3640.76,
+          "ttft_s": 0.29,
+          "prefill_tps": 96.94,
+          "decode_tps": 41.54,
+          "prefill_count": 26,
+          "decode_count": 1752
+        },
+        {
+          "init_ms": 3640.76,
+          "ttft_s": 0.3,
+          "prefill_tps": 96.59,
+          "decode_tps": 36.2,
+          "prefill_count": 26,
+          "decode_count": 1752
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "539396196c35e55bab55bcde5016901f8b943d68bd9c1ccec2c0b042d980b1b7",
+      "errors": []
+    },
+    {
+      "case_index": 11,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-conversation-code-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 51.238,
+      "before": {
+        "time_utc": "2026-12-05T19:42:54.237849+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 166.6,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:43:45.676621+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 34.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4531.81,
+          "ttft_s": 0.29,
+          "prefill_tps": 94.93,
+          "decode_tps": 73.68,
+          "prefill_count": 26,
+          "decode_count": 1624
+        },
+        {
+          "init_ms": 4531.81,
+          "ttft_s": 0.28,
+          "prefill_tps": 96.53,
+          "decode_tps": 69.39,
+          "prefill_count": 26,
+          "decode_count": 1624
+        }
+      ],
+      "mtp_success_rate": 0.689981,
+      "stdout_text_sha256": "664d699957a4fd20ca5763838ad16835dd5559f273200deab929820dae8f2692",
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-synthetic-bench-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 23.304,
+      "before": {
+        "time_utc": "2026-12-05T19:45:46.781409+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 121.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:46:10.284209+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 665.46,
+          "ttft_s": 6.24,
+          "prefill_tps": 165.26,
+          "decode_tps": 25.12,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 665.46,
+          "ttft_s": 5.88,
+          "prefill_tps": 175.23,
+          "decode_tps": 25.22,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-synthetic-bench-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 42.21,
+      "before": {
+        "time_utc": "2026-12-05T19:46:40.390582+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:47:22.787875+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 34.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 801.21,
+          "ttft_s": 6.36,
+          "prefill_tps": 163.96,
+          "decode_tps": 8.86,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 801.21,
+          "ttft_s": 5.99,
+          "prefill_tps": 174.3,
+          "decode_tps": 8.9,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-synthetic-bench-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 13.553,
+      "before": {
+        "time_utc": "2026-12-05T19:48:08.071689+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:48:21.828942+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3597.17,
+          "ttft_s": 1.53,
+          "prefill_tps": 682.9,
+          "decode_tps": 38.25,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 3597.17,
+          "ttft_s": 1.5,
+          "prefill_tps": 694.61,
+          "decode_tps": 43.19,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-synthetic-bench-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 18.764,
+      "before": {
+        "time_utc": "2026-12-05T19:49:07.116537+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 45.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:49:26.036569+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4494.59,
+          "ttft_s": 1.54,
+          "prefill_tps": 683.52,
+          "decode_tps": 23.22,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4494.59,
+          "ttft_s": 1.51,
+          "prefill_tps": 695.25,
+          "decode_tps": 24.97,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "mtp_success_rate": 0.0,
+      "stdout_text_sha256": null,
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-story-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.119,
+      "before": {
+        "time_utc": "2026-12-05T19:50:26.424212+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 60.4,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:50:38.734112+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 659.29,
+          "ttft_s": 0.72,
+          "prefill_tps": 36.61,
+          "decode_tps": 24.56,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 659.29,
+          "ttft_s": 0.63,
+          "prefill_tps": 42.65,
+          "decode_tps": 25.09,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 5,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-story-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 20.546,
+      "before": {
+        "time_utc": "2026-12-05T19:51:08.849324+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:51:29.581787+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 808.39,
+          "ttft_s": 0.78,
+          "prefill_tps": 35.41,
+          "decode_tps": 13.42,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 808.39,
+          "ttft_s": 0.66,
+          "prefill_tps": 42.57,
+          "decode_tps": 13.61,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": 0.177215,
+      "stdout_text_sha256": "393ca2db78968510cdbbfc86596d5efd1b86fba673155b0d93d65a096b6f45c3",
+      "errors": []
+    },
+    {
+      "case_index": 6,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-story-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 10.907,
+      "before": {
+        "time_utc": "2026-12-05T19:51:59.705127+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:52:10.807325+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3640.5,
+          "ttft_s": 0.3,
+          "prefill_tps": 92.45,
+          "decode_tps": 37.58,
+          "prefill_count": 25,
+          "decode_count": 122
+        },
+        {
+          "init_ms": 3640.5,
+          "ttft_s": 0.29,
+          "prefill_tps": 94.58,
+          "decode_tps": 43.01,
+          "prefill_count": 25,
+          "decode_count": 122
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "df97131fba9fea724d7d46579fd66d6933b8f29967150fdf48c4034a232bc9ba",
+      "errors": []
+    },
+    {
+      "case_index": 7,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-story-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a 100-word story about a robot learning to paint.'",
+      "wall_s": 12.117,
+      "before": {
+        "time_utc": "2026-12-05T19:52:40.904555+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:52:53.199637+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4534.94,
+          "ttft_s": 0.3,
+          "prefill_tps": 92.18,
+          "decode_tps": 36.92,
+          "prefill_count": 25,
+          "decode_count": 124
+        },
+        {
+          "init_ms": 4534.94,
+          "ttft_s": 0.29,
+          "prefill_tps": 93.0,
+          "decode_tps": 41.68,
+          "prefill_count": 25,
+          "decode_count": 124
+        }
+      ],
+      "mtp_success_rate": 0.185185,
+      "stdout_text_sha256": "8f325c2c12afcf8efd5345f7c6c6a951fc6ef33cf0f528bc2297e0966baca545",
+      "errors": []
+    },
+    {
+      "case_index": 8,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-code-cpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 110.119,
+      "before": {
+        "time_utc": "2026-12-05T19:53:23.328231+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:55:13.610517+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 632.64,
+          "ttft_s": 0.75,
+          "prefill_tps": 36.4,
+          "decode_tps": 25.48,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 632.64,
+          "ttft_s": 0.62,
+          "prefill_tps": 44.52,
+          "decode_tps": 25.72,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 9,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-code-cpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 114.897,
+      "before": {
+        "time_utc": "2026-12-05T19:56:59.400579+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 105.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T19:58:54.557198+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 810.3,
+          "ttft_s": 0.74,
+          "prefill_tps": 37.1,
+          "decode_tps": 24.53,
+          "prefill_count": 26,
+          "decode_count": 1380
+        },
+        {
+          "init_ms": 810.3,
+          "ttft_s": 0.63,
+          "prefill_tps": 44.3,
+          "decode_tps": 24.58,
+          "prefill_count": 26,
+          "decode_count": 1380
+        }
+      ],
+      "mtp_success_rate": 0.594086,
+      "stdout_text_sha256": "9fa7a38eeac133ec1da48006e1689ebdf4a10ea65b773ce0139272088b1fa5ee",
+      "errors": []
+    },
+    {
+      "case_index": 10,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-code-gpu-mtp0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=false --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 96.006,
+      "before": {
+        "time_utc": "2026-12-05T20:00:10.183295+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 75.7,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:01:46.400712+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3646.0,
+          "ttft_s": 0.3,
+          "prefill_tps": 95.78,
+          "decode_tps": 40.93,
+          "prefill_count": 26,
+          "decode_count": 1752
+        },
+        {
+          "init_ms": 3646.0,
+          "ttft_s": 0.29,
+          "prefill_tps": 97.89,
+          "decode_tps": 36.27,
+          "prefill_count": 26,
+          "decode_count": 1752
+        }
+      ],
+      "mtp_success_rate": null,
+      "stdout_text_sha256": "539396196c35e55bab55bcde5016901f8b943d68bd9c1ccec2c0b042d980b1b7",
+      "errors": []
+    },
+    {
+      "case_index": 11,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-conversation-code-gpu-mtp1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --enable_speculative_decoding=true --input_prompt='Write a Python function that computes the fibonacci sequence, then explain how it works.'",
+      "wall_s": 51.424,
+      "before": {
+        "time_utc": "2026-12-05T20:04:48.177307+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 181.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:05:39.802154+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 35.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4633.51,
+          "ttft_s": 0.29,
+          "prefill_tps": 94.69,
+          "decode_tps": 73.78,
+          "prefill_count": 26,
+          "decode_count": 1624
+        },
+        {
+          "init_ms": 4633.51,
+          "ttft_s": 0.28,
+          "prefill_tps": 96.33,
+          "decode_tps": 69.17,
+          "prefill_count": 26,
+          "decode_count": 1624
+        }
+      ],
+      "mtp_success_rate": 0.689981,
+      "stdout_text_sha256": "664d699957a4fd20ca5763838ad16835dd5559f273200deab929820dae8f2692",
+      "errors": []
+    }
+  ],
+  "stopped": null,
+  "finished_utc": "2026-12-05T20:05:39.808193+00:00"
+}

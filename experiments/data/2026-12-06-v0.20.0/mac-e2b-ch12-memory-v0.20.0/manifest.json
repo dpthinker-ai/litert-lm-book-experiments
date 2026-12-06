@@ -1,0 +1,2899 @@
+{
+  "runner": {
+    "path": "experiments/ch12_mac_memory.py",
+    "sha256": "d89ea08900d5151d1f9327070fb8a4f6ebc89292480f5bcd2fe7ec0f25251d1f"
+  },
+  "started_utc": "2026-12-05T17:35:46.215863+00:00",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "model": {
+    "path": "/Users/dpthinker/workspace/litert-lm-book/tmp/bench-v0.20.0-e2b/model.litertlm",
+    "bytes": 2588147712
+  },
+  "runs": [
+    {
+      "backend": "cpu",
+      "repeat": 0,
+      "stages": {
+        "start": {
+          "footprint": 16777216,
+          "footprint_graphics": 0,
+          "rss": 27787264,
+          "mapped_file_virtual": 0,
+          "mapped_file_resident": 0,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1181116006,
+          "vm_total_resident": 275670630,
+          "vm_total_dirty": 16567501,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2801795072,
+          "system_file_backed": 9439690752,
+          "system_anonymous": 6303793152,
+          "system_free": 5751963648
+        },
+        "engine": {
+          "footprint": 290455552,
+          "footprint_graphics": 0,
+          "rss": 472727552,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 164626432,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 37748736,
+          "malloc_large_resident": 34078720,
+          "malloc_large_dirty": 34078720,
+          "vm_total_virtual": 4724464026,
+          "vm_total_resident": 759064166,
+          "vm_total_dirty": 290140979,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 32768,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 5,
+              "virtual": 2215359283,
+              "resident": 164691968,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 110729626,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10daa8000-13e708000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "13e708000-144a0c000",
+              "virtual": 103809024,
+              "resident": 3178496,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10937c000-1097f8000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "103094000-1030a0000",
+              "virtual": 49152,
+              "resident": 49152,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 32768,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803138560,
+          "system_file_backed": 9441198080,
+          "system_anonymous": 6576242688,
+          "system_free": 5477007360
+        },
+        "after_prefill": {
+          "footprint": 1017118720,
+          "footprint_graphics": 0,
+          "rss": 1491173376,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 455711130,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 647495680,
+          "malloc_large_resident": 643825664,
+          "malloc_large_dirty": 643825664,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1825361101,
+          "vm_total_dirty": 1017118720,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 282696090,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 5,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10daa8000-13e708000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "13e708000-144a0c000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10937c000-1097f8000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "103094000-1030a0000",
+              "virtual": 49152,
+              "resident": 49152,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 282696090,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803646464,
+          "system_file_backed": 9441296384,
+          "system_anonymous": 7302840320,
+          "system_free": 4750311424
+        },
+        "after_decode": {
+          "footprint": 1017118720,
+          "footprint_graphics": 0,
+          "rss": 1996226560,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 960390758,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 647495680,
+          "malloc_large_resident": 643825664,
+          "malloc_large_dirty": 643825664,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 2254857830,
+          "vm_total_dirty": 1017538150,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 787375718,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 5,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10daa8000-13e708000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "13e708000-144a0c000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10937c000-1097f8000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "103094000-1030a0000",
+              "virtual": 49152,
+              "resident": 49152,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 787375718,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803875840,
+          "system_file_backed": 9441492992,
+          "system_anonymous": 7292534784,
+          "system_free": 4762845184
+        },
+        "released": {
+          "footprint": 58720256,
+          "footprint_graphics": 0,
+          "rss": 281313280,
+          "mapped_file_virtual": 16384,
+          "mapped_file_resident": 16384,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1717986918,
+          "vm_total_resident": 566545613,
+          "vm_total_dirty": 58510541,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2768584704,
+          "system_file_backed": 9441492992,
+          "system_anonymous": 6534561792,
+          "system_free": 5554388992
+        }
+      },
+      "errors": []
+    },
+    {
+      "backend": "cpu",
+      "repeat": 1,
+      "stages": {
+        "start": {
+          "footprint": 16777216,
+          "footprint_graphics": 0,
+          "rss": 27787264,
+          "mapped_file_virtual": 0,
+          "mapped_file_resident": 0,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1181116006,
+          "vm_total_resident": 275670630,
+          "vm_total_dirty": 16567501,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2801893376,
+          "system_file_backed": 9441607680,
+          "system_anonymous": 6294831104,
+          "system_free": 5760401408
+        },
+        "engine": {
+          "footprint": 289406976,
+          "footprint_graphics": 0,
+          "rss": 472006656,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 164626432,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 37748736,
+          "malloc_large_resident": 34078720,
+          "malloc_large_dirty": 34078720,
+          "vm_total_virtual": 4724464026,
+          "vm_total_resident": 758330163,
+          "vm_total_dirty": 289406976,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 32768,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 5,
+              "virtual": 2215359283,
+              "resident": 164691968,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 110729626,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f1f8000-13fe58000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "13fe58000-14615c000",
+              "virtual": 103809024,
+              "resident": 3178496,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10aacc000-10af48000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1047dc000-1047e8000",
+              "virtual": 49152,
+              "resident": 49152,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 32768,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803040256,
+          "system_file_backed": 9441722368,
+          "system_anonymous": 6565838848,
+          "system_free": 5488427008
+        },
+        "after_prefill": {
+          "footprint": 1016070144,
+          "footprint_graphics": 0,
+          "rss": 1490534400,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 455711130,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 647495680,
+          "malloc_large_resident": 643825664,
+          "malloc_large_dirty": 643825664,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1825361101,
+          "vm_total_dirty": 1016489574,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 282696090,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 5,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f1f8000-13fe58000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "13fe58000-14615c000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10aacc000-10af48000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1047dc000-1047e8000",
+              "virtual": 49152,
+              "resident": 49152,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 282696090,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803220480,
+          "system_file_backed": 9441656832,
+          "system_anonymous": 7278968832,
+          "system_free": 4775051264
+        },
+        "after_decode": {
+          "footprint": 1017118720,
+          "footprint_graphics": 0,
+          "rss": 1996013568,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 960390758,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 647495680,
+          "malloc_large_resident": 643825664,
+          "malloc_large_dirty": 643825664,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 2254857830,
+          "vm_total_dirty": 1017328435,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 787375718,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 5,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f1f8000-13fe58000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "13fe58000-14615c000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10aacc000-10af48000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1047dc000-1047e8000",
+              "virtual": 49152,
+              "resident": 49152,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 787375718,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2834661376,
+          "system_file_backed": 9443262464,
+          "system_anonymous": 7323533312,
+          "system_free": 4696080384
+        },
+        "released": {
+          "footprint": 58720256,
+          "footprint_graphics": 0,
+          "rss": 281100288,
+          "mapped_file_virtual": 16384,
+          "mapped_file_resident": 16384,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1717986918,
+          "vm_total_resident": 566335898,
+          "vm_total_dirty": 58510541,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2831761408,
+          "system_file_backed": 9444933632,
+          "system_anonymous": 6552797184,
+          "system_free": 5468454912
+        }
+      },
+      "errors": []
+    },
+    {
+      "backend": "cpu",
+      "repeat": 2,
+      "stages": {
+        "start": {
+          "footprint": 16777216,
+          "footprint_graphics": 0,
+          "rss": 27639808,
+          "mapped_file_virtual": 0,
+          "mapped_file_resident": 0,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1181116006,
+          "vm_total_resident": 275565773,
+          "vm_total_dirty": 16462643,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2768404480,
+          "system_file_backed": 9441640448,
+          "system_anonymous": 6334922752,
+          "system_free": 5753061376
+        },
+        "engine": {
+          "footprint": 288358400,
+          "footprint_graphics": 0,
+          "rss": 470941696,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 164626432,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 37748736,
+          "malloc_large_resident": 34078720,
+          "malloc_large_dirty": 34078720,
+          "vm_total_virtual": 4724464026,
+          "vm_total_resident": 757281587,
+          "vm_total_dirty": 288358400,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 32768,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 6,
+              "virtual": 2215359283,
+              "resident": 164691968,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 110729626,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f4e4000-140144000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "140144000-146448000",
+              "virtual": 103809024,
+              "resident": 3178496,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10576c000-105be8000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104ae4000-104aec000",
+              "virtual": 32768,
+              "resident": 32768,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104e94000-104e98000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 32768,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803007488,
+          "system_file_backed": 9441755136,
+          "system_anonymous": 6603177984,
+          "system_free": 5450121216
+        },
+        "after_prefill": {
+          "footprint": 1018167296,
+          "footprint_graphics": 0,
+          "rss": 1492434944,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 455711130,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 647495680,
+          "malloc_large_resident": 643825664,
+          "malloc_large_dirty": 643825664,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1825361101,
+          "vm_total_dirty": 1018377011,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 282696090,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 6,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f4e4000-140144000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "140144000-146448000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10576c000-105be8000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104ae4000-104aec000",
+              "virtual": 32768,
+              "resident": 32768,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104e94000-104e98000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 282696090,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803515392,
+          "system_file_backed": 9441771520,
+          "system_anonymous": 7316340736,
+          "system_free": 4734238720
+        },
+        "after_decode": {
+          "footprint": 1019215872,
+          "footprint_graphics": 0,
+          "rss": 1997455360,
+          "mapped_file_virtual": 3006477107,
+          "mapped_file_resident": 960390758,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 647495680,
+          "malloc_large_resident": 643825664,
+          "malloc_large_dirty": 643825664,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 2254857830,
+          "vm_total_dirty": 1018796442,
+          "mapped_by_file": {
+            "xnnpack_cache": {
+              "regions": 1,
+              "virtual": 787375718,
+              "resident": 787375718,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 6,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "model",
+              "range": "32eee4000-37b7e8000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f4e4000-140144000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "140144000-146448000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10576c000-105be8000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104ae4000-104aec000",
+              "virtual": 32768,
+              "resident": 32768,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104e94000-104e98000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "xnnpack_cache",
+              "range": "300000000-32eee4000",
+              "virtual": 787375718,
+              "resident": 787375718,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2803810304,
+          "system_file_backed": 9442934784,
+          "system_anonymous": 7325745152,
+          "system_free": 4724408320
+        },
+        "released": {
+          "footprint": 58720256,
+          "footprint_graphics": 0,
+          "rss": 282542080,
+          "mapped_file_virtual": 16384,
+          "mapped_file_resident": 16384,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1717986918,
+          "vm_total_resident": 567803904,
+          "vm_total_dirty": 58720256,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2802008064,
+          "system_file_backed": 9442934784,
+          "system_anonymous": 6557450240,
+          "system_free": 5493080064
+        }
+      },
+      "errors": []
+    },
+    {
+      "backend": "gpu",
+      "repeat": 0,
+      "stages": {
+        "start": {
+          "footprint": 16777216,
+          "footprint_graphics": 0,
+          "rss": 27754496,
+          "mapped_file_virtual": 0,
+          "mapped_file_resident": 0,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1181116006,
+          "vm_total_resident": 275670630,
+          "vm_total_dirty": 16567501,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2801319936,
+          "system_file_backed": 9443033088,
+          "system_anonymous": 6315081728,
+          "system_free": 5736759296
+        },
+        "engine": {
+          "footprint": 456130560,
+          "footprint_graphics": 90177536,
+          "rss": 550699008,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 167877018,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 458227712,
+          "owned_unmapped_graphics_resident": 89862963,
+          "owned_unmapped_graphics_dirty": 89862963,
+          "malloc_large_virtual": 24431821,
+          "malloc_large_resident": 20761805,
+          "malloc_large_dirty": 20761805,
+          "vm_total_virtual": 5368709120,
+          "vm_total_resident": 938265805,
+          "vm_total_dirty": 457074278,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 22,
+              "virtual": 781257936,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 164691968,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "114a14000-126f30000",
+              "virtual": 307337626,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d95c000-113960000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "167664000-16a258000",
+              "virtual": 46137344,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12aa50000-12ce70000",
+              "virtual": 37853594,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13098c000-132dac000",
+              "virtual": 37853594,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12e9d0000-13096c000",
+              "virtual": 33135002,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "132dcc000-134a70000",
+              "virtual": 29989274,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "134a90000-1365c0000",
+              "virtual": 28521267,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "126f50000-128a68000",
+              "virtual": 28416410,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12d31c000-12e9b0000",
+              "virtual": 23697818,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "128a88000-129c98000",
+              "virtual": 18979226,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "170a54000-171abc000",
+              "virtual": 17196646,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16a264000-16b008000",
+              "virtual": 14260634,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "129ca4000-12aa30000",
+              "virtual": 14155776,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16ff74000-170a34000",
+              "virtual": 11324621,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b028000-16b940000",
+              "virtual": 9535488,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "171e08000-1723b8000",
+              "virtual": 5963776,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12ce90000-12d314000",
+              "virtual": 4734976,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "1723c0000-172804000",
+              "virtual": 4472832,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b948000-16bcb4000",
+              "virtual": 3588096,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "171adc000-171dfc000",
+              "virtual": 3276800,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "108b34000-108b5c000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-34c904000",
+              "virtual": 1288490189,
+              "resident": 110729626,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "136604000-167264000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "174354000-17a658000",
+              "virtual": 103809024,
+              "resident": 3178496,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1011b4000-101630000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "100578000-10057c000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "108b14000-108b18000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "16bcb4000-16bcb8000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2930212864,
+          "system_file_backed": 9443065856,
+          "system_anonymous": 6627655680,
+          "system_free": 5297258496
+        },
+        "after_prefill": {
+          "footprint": 874512384,
+          "footprint_graphics": 443547648,
+          "rss": 625164288,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 176999629,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 515479962,
+          "owned_unmapped_graphics_resident": 443547648,
+          "owned_unmapped_graphics_dirty": 443547648,
+          "malloc_large_virtual": 76231475,
+          "malloc_large_resident": 72561459,
+          "malloc_large_dirty": 72561459,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1395864371,
+          "vm_total_dirty": 874826957,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 22,
+              "virtual": 781257936,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "114a14000-126f30000",
+              "virtual": 307337626,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d95c000-113960000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "167664000-16a258000",
+              "virtual": 46137344,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12aa50000-12ce70000",
+              "virtual": 37853594,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13098c000-132dac000",
+              "virtual": 37853594,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12e9d0000-13096c000",
+              "virtual": 33135002,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "132dcc000-134a70000",
+              "virtual": 29989274,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "134a90000-1365c0000",
+              "virtual": 28521267,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "126f50000-128a68000",
+              "virtual": 28416410,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12d31c000-12e9b0000",
+              "virtual": 23697818,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "128a88000-129c98000",
+              "virtual": 18979226,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "170a54000-171abc000",
+              "virtual": 17196646,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16a264000-16b008000",
+              "virtual": 14260634,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "129ca4000-12aa30000",
+              "virtual": 14155776,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16ff74000-170a34000",
+              "virtual": 11324621,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b028000-16b940000",
+              "virtual": 9535488,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "171e08000-1723b8000",
+              "virtual": 5963776,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12ce90000-12d314000",
+              "virtual": 4734976,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "1723c0000-172804000",
+              "virtual": 4472832,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b948000-16bcb4000",
+              "virtual": 3588096,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "171adc000-171dfc000",
+              "virtual": 3276800,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "108b34000-108b5c000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-34c904000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "136604000-167264000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "174354000-17a658000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1011b4000-101630000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "100578000-10057c000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "108b14000-108b18000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "16bcb4000-16bcb8000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 3558735872,
+          "system_file_backed": 9162096640,
+          "system_anonymous": 6687326208,
+          "system_free": 4887265280
+        },
+        "after_decode": {
+          "footprint": 857735168,
+          "footprint_graphics": 446693376,
+          "rss": 613908480,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 177104486,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 518101402,
+          "owned_unmapped_graphics_resident": 446798234,
+          "owned_unmapped_graphics_dirty": 446798234,
+          "malloc_large_virtual": 76231475,
+          "malloc_large_resident": 72561459,
+          "malloc_large_dirty": 72561459,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1395864371,
+          "vm_total_dirty": 857525453,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 22,
+              "virtual": 781257936,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "114a14000-126f30000",
+              "virtual": 307337626,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d95c000-113960000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "167664000-16a258000",
+              "virtual": 46137344,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12aa50000-12ce70000",
+              "virtual": 37853594,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13098c000-132dac000",
+              "virtual": 37853594,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12e9d0000-13096c000",
+              "virtual": 33135002,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "132dcc000-134a70000",
+              "virtual": 29989274,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "134a90000-1365c0000",
+              "virtual": 28521267,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "126f50000-128a68000",
+              "virtual": 28416410,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12d31c000-12e9b0000",
+              "virtual": 23697818,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "128a88000-129c98000",
+              "virtual": 18979226,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "170a54000-171abc000",
+              "virtual": 17196646,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16a264000-16b008000",
+              "virtual": 14260634,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "129ca4000-12aa30000",
+              "virtual": 14155776,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16ff74000-170a34000",
+              "virtual": 11324621,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b028000-16b940000",
+              "virtual": 9535488,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "171e08000-1723b8000",
+              "virtual": 5963776,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "12ce90000-12d314000",
+              "virtual": 4734976,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "1723c0000-172804000",
+              "virtual": 4472832,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b948000-16bcb4000",
+              "virtual": 3588096,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "171adc000-171dfc000",
+              "virtual": 3276800,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "108b34000-108b5c000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-34c904000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "136604000-167264000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "174354000-17a658000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1011b4000-101630000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "100578000-10057c000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "108b14000-108b18000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "16bcb4000-16bcb8000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 3699933184,
+          "system_file_backed": 8666497024,
+          "system_anonymous": 7034224640,
+          "system_free": 4895047680
+        },
+        "released": {
+          "footprint": 204472320,
+          "footprint_graphics": 0,
+          "rss": 429162496,
+          "mapped_file_virtual": 98146714,
+          "mapped_file_resident": 3899392,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1932735283,
+          "vm_total_resident": 712821965,
+          "vm_total_dirty": 204577178,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2803302400,
+          "system_file_backed": 9443033088,
+          "system_anonymous": 6656491520,
+          "system_free": 5392384000
+        }
+      },
+      "errors": []
+    },
+    {
+      "backend": "gpu",
+      "repeat": 1,
+      "stages": {
+        "start": {
+          "footprint": 16777216,
+          "footprint_graphics": 0,
+          "rss": 27820032,
+          "mapped_file_virtual": 0,
+          "mapped_file_resident": 0,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1181116006,
+          "vm_total_resident": 275775488,
+          "vm_total_dirty": 16567501,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2801975296,
+          "system_file_backed": 9443164160,
+          "system_anonymous": 6280560640,
+          "system_free": 5771231232
+        },
+        "engine": {
+          "footprint": 457179136,
+          "footprint_graphics": 90177536,
+          "rss": 551960576,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 167981875,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 458227712,
+          "owned_unmapped_graphics_resident": 89862963,
+          "owned_unmapped_graphics_dirty": 89862963,
+          "malloc_large_virtual": 24431821,
+          "malloc_large_resident": 20761805,
+          "malloc_large_dirty": 20761805,
+          "vm_total_virtual": 5368709120,
+          "vm_total_resident": 939209523,
+          "vm_total_dirty": 458017997,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 7,
+              "virtual": 781280871,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 164691968,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "1193b0000-13acc4000",
+              "virtual": 563190170,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b604000-142058000",
+              "virtual": 111463629,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "112304000-118308000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b0c4000-13b5b4000",
+              "virtual": 5177344,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d02c000-10d090000",
+              "virtual": 409600,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b5c0000-13b5f4000",
+              "virtual": 212992,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "105b14000-105b3c000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "330c60000-37d564000",
+              "virtual": 1288490189,
+              "resident": 110729626,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-330c60000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "143ba0000-149ea4000",
+              "virtual": 103809024,
+              "resident": 3178496,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10ad64000-10b1e0000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104a7c000-104a80000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "105af4000-105af8000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "13b5fc000-13b600000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2896379904,
+          "system_file_backed": 9443164160,
+          "system_anonymous": 6596493312,
+          "system_free": 5359943680
+        },
+        "after_prefill": {
+          "footprint": 875560960,
+          "footprint_graphics": 443547648,
+          "rss": 626065408,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 176999629,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 515479962,
+          "owned_unmapped_graphics_resident": 443547648,
+          "owned_unmapped_graphics_dirty": 443547648,
+          "malloc_large_virtual": 76231475,
+          "malloc_large_resident": 72561459,
+          "malloc_large_dirty": 72561459,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1395864371,
+          "vm_total_dirty": 875665818,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 7,
+              "virtual": 781280871,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "1193b0000-13acc4000",
+              "virtual": 563190170,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b604000-142058000",
+              "virtual": 111463629,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "112304000-118308000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b0c4000-13b5b4000",
+              "virtual": 5177344,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d02c000-10d090000",
+              "virtual": 409600,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b5c0000-13b5f4000",
+              "virtual": 212992,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "105b14000-105b3c000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "330c60000-37d564000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-330c60000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "143ba0000-149ea4000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10ad64000-10b1e0000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104a7c000-104a80000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "105af4000-105af8000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "13b5fc000-13b600000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 3556327424,
+          "system_file_backed": 9162326016,
+          "system_anonymous": 6658097152,
+          "system_free": 4920737792
+        },
+        "after_decode": {
+          "footprint": 858783744,
+          "footprint_graphics": 446693376,
+          "rss": 614875136,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 177104486,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 518101402,
+          "owned_unmapped_graphics_resident": 446798234,
+          "owned_unmapped_graphics_dirty": 446798234,
+          "malloc_large_virtual": 76231475,
+          "malloc_large_resident": 72561459,
+          "malloc_large_dirty": 72561459,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1395864371,
+          "vm_total_dirty": 858469171,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 7,
+              "virtual": 781280871,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "1193b0000-13acc4000",
+              "virtual": 563190170,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b604000-142058000",
+              "virtual": 111463629,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "112304000-118308000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b0c4000-13b5b4000",
+              "virtual": 5177344,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d02c000-10d090000",
+              "virtual": 409600,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "13b5c0000-13b5f4000",
+              "virtual": 212992,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "105b14000-105b3c000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "330c60000-37d564000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-330c60000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "143ba0000-149ea4000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10ad64000-10b1e0000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104a7c000-104a80000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "105af4000-105af8000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "13b5fc000-13b600000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 3700015104,
+          "system_file_backed": 8650407936,
+          "system_anonymous": 7022067712,
+          "system_free": 4921769984
+        },
+        "released": {
+          "footprint": 202375168,
+          "footprint_graphics": 0,
+          "rss": 430161920,
+          "mapped_file_virtual": 98146714,
+          "mapped_file_resident": 3899392,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1932735283,
+          "vm_total_resident": 713765683,
+          "vm_total_dirty": 202375168,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2770042880,
+          "system_file_backed": 9427025920,
+          "system_anonymous": 6655098880,
+          "system_free": 5444468736
+        }
+      },
+      "errors": []
+    },
+    {
+      "backend": "gpu",
+      "repeat": 2,
+      "stages": {
+        "start": {
+          "footprint": 16777216,
+          "footprint_graphics": 0,
+          "rss": 27869184,
+          "mapped_file_virtual": 0,
+          "mapped_file_resident": 0,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1181116006,
+          "vm_total_resident": 275775488,
+          "vm_total_dirty": 16672358,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2802286592,
+          "system_file_backed": 9427140608,
+          "system_anonymous": 6282428416,
+          "system_free": 5782831104
+        },
+        "engine": {
+          "footprint": 455081984,
+          "footprint_graphics": 90177536,
+          "rss": 549863424,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 167877018,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 458227712,
+          "owned_unmapped_graphics_resident": 89862963,
+          "owned_unmapped_graphics_dirty": 89862963,
+          "malloc_large_virtual": 24431821,
+          "malloc_large_resident": 20761805,
+          "malloc_large_dirty": 20761805,
+          "vm_total_virtual": 5368709120,
+          "vm_total_resident": 937217229,
+          "vm_total_dirty": 456025702,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 7,
+              "virtual": 781264487,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 164691968,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "149d14000-15a294000",
+              "virtual": 274202624,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "15a604000-16759c000",
+              "virtual": 217684378,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "170040000-176ebc000",
+              "virtual": 115867648,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "142c5c000-148c60000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b868000-16fc40000",
+              "virtual": 71093453,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "15a3a8000-15a52c000",
+              "virtual": 1589248,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d1d0000-10d1f8000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-34c904000",
+              "virtual": 1288490189,
+              "resident": 110729626,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f614000-140274000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "1789f4000-17ecf8000",
+              "virtual": 103809024,
+              "resident": 3178496,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1058ac000-105d28000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104b7c000-104b80000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10d1b0000-10d1b4000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10d258000-10d25c000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 2929967104,
+          "system_file_backed": 9427173376,
+          "system_anonymous": 6604783616,
+          "system_free": 5334974464
+        },
+        "after_prefill": {
+          "footprint": 874512384,
+          "footprint_graphics": 443547648,
+          "rss": 624476160,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 176999629,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 515479962,
+          "owned_unmapped_graphics_resident": 443547648,
+          "owned_unmapped_graphics_dirty": 443547648,
+          "malloc_large_virtual": 76231475,
+          "malloc_large_resident": 72561459,
+          "malloc_large_dirty": 72561459,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1395864371,
+          "vm_total_dirty": 874197811,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 7,
+              "virtual": 781264487,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "149d14000-15a294000",
+              "virtual": 274202624,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "15a604000-16759c000",
+              "virtual": 217684378,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "170040000-176ebc000",
+              "virtual": 115867648,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "142c5c000-148c60000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b868000-16fc40000",
+              "virtual": 71093453,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "15a3a8000-15a52c000",
+              "virtual": 1589248,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d1d0000-10d1f8000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-34c904000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f614000-140274000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "1789f4000-17ecf8000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1058ac000-105d28000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104b7c000-104b80000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10d1b0000-10d1b4000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10d258000-10d25c000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 3521806336,
+          "system_file_backed": 9146236928,
+          "system_anonymous": 6668402688,
+          "system_free": 4957585408
+        },
+        "after_decode": {
+          "footprint": 857735168,
+          "footprint_graphics": 446693376,
+          "rss": 613892096,
+          "mapped_file_virtual": 3113851290,
+          "mapped_file_resident": 177104486,
+          "mapped_file_dirty": 3751936,
+          "owned_unmapped_graphics_virtual": 518101402,
+          "owned_unmapped_graphics_resident": 446798234,
+          "owned_unmapped_graphics_dirty": 446798234,
+          "malloc_large_virtual": 76231475,
+          "malloc_large_resident": 72561459,
+          "malloc_large_dirty": 72561459,
+          "vm_total_virtual": 5476083302,
+          "vm_total_resident": 1395864371,
+          "vm_total_dirty": 857525453,
+          "mapped_by_file": {
+            "mldrift_weight_cache": {
+              "regions": 7,
+              "virtual": 781264487,
+              "resident": 163840,
+              "dirty": 0
+            },
+            "model": {
+              "regions": 7,
+              "virtual": 2215359283,
+              "resident": 173028147,
+              "dirty": 3751936
+            }
+          },
+          "mapped_regions": [
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "149d14000-15a294000",
+              "virtual": 274202624,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "15a604000-16759c000",
+              "virtual": 217684378,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "170040000-176ebc000",
+              "virtual": 115867648,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "142c5c000-148c60000",
+              "virtual": 100663296,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "16b868000-16fc40000",
+              "virtual": 71093453,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "15a3a8000-15a52c000",
+              "virtual": 1589248,
+              "resident": 0,
+              "dirty": 0
+            },
+            {
+              "kind": "mldrift_weight_cache",
+              "range": "10d1d0000-10d1f8000",
+              "virtual": 163840,
+              "resident": 163840,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "300000000-34c904000",
+              "virtual": 1288490189,
+              "resident": 118803661,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10f614000-140274000",
+              "virtual": 818308710,
+              "resident": 46032486,
+              "dirty": 3751936
+            },
+            {
+              "kind": "model",
+              "range": "1789f4000-17ecf8000",
+              "virtual": 103809024,
+              "resident": 3440640,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "1058ac000-105d28000",
+              "virtual": 4702208,
+              "resident": 4702208,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "104b7c000-104b80000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10d1b0000-10d1b4000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            },
+            {
+              "kind": "model",
+              "range": "10d258000-10d25c000",
+              "virtual": 16384,
+              "resident": 16384,
+              "dirty": 0
+            }
+          ],
+          "system_wired": 3666558976,
+          "system_file_backed": 8650670080,
+          "system_anonymous": 7021035520,
+          "system_free": 4958175232
+        },
+        "released": {
+          "footprint": 202375168,
+          "footprint_graphics": 0,
+          "rss": 429146112,
+          "mapped_file_virtual": 98146714,
+          "mapped_file_resident": 3899392,
+          "mapped_file_dirty": 0,
+          "owned_unmapped_graphics_virtual": 0,
+          "owned_unmapped_graphics_resident": 0,
+          "owned_unmapped_graphics_dirty": 0,
+          "malloc_large_virtual": 0,
+          "malloc_large_resident": 0,
+          "malloc_large_dirty": 0,
+          "vm_total_virtual": 1932735283,
+          "vm_total_resident": 712717107,
+          "vm_total_dirty": 202375168,
+          "mapped_by_file": {},
+          "mapped_regions": [],
+          "system_wired": 2802876416,
+          "system_file_backed": 9427288064,
+          "system_anonymous": 6657458176,
+          "system_free": 5408948224
+        }
+      },
+      "errors": []
+    }
+  ],
+  "summary_median": {
+    "cpu": {
+      "start": {
+        "footprint": 16777216,
+        "footprint_graphics": 0,
+        "rss": 27787264,
+        "mapped_file_virtual": 0,
+        "mapped_file_resident": 0,
+        "mapped_file_dirty": 0,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 0,
+        "malloc_large_resident": 0,
+        "malloc_large_dirty": 0,
+        "vm_total_virtual": 1181116006,
+        "vm_total_resident": 275670630,
+        "vm_total_dirty": 16567501,
+        "system_wired": 2801795072,
+        "system_file_backed": 9441607680,
+        "system_anonymous": 6303793152,
+        "system_free": 5753061376,
+        "mapped_by_file": {}
+      },
+      "engine": {
+        "footprint": 289406976,
+        "footprint_graphics": 0,
+        "rss": 472006656,
+        "mapped_file_virtual": 3006477107,
+        "mapped_file_resident": 164626432,
+        "mapped_file_dirty": 3751936,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 37748736,
+        "malloc_large_resident": 34078720,
+        "malloc_large_dirty": 34078720,
+        "vm_total_virtual": 4724464026,
+        "vm_total_resident": 758330163,
+        "vm_total_dirty": 289406976,
+        "system_wired": 2803040256,
+        "system_file_backed": 9441722368,
+        "system_anonymous": 6576242688,
+        "system_free": 5477007360,
+        "mapped_by_file": {
+          "model": {
+            "regions": 5,
+            "virtual": 2215359283,
+            "resident": 164691968,
+            "dirty": 3751936
+          },
+          "xnnpack_cache": {
+            "regions": 1,
+            "virtual": 787375718,
+            "resident": 32768,
+            "dirty": 0
+          }
+        }
+      },
+      "after_prefill": {
+        "footprint": 1017118720,
+        "footprint_graphics": 0,
+        "rss": 1491173376,
+        "mapped_file_virtual": 3006477107,
+        "mapped_file_resident": 455711130,
+        "mapped_file_dirty": 3751936,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 647495680,
+        "malloc_large_resident": 643825664,
+        "malloc_large_dirty": 643825664,
+        "vm_total_virtual": 5476083302,
+        "vm_total_resident": 1825361101,
+        "vm_total_dirty": 1017118720,
+        "system_wired": 2803515392,
+        "system_file_backed": 9441656832,
+        "system_anonymous": 7302840320,
+        "system_free": 4750311424,
+        "mapped_by_file": {
+          "model": {
+            "regions": 5,
+            "virtual": 2215359283,
+            "resident": 173028147,
+            "dirty": 3751936
+          },
+          "xnnpack_cache": {
+            "regions": 1,
+            "virtual": 787375718,
+            "resident": 282696090,
+            "dirty": 0
+          }
+        }
+      },
+      "after_decode": {
+        "footprint": 1017118720,
+        "footprint_graphics": 0,
+        "rss": 1996226560,
+        "mapped_file_virtual": 3006477107,
+        "mapped_file_resident": 960390758,
+        "mapped_file_dirty": 3751936,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 647495680,
+        "malloc_large_resident": 643825664,
+        "malloc_large_dirty": 643825664,
+        "vm_total_virtual": 5476083302,
+        "vm_total_resident": 2254857830,
+        "vm_total_dirty": 1017538150,
+        "system_wired": 2803875840,
+        "system_file_backed": 9442934784,
+        "system_anonymous": 7323533312,
+        "system_free": 4724408320,
+        "mapped_by_file": {
+          "model": {
+            "regions": 5,
+            "virtual": 2215359283,
+            "resident": 173028147,
+            "dirty": 3751936
+          },
+          "xnnpack_cache": {
+            "regions": 1,
+            "virtual": 787375718,
+            "resident": 787375718,
+            "dirty": 0
+          }
+        }
+      },
+      "released": {
+        "footprint": 58720256,
+        "footprint_graphics": 0,
+        "rss": 281313280,
+        "mapped_file_virtual": 16384,
+        "mapped_file_resident": 16384,
+        "mapped_file_dirty": 0,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 0,
+        "malloc_large_resident": 0,
+        "malloc_large_dirty": 0,
+        "vm_total_virtual": 1717986918,
+        "vm_total_resident": 566545613,
+        "vm_total_dirty": 58510541,
+        "system_wired": 2802008064,
+        "system_file_backed": 9442934784,
+        "system_anonymous": 6552797184,
+        "system_free": 5493080064,
+        "mapped_by_file": {}
+      }
+    },
+    "gpu": {
+      "start": {
+        "footprint": 16777216,
+        "footprint_graphics": 0,
+        "rss": 27820032,
+        "mapped_file_virtual": 0,
+        "mapped_file_resident": 0,
+        "mapped_file_dirty": 0,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 0,
+        "malloc_large_resident": 0,
+        "malloc_large_dirty": 0,
+        "vm_total_virtual": 1181116006,
+        "vm_total_resident": 275775488,
+        "vm_total_dirty": 16567501,
+        "system_wired": 2801975296,
+        "system_file_backed": 9443033088,
+        "system_anonymous": 6282428416,
+        "system_free": 5771231232,
+        "mapped_by_file": {}
+      },
+      "engine": {
+        "footprint": 456130560,
+        "footprint_graphics": 90177536,
+        "rss": 550699008,
+        "mapped_file_virtual": 3113851290,
+        "mapped_file_resident": 167877018,
+        "mapped_file_dirty": 3751936,
+        "owned_unmapped_graphics_virtual": 458227712,
+        "owned_unmapped_graphics_resident": 89862963,
+        "owned_unmapped_graphics_dirty": 89862963,
+        "malloc_large_virtual": 24431821,
+        "malloc_large_resident": 20761805,
+        "malloc_large_dirty": 20761805,
+        "vm_total_virtual": 5368709120,
+        "vm_total_resident": 938265805,
+        "vm_total_dirty": 457074278,
+        "system_wired": 2929967104,
+        "system_file_backed": 9443065856,
+        "system_anonymous": 6604783616,
+        "system_free": 5334974464,
+        "mapped_by_file": {
+          "mldrift_weight_cache": {
+            "regions": 7,
+            "virtual": 781264487,
+            "resident": 163840,
+            "dirty": 0
+          },
+          "model": {
+            "regions": 7,
+            "virtual": 2215359283,
+            "resident": 164691968,
+            "dirty": 3751936
+          }
+        }
+      },
+      "after_prefill": {
+        "footprint": 874512384,
+        "footprint_graphics": 443547648,
+        "rss": 625164288,
+        "mapped_file_virtual": 3113851290,
+        "mapped_file_resident": 176999629,
+        "mapped_file_dirty": 3751936,
+        "owned_unmapped_graphics_virtual": 515479962,
+        "owned_unmapped_graphics_resident": 443547648,
+        "owned_unmapped_graphics_dirty": 443547648,
+        "malloc_large_virtual": 76231475,
+        "malloc_large_resident": 72561459,
+        "malloc_large_dirty": 72561459,
+        "vm_total_virtual": 5476083302,
+        "vm_total_resident": 1395864371,
+        "vm_total_dirty": 874826957,
+        "system_wired": 3556327424,
+        "system_file_backed": 9162096640,
+        "system_anonymous": 6668402688,
+        "system_free": 4920737792,
+        "mapped_by_file": {
+          "mldrift_weight_cache": {
+            "regions": 7,
+            "virtual": 781264487,
+            "resident": 163840,
+            "dirty": 0
+          },
+          "model": {
+            "regions": 7,
+            "virtual": 2215359283,
+            "resident": 173028147,
+            "dirty": 3751936
+          }
+        }
+      },
+      "after_decode": {
+        "footprint": 857735168,
+        "footprint_graphics": 446693376,
+        "rss": 613908480,
+        "mapped_file_virtual": 3113851290,
+        "mapped_file_resident": 177104486,
+        "mapped_file_dirty": 3751936,
+        "owned_unmapped_graphics_virtual": 518101402,
+        "owned_unmapped_graphics_resident": 446798234,
+        "owned_unmapped_graphics_dirty": 446798234,
+        "malloc_large_virtual": 76231475,
+        "malloc_large_resident": 72561459,
+        "malloc_large_dirty": 72561459,
+        "vm_total_virtual": 5476083302,
+        "vm_total_resident": 1395864371,
+        "vm_total_dirty": 857525453,
+        "system_wired": 3699933184,
+        "system_file_backed": 8650670080,
+        "system_anonymous": 7022067712,
+        "system_free": 4921769984,
+        "mapped_by_file": {
+          "mldrift_weight_cache": {
+            "regions": 7,
+            "virtual": 781264487,
+            "resident": 163840,
+            "dirty": 0
+          },
+          "model": {
+            "regions": 7,
+            "virtual": 2215359283,
+            "resident": 173028147,
+            "dirty": 3751936
+          }
+        }
+      },
+      "released": {
+        "footprint": 202375168,
+        "footprint_graphics": 0,
+        "rss": 429162496,
+        "mapped_file_virtual": 98146714,
+        "mapped_file_resident": 3899392,
+        "mapped_file_dirty": 0,
+        "owned_unmapped_graphics_virtual": 0,
+        "owned_unmapped_graphics_resident": 0,
+        "owned_unmapped_graphics_dirty": 0,
+        "malloc_large_virtual": 0,
+        "malloc_large_resident": 0,
+        "malloc_large_dirty": 0,
+        "vm_total_virtual": 1932735283,
+        "vm_total_resident": 712821965,
+        "vm_total_dirty": 202375168,
+        "system_wired": 2802876416,
+        "system_file_backed": 9427288064,
+        "system_anonymous": 6656491520,
+        "system_free": 5408948224,
+        "mapped_by_file": {}
+      }
+    }
+  },
+  "finished_utc": "2026-12-05T17:36:29.455329+00:00"
+}

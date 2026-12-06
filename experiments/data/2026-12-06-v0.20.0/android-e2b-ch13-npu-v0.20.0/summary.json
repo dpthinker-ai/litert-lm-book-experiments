@@ -1,0 +1,109 @@
+[
+  {
+    "name": "text",
+    "valid_runs": 3,
+    "failed_runs": [],
+    "it1_prefill_count_median": 34,
+    "it1_ttft_s_median": 0.05,
+    "it1_prefill_tps_median": 1610.24,
+    "it1_decode_tps_median": 37.36,
+    "it1_decode_count_median": 21,
+    "it1_init_ms_median": 1252.97,
+    "it2_prefill_count_median": 34,
+    "it2_ttft_s_median": 0.04,
+    "it2_prefill_tps_median": 2148.69,
+    "it2_decode_tps_median": 39.04,
+    "it2_decode_count_median": 21,
+    "it2_init_ms_median": 1252.97,
+    "encoders_ms_median": {},
+    "texts": [
+      "The shapes from left to right are a red circle, a blue square, and a green triangle."
+    ]
+  },
+  {
+    "name": "image70",
+    "valid_runs": 3,
+    "failed_runs": [],
+    "it1_prefill_count_median": 101,
+    "it1_ttft_s_median": 0.05,
+    "it1_prefill_tps_median": 4837.82,
+    "it1_decode_tps_median": 36.4,
+    "it1_decode_count_median": 22,
+    "it1_init_ms_median": 1251.67,
+    "it2_prefill_count_median": 101,
+    "it2_ttft_s_median": 0.04,
+    "it2_prefill_tps_median": 5941.94,
+    "it2_decode_tps_median": 36.51,
+    "it2_decode_count_median": 22,
+    "it2_init_ms_median": 1251.67,
+    "encoders_ms_median": {},
+    "texts": [
+      "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+    ]
+  },
+  {
+    "name": "image140",
+    "valid_runs": 3,
+    "failed_runs": [],
+    "it1_prefill_count_median": 168,
+    "it1_ttft_s_median": 0.06,
+    "it1_prefill_tps_median": 4613.15,
+    "it1_decode_tps_median": 36.65,
+    "it1_decode_count_median": 21,
+    "it1_init_ms_median": 1187.27,
+    "it2_prefill_count_median": 168,
+    "it2_ttft_s_median": 0.06,
+    "it2_prefill_tps_median": 5143.38,
+    "it2_decode_tps_median": 36.46,
+    "it2_decode_count_median": 21,
+    "it2_init_ms_median": 1187.27,
+    "encoders_ms_median": {},
+    "texts": [
+      "The shapes from left to right are a red square, a blue circle, and a green triangle."
+    ]
+  },
+  {
+    "name": "image280",
+    "valid_runs": 3,
+    "failed_runs": [],
+    "it1_prefill_count_median": 304,
+    "it1_ttft_s_median": 0.08,
+    "it1_prefill_tps_median": 5841.65,
+    "it1_decode_tps_median": 36.43,
+    "it1_decode_count_median": 22,
+    "it1_init_ms_median": 1256.18,
+    "it2_prefill_count_median": 304,
+    "it2_ttft_s_median": 0.07,
+    "it2_prefill_tps_median": 6327.57,
+    "it2_decode_tps_median": 39.11,
+    "it2_decode_count_median": 22,
+    "it2_init_ms_median": 1256.18,
+    "encoders_ms_median": {},
+    "texts": [
+      "From left to right, the shapes are a red square, a blue circle, and a green triangle."
+    ]
+  },
+  {
+    "name": "audio",
+    "valid_runs": 3,
+    "failed_runs": [],
+    "it1_prefill_count_median": 144,
+    "it1_ttft_s_median": 0.07,
+    "it1_prefill_tps_median": 3862.27,
+    "it1_decode_tps_median": 35.96,
+    "it1_decode_count_median": 23,
+    "it1_init_ms_median": 1254.73,
+    "it2_prefill_count_median": 144,
+    "it2_ttft_s_median": 0.06,
+    "it2_prefill_tps_median": 4277.45,
+    "it2_decode_tps_median": 36.2,
+    "it2_decode_count_median": 23,
+    "it2_init_ms_median": 1254.73,
+    "encoders_ms_median": {
+      "audio_executor": 309.1551565
+    },
+    "texts": [
+      "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning."
+    ]
+  }
+]

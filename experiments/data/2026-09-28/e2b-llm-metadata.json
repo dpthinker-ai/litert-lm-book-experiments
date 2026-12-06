@@ -1,0 +1,28 @@
+{
+ "source": "tmp/e2b/gemma-4-E2B-it.litertlm",
+ "section_bytes": 12192,
+ "section_sha256": "00603838ac80fadd374ff3d7b6108cfa765bf1a76adfb9df95b3387d0d7e386f",
+ "fields_set": [
+  "channels",
+  "jinja_prompt_template",
+  "llm_model_type",
+  "start_token",
+  "stop_tokens"
+ ],
+ "start_token": [
+  2
+ ],
+ "stop_tokens": [
+  [
+   1
+  ],
+  [
+   50
+  ],
+  [
+   106
+  ]
+ ],
+ "has_sampler_params": false,
+ "jinja_prompt_template_chars": 11995
+}

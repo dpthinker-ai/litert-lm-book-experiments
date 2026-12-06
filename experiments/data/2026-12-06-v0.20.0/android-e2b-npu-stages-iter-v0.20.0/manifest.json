@@ -1,0 +1,791 @@
+{
+  "runner": {
+    "path": "experiments/android_npu_stages_iter.py",
+    "sha256": "01dab32ea3cf21cee8624076dd722af1c12ffe0b31a7077388eec57df18e57aa",
+    "helpers_sha256": "0ad812711fb701da197a58fd28755d94fc9445d01a58a5acc5890e205d70d0d2",
+    "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839"
+  },
+  "started_utc": "2026-12-05T17:33:53.412697+00:00",
+  "serial": "AWPQUT6116001779",
+  "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\n41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e  /data/local/tmp/litertlm/model-e2b-npu.litertlm\n",
+  "protocol": {
+    "warmups_per_case": 1,
+    "repetitions": 3,
+    "num_iterations": 2,
+    "start_gate": "phone_gate.cool_down_strict",
+    "prompt": "Write a short story about the ocean."
+  },
+  "cases": [
+    {
+      "group": "e2b-npu-stages",
+      "backend": "npu",
+      "prefill": 256,
+      "decode": 128,
+      "capacity": 0,
+      "mtp": false,
+      "threads": 0,
+      "prompt": "",
+      "model": "e2b-npu",
+      "npu_debug": true
+    },
+    {
+      "group": "e2b-npu-stages",
+      "backend": "npu",
+      "prefill": 1024,
+      "decode": 128,
+      "capacity": 0,
+      "mtp": false,
+      "threads": 0,
+      "prompt": "",
+      "model": "e2b-npu",
+      "npu_debug": true
+    },
+    {
+      "group": "e2b-npu-stages",
+      "backend": "npu",
+      "prefill": 3072,
+      "decode": 128,
+      "capacity": 0,
+      "mtp": false,
+      "threads": 0,
+      "prompt": "",
+      "model": "e2b-npu",
+      "npu_debug": true
+    }
+  ],
+  "runs": [
+    {
+      "case_index": 0,
+      "repeat": 0,
+      "warmup": true,
+      "name": "00-npu-p256-r0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=256 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.347,
+      "before": {
+        "time_utc": "2026-12-05T17:34:26.745823+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:34:35.221754+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1548.09,
+          "ttft_s": 0.06,
+          "prefill_tps": 6596.21,
+          "decode_tps": 40.03,
+          "prefill_count": 256,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1548.09,
+          "ttft_s": 0.06,
+          "prefill_tps": 7771.31,
+          "decode_tps": 40.53,
+          "prefill_count": 256,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "repeat": 1,
+      "warmup": false,
+      "name": "00-npu-p256-r1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=256 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.349,
+      "before": {
+        "time_utc": "2026-12-05T17:35:05.312870+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:35:13.819193+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1172.63,
+          "ttft_s": 0.06,
+          "prefill_tps": 7144.88,
+          "decode_tps": 38.98,
+          "prefill_count": 256,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1172.63,
+          "ttft_s": 0.06,
+          "prefill_tps": 7927.58,
+          "decode_tps": 40.29,
+          "prefill_count": 256,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "repeat": 2,
+      "warmup": false,
+      "name": "00-npu-p256-r2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=256 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.238,
+      "before": {
+        "time_utc": "2026-12-05T17:35:43.929536+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:35:52.336158+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1172.18,
+          "ttft_s": 0.06,
+          "prefill_tps": 7204.94,
+          "decode_tps": 38.83,
+          "prefill_count": 256,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1172.18,
+          "ttft_s": 0.06,
+          "prefill_tps": 7428.35,
+          "decode_tps": 39.18,
+          "prefill_count": 256,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "repeat": 3,
+      "warmup": false,
+      "name": "00-npu-p256-r3",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=256 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.263,
+      "before": {
+        "time_utc": "2026-12-05T17:36:22.433263+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:36:30.831787+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1197.66,
+          "ttft_s": 0.06,
+          "prefill_tps": 7270.08,
+          "decode_tps": 40.41,
+          "prefill_count": 256,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1197.66,
+          "ttft_s": 0.06,
+          "prefill_tps": 7925.36,
+          "decode_tps": 37.44,
+          "prefill_count": 256,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "repeat": 0,
+      "warmup": true,
+      "name": "01-npu-p1024-r0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.481,
+      "before": {
+        "time_utc": "2026-12-05T17:37:00.947646+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:37:09.607475+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1213.94,
+          "ttft_s": 0.16,
+          "prefill_tps": 7868.45,
+          "decode_tps": 38.56,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1213.94,
+          "ttft_s": 0.15,
+          "prefill_tps": 8045.84,
+          "decode_tps": 38.68,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "repeat": 1,
+      "warmup": false,
+      "name": "01-npu-p1024-r1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.509,
+      "before": {
+        "time_utc": "2026-12-05T17:37:39.720230+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:37:48.415976+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1174.81,
+          "ttft_s": 0.16,
+          "prefill_tps": 7850.63,
+          "decode_tps": 37.82,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1174.81,
+          "ttft_s": 0.16,
+          "prefill_tps": 7609.23,
+          "decode_tps": 39.7,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "repeat": 2,
+      "warmup": false,
+      "name": "01-npu-p1024-r2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.476,
+      "before": {
+        "time_utc": "2026-12-05T17:38:18.544749+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:38:27.202827+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1192.13,
+          "ttft_s": 0.16,
+          "prefill_tps": 7894.12,
+          "decode_tps": 38.78,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1192.13,
+          "ttft_s": 0.16,
+          "prefill_tps": 7567.4,
+          "decode_tps": 38.68,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "repeat": 3,
+      "warmup": false,
+      "name": "01-npu-p1024-r3",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.387,
+      "before": {
+        "time_utc": "2026-12-05T17:38:57.313448+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:39:05.888513+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1180.21,
+          "ttft_s": 0.15,
+          "prefill_tps": 7915.55,
+          "decode_tps": 39.63,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1180.21,
+          "ttft_s": 0.15,
+          "prefill_tps": 8070.08,
+          "decode_tps": 38.91,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "repeat": 0,
+      "warmup": true,
+      "name": "02-npu-p3072-r0",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=3072 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.73,
+      "before": {
+        "time_utc": "2026-12-05T17:39:36.001003+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:39:44.912354+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1182.18,
+          "ttft_s": 0.41,
+          "prefill_tps": 8004.22,
+          "decode_tps": 40.16,
+          "prefill_count": 3072,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1182.18,
+          "ttft_s": 0.4,
+          "prefill_tps": 8119.99,
+          "decode_tps": 40.18,
+          "prefill_count": 3072,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "repeat": 1,
+      "warmup": false,
+      "name": "02-npu-p3072-r1",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=3072 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.893,
+      "before": {
+        "time_utc": "2026-12-05T17:40:15.025453+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:40:24.112743+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1146.69,
+          "ttft_s": 0.41,
+          "prefill_tps": 8045.41,
+          "decode_tps": 39.96,
+          "prefill_count": 3072,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1146.69,
+          "ttft_s": 0.4,
+          "prefill_tps": 8133.65,
+          "decode_tps": 38.43,
+          "prefill_count": 3072,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "repeat": 2,
+      "warmup": false,
+      "name": "02-npu-p3072-r2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=3072 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.857,
+      "before": {
+        "time_utc": "2026-12-05T17:40:54.233680+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:41:03.264337+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1188.09,
+          "ttft_s": 0.41,
+          "prefill_tps": 7998.26,
+          "decode_tps": 40.02,
+          "prefill_count": 3072,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1188.09,
+          "ttft_s": 0.41,
+          "prefill_tps": 8063.79,
+          "decode_tps": 38.9,
+          "prefill_count": 3072,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "repeat": 3,
+      "warmup": false,
+      "name": "02-npu-p3072-r3",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=3072 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --enable_npu_debug_logging=true --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 8.802,
+      "before": {
+        "time_utc": "2026-12-05T17:41:33.369544+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T17:41:42.353074+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 1197.33,
+          "ttft_s": 0.41,
+          "prefill_tps": 7998.37,
+          "decode_tps": 40.05,
+          "prefill_count": 3072,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 1197.33,
+          "ttft_s": 0.41,
+          "prefill_tps": 8076.68,
+          "decode_tps": 39.26,
+          "prefill_count": 3072,
+          "decode_count": 128
+        }
+      ],
+      "stats_blocks": 2,
+      "errors": []
+    }
+  ],
+  "finished_utc": "2026-12-05T17:41:42.354915+00:00"
+}

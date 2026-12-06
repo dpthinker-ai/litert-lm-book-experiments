@@ -1,0 +1,13 @@
+{
+  "kind": "synthetic speech from macOS say (voice Samantha, en_US), converted with afconvert to 16 kHz mono 16-bit PCM WAV",
+  "text": "The quick brown fox jumps over the lazy dog. Please call me at nine thirty tomorrow morning.",
+  "file": "speech.wav",
+  "sha256": "5c3410efc13d1b111d823f405a22e24541d01183d33a759bee3c4778071d3c67",
+  "bytes": 167580,
+  "duration_s": 5.109,
+  "commands": [
+    "say -v Samantha -o speech.aiff \"<text>\"",
+    "afconvert -f WAVE -d LEI16@16000 -c 1 speech.aiff speech.wav"
+  ],
+  "duration_source": "afinfo estimated duration"
+}

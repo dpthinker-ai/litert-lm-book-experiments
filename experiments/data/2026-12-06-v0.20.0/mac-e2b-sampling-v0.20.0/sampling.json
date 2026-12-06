@@ -1,0 +1,1116 @@
+{
+ "runner": {
+  "path": "experiments/ch6_sampling.py",
+  "sha256": "320fffe3d07c1057f727659964543e98ee2f20b97d130e51ec802d90a2c40393"
+ },
+ "started_utc": "2026-12-05T17:04:09.538729+00:00",
+ "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+ "model": {
+  "path": "tmp/bench-v0.20.0-e2b/model.litertlm",
+  "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c"
+ },
+ "question": "为什么手机上运行的语言模型，需要的内存比模型文件还大？用两三句话回答。",
+ "prefix": "手机上运行的语言模型",
+ "distribution": {
+  "T1.0": {
+   "sampler": {
+    "top_k": 1000,
+    "top_p": 1.0,
+    "temperature": 1.0
+   },
+   "samples": 200,
+   "counts": [
+    [
+     "需要的",
+     88
+    ],
+    [
+     "需要",
+     75
+    ],
+    [
+     "（",
+     20
+    ],
+    [
+     "，",
+     8
+    ],
+    [
+     "比",
+     2
+    ],
+    [
+     "所需",
+     2
+    ],
+    [
+     "不仅",
+     1
+    ],
+    [
+     "都需要",
+     1
+    ],
+    [
+     "通常",
+     1
+    ],
+    [
+     "还需要",
+     1
+    ],
+    [
+     "所需的",
+     1
+    ]
+   ]
+  },
+  "T0.5": {
+   "sampler": {
+    "top_k": 1000,
+    "top_p": 1.0,
+    "temperature": 0.5
+   },
+   "samples": 200,
+   "counts": [
+    [
+     "需要的",
+     111
+    ],
+    [
+     "需要",
+     82
+    ],
+    [
+     "（",
+     6
+    ],
+    [
+     "，",
+     1
+    ]
+   ]
+  },
+  "T2.0": {
+   "sampler": {
+    "top_k": 1000,
+    "top_p": 1.0,
+    "temperature": 2.0
+   },
+   "samples": 200,
+   "counts": [
+    [
+     "需要的",
+     44
+    ],
+    [
+     "需要",
+     42
+    ],
+    [
+     "（",
+     21
+    ],
+    [
+     "，",
+     13
+    ],
+    [
+     "比",
+     8
+    ],
+    [
+     "不仅",
+     6
+    ],
+    [
+     "所需",
+     6
+    ],
+    [
+     "还需要",
+     4
+    ],
+    [
+     "通常",
+     3
+    ],
+    [
+     "除了",
+     3
+    ],
+    [
+     "**",
+     3
+    ],
+    [
+     "都需要",
+     3
+    ],
+    [
+     "可能",
+     3
+    ],
+    [
+     "所需的",
+     2
+    ],
+    [
+     "会",
+     2
+    ],
+    [
+     "不仅仅",
+     2
+    ],
+    [
+     "占",
+     1
+    ],
+    [
+     "部分",
+     1
+    ],
+    [
+     "需要在",
+     1
+    ],
+    [
+     "或",
+     1
+    ],
+    [
+     "确实",
+     1
+    ],
+    [
+     "的代码",
+     1
+    ],
+    [
+     "之所以",
+     1
+    ],
+    [
+     "系统",
+     1
+    ],
+    [
+     "含",
+     1
+    ],
+    [
+     "在",
+     1
+    ],
+    [
+     "面临",
+     1
+    ],
+    [
+     "和",
+     1
+    ],
+    [
+     "及",
+     1
+    ],
+    [
+     "体积",
+     1
+    ],
+    [
+     "架构",
+     1
+    ],
+    [
+     "你需要",
+     1
+    ],
+    [
+     "还要",
+     1
+    ],
+    [
+     "不需要",
+     1
+    ],
+    [
+     "使用",
+     1
+    ],
+    [
+     "内存",
+     1
+    ],
+    [
+     " تحتاج",
+     1
+    ],
+    [
+     "需求",
+     1
+    ],
+    [
+     "比较",
+     1
+    ],
+    [
+     "也",
+     1
+    ],
+    [
+     "心理",
+     1
+    ],
+    [
+     "框架",
+     1
+    ],
+    [
+     " cần",
+     1
+    ],
+    [
+     "首先",
+     1
+    ],
+    [
+     "占用",
+     1
+    ],
+    [
+     "超出",
+     1
+    ],
+    [
+     "对象",
+     1
+    ],
+    [
+     "、",
+     1
+    ],
+    [
+     "更",
+     1
+    ],
+    [
+     "搬",
+     1
+    ],
+    [
+     "ne",
+     1
+    ]
+   ]
+  },
+  "k2": {
+   "sampler": {
+    "top_k": 2,
+    "top_p": 1.0,
+    "temperature": 1.0
+   },
+   "samples": 200,
+   "counts": [
+    [
+     "需要的",
+     107
+    ],
+    [
+     "需要",
+     93
+    ]
+   ]
+  },
+  "p0.9": {
+   "sampler": {
+    "top_k": 1000,
+    "top_p": 0.9,
+    "temperature": 1.0
+   },
+   "samples": 200,
+   "counts": [
+    [
+     "需要的",
+     95
+    ],
+    [
+     "需要",
+     83
+    ],
+    [
+     "（",
+     22
+    ]
+   ]
+  },
+  "greedy": {
+   "sampler": null,
+   "samples": 1,
+   "counts": [
+    [
+     "需要的",
+     1
+    ]
+   ]
+  }
+ },
+ "settings": [
+  {
+   "name": "default",
+   "sampler": null,
+   "outputs": [
+    {
+     "seed": null,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行环境和推理过程**需要额外的空间。这些额外内存用于存储**激活的参数、中间计算结果"
+    }
+   ],
+   "distinct": 1
+  },
+  {
+   "name": "T0",
+   "sampler": {
+    "temperature": 0.0
+   },
+   "outputs": [
+    {
+     "seed": null,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行环境和推理过程**需要额外的空间。这些额外内存用于存储**激活的参数、中间计算结果"
+    }
+   ],
+   "distinct": 1
+  },
+  {
+   "name": "T1-no-k",
+   "sampler": {
+    "temperature": 1.0
+   },
+   "outputs": [
+    {
+     "seed": null,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行环境和推理过程**需要额外的空间。这些额外内存用于存储**激活的参数、中间计算结果"
+    }
+   ],
+   "distinct": 1
+  },
+  {
+   "name": "k40-p0.95-T0.3",
+   "sampler": {
+    "top_k": 40,
+    "top_p": 0.95,
+    "temperature": 0.3
+   },
+   "outputs": [
+    {
+     "seed": 1,
+     "text": "手机上运行的语言模型需要比模型文件本身更大的内存，主要是因为**运行时的开销**。这包括了**操作系统、推理框架、输入/输出处理、上下文管理以及"
+    },
+    {
+     "seed": 2,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身还大，主要有以下几个原因：\n\n1. **运行时开销 (Runtime Overhead):** 模型文件（如权重）只是"
+    },
+    {
+     "seed": 3,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身还大，主要是因为**运行环境（推理框架、操作系统、运行时环境）**需要额外的内存来支持模型的加载、数据预"
+    },
+    {
+     "seed": 4,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行环境和推理过程**需要额外的资源。这些额外开销包括：\n\n1. **运行时环境（"
+    },
+    {
+     "seed": 5,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行时（Inference）需要额外的内存空间**来存储模型权重、激活值、中间计算结果以及运行"
+    },
+    {
+     "seed": 6,
+     "text": "手机上运行的语言模型需要比模型文件本身更大的内存，主要是因为**运行时的开销**。这包括了**推理框架、操作系统、输入/输出处理、上下文管理以及"
+    },
+    {
+     "seed": 7,
+     "text": "手机上运行的语言模型需要更多内存，主要是因为**运行时的计算过程**需要额外的空间来存储**激活状态、中间计算结果以及推理过程中的上下文信息**。\n\n此外"
+    },
+    {
+     "seed": 8,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行环境（推理框架、操作系统、运行时库）**需要额外的内存来支持模型的加载、数据预处理"
+    },
+    {
+     "seed": 9,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**运行时的开销**。\n\n这部分内存需要用于**加载模型结构、维护计算状态（如激活"
+    },
+    {
+     "seed": 10,
+     "text": "手机上运行的语言模型需要的内存比模型文件本身大，主要是因为**推理过程（Inference）需要额外的内存空间**。\n\n这些额外的内存用于存储**激活状态（Activ"
+    }
+   ],
+   "distinct": 10
+  },
+  {
+   "name": "k40-p0.95-T1.0",
+   "sampler": {
+    "top_k": 40,
+    "top_p": 0.95,
+    "temperature": 1.0
+   },
+   "outputs": [
+    {
+     "seed": 1,
+     "text": "手机上运行的语言模型需要更多内存是因为**运行时的“上下文”和“推理过程”本身占用了大量的额外内存**。\n\n这包括了：**模型参数本身**（"
+    },
+    {
+     "seed": 2,
+     "text": "手机上运行的语言模型需要比模型文件本身更大的原因，主要在于**推理过程中的运行时开销**。\n\n这包括：\n1. **激活状态 (Activation States)**："
+    },
+    {
+     "seed": 3,
+     "text": "手机上运行的语言模型需要的内存大于模型文件主要有以下几个原因：\n\n1. **运行时的开销（Runtime Overhead）：** 模型文件只是静态的权重数据，而运行"
+    },
+    {
+     "seed": 4,
+     "text": "手机上运行的语言模型需要的内存大于模型文件，主要原因在于**运行时（Inference）的开销**。\n\n模型文件主要存储的是**模型参数本身**，而运行时"
+    },
+    {
+     "seed": 5,
+     "text": "手机上运行语言模型需要比模型文件本身更大的内存主要有以下几个原因：\n\n1. **推理所需状态 (Inference State)：** 模型文件仅包含模型的权重，但运行时"
+    },
+    {
+     "seed": 6,
+     "text": "手机上运行的语言模型（LLM）需要的内存大于模型文件，主要是因为**运行时需要额外的空间来存储模型的状态信息、缓存数据以及运行推理过程中的中间变量**。"
+    },
+    {
+     "seed": 7,
+     "text": "手机上运行的语言模型需要更多内存的原因主要是**运行环境的开销**。这包括**操作系统、推理框架、输入处理、输出生成以及模型本身的存储**等各种运行时"
+    },
+    {
+     "seed": 8,
+     "text": "手机上运行的语言模型需要比模型文件本身更大的主要原因是**推理过程中的额外开销**。\n\n这包括：**运行运行时环境（如操作系统、推理框架、优化库"
+    },
+    {
+     "seed": 9,
+     "text": "手机上运行的语言模型需要的内存大于模型文件，主要是因为**运行时（Inference）过程需要存储额外的状态和上下文**。这包括激活层、中间计算结果、输入/"
+    },
+    {
+     "seed": 10,
+     "text": "手机上运行语言模型时，需要的内存比模型文件本身大，主要是因为需要**额外的运行时环境、模型权重的数据结构、以及进行推理（计算）所需的激活值和中间状态"
+    },
+    {
+     "seed": 1,
+     "repeat": true,
+     "text": "手机上运行的语言模型需要更多内存是因为**运行时的“上下文”和“推理过程”本身占用了大量的额外内存**。\n\n这包括了：**模型参数本身**（"
+    }
+   ],
+   "distinct": 10
+  },
+  {
+   "name": "k40-p0.95-T1.5",
+   "sampler": {
+    "top_k": 40,
+    "top_p": 0.95,
+    "temperature": 1.5
+   },
+   "outputs": [
+    {
+     "seed": 1,
+     "text": "手机上运行的语言模型，需要的额外内存通常是因为模型在**运行时**需要额外的空间来存储**激活状态**、**中间计算结果**以及**推理过程**的临时数据"
+    },
+    {
+     "seed": 2,
+     "text": "手机上运行语言模型时，需要的额外内存主要是为了支持**实时运行、推理过程中的状态、输入/输出处理以及模型的缓存/激活**。\n\n具体来说，这包括："
+    },
+    {
+     "seed": 3,
+     "text": "手机上运行的语言模型需要更多内存来存储的不仅是**模型本身**（权重），还包括**运行推理过程中需要的各种“运行时”数据**，例如：\n\n1."
+    },
+    {
+     "seed": 4,
+     "text": "手机上运行的语言模型需要的内存大，主要有以下几个原因：\n\n1. **运行环境和基础设施开销：** 相比于模型文件本身，需要在手机上运行模型"
+    },
+    {
+     "seed": 5,
+     "text": "手机上运行语言模型（LLM）所需的内存比模型文件本身大，**主要在于运行时的上下文**和**运行框架的开销**。模型文件只是模型参数（静态"
+    },
+    {
+     "seed": 6,
+     "text": "手机上运行的语言模型，需要的额外内存通常与**推理（Inference）过程中的状态**和**运行时环境**相关，而非单纯的模型文件大小。具体来说，这取决于"
+    },
+    {
+     "seed": 7,
+     "text": "手机上运行的语言模型需要更多的内存（而不仅仅是模型文件大小）主要是由于**推理（Inference）过程中的动态内存消耗**。\n\n具体来说，运行时需要为**"
+    },
+    {
+     "seed": 8,
+     "text": "手机上运行的语言模型需要比模型文件本身更大的主要原因在于**推理过程（Inference）的开销**。\n\n这涉及到以下几个方面：\n\n1. **运行时环境"
+    },
+    {
+     "seed": 9,
+     "text": "手机上运行的语言模型需要的内存**比模型文件本身要大**，主要是因为它需要占用额外的资源来支持**推理（Inference）过程**。\n\n这些额外的内存通常用于"
+    },
+    {
+     "seed": 10,
+     "text": "手机上运行语言模型需要比模型文件本身更大的内存主要有以下几个原因：\n\n1. **推理的激活状态：** 模型文件只包含“权重”，但运行时还需要内存来"
+    }
+   ],
+   "distinct": 10
+  }
+ ],
+ "constrained": [
+  {
+   "sentence": "北京 2026 年 9 月 28 日，最高气温 23 度，傍晚有小雨。",
+   "expected": [
+    "北京",
+    "2026-09-28",
+    23,
+    true
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"北京\",\n  \"date\": \"2026-09-28\",\n  \"temperature_c\": 23,\n  \"rain\": true\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "北京",
+     "date": "2026-09-28",
+     "temperature_c": 23,
+     "rain": true
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"北京\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "北京",
+     "date": "2026-09-28",
+     "temperature_c": 23,
+     "rain": true
+    }
+   }
+  },
+  {
+   "sentence": "上海 2026 年 10 月 3 日晴，最高 27 摄氏度。",
+   "expected": [
+    "上海",
+    "2026-10-03",
+    27,
+    false
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"上海\",\n  \"date\": \"2026-10-03\",\n  \"temperature_c\": 27,\n  \"rain\": false\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "上海",
+     "date": "2026-10-03",
+     "temperature_c": 27,
+     "rain": false
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"上海\", \"date\": \"2026-10-03\", \"temperature_c\": 27, \"rain\": false}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "上海",
+     "date": "2026-10-03",
+     "temperature_c": 27,
+     "rain": false
+    }
+   }
+  },
+  {
+   "sentence": "2026 年 12 月 1 日哈尔滨最高气温零下 8 度，有小雪，没有下雨。",
+   "expected": [
+    "哈尔滨",
+    "2026-12-01",
+    -8,
+    false
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"哈尔滨\",\n  \"date\": \"2026-12-01\",\n  \"temperature_c\": -8,\n  \"rain\": false\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "哈尔滨",
+     "date": "2026-12-01",
+     "temperature_c": -8,
+     "rain": false
+    }
+   },
+   "on": {
+    "text": "{\n  \"city\": \"哈尔滨\",\n  \"date\": \"2026-12-01\",\n  \"temperature_c\": -8,\n  \"rain\": false\n}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "哈尔滨",
+     "date": "2026-12-01",
+     "temperature_c": -8,
+     "rain": false
+    }
+   }
+  },
+  {
+   "sentence": "广州，2026/07/15，最高温 34°C，午后雷阵雨。",
+   "expected": [
+    "广州",
+    "2026-07-15",
+    34,
+    true
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"广州\",\n  \"date\": \"2026-07-15\",\n  \"temperature_c\": 34,\n  \"rain\": true\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "广州",
+     "date": "2026-07-15",
+     "temperature_c": 34,
+     "rain": true
+    }
+   },
+   "on": {
+    "text": "{\n  \"city\": \"广州\",\n  \"date\": \"2026-07-15\",\n  \"temperature_c\": 34,\n  \"rain\": true\n}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "广州",
+     "date": "2026-07-15",
+     "temperature_c": 34,
+     "rain": true
+    }
+   }
+  },
+  {
+   "sentence": "成都 2026 年 11 月 20 日阴，气温 12 到 17 度。",
+   "expected": [
+    "成都",
+    "2026-11-20",
+    17,
+    false
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"成都\",\n  \"date\": \"2026-11-20\",\n  \"temperature_c\": 17,\n  \"rain\": false\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "成都",
+     "date": "2026-11-20",
+     "temperature_c": 17,
+     "rain": false
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"成都\", \"date\": \"2026-11-20\", \"temperature_c\": 17, \"rain\": false}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "成都",
+     "date": "2026-11-20",
+     "temperature_c": 17,
+     "rain": false
+    }
+   }
+  },
+  {
+   "sentence": "深圳明天最高 30 度，可能有阵雨。",
+   "expected": [
+    "深圳",
+    null,
+    30,
+    null
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"深圳\",\n  \"date\": \"明天\",\n  \"temperature_c\": 30,\n  \"rain\": \"可能有阵雨\"\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     null,
+     true,
+     null
+    ],
+    "object": {
+     "city": "深圳",
+     "date": "明天",
+     "temperature_c": 30,
+     "rain": "可能有阵雨"
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"深圳\", \"date\": \"2024-05-21\", \"temperature_c\": 30, \"rain\": true}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     null,
+     true,
+     null
+    ],
+    "object": {
+     "city": "深圳",
+     "date": "2024-05-21",
+     "temperature_c": 30,
+     "rain": true
+    }
+   }
+  },
+  {
+   "sentence": "杭州 2026 年 3 月 8 日，最高气温 15 度，全天小雨转中雨。",
+   "expected": [
+    "杭州",
+    "2026-03-08",
+    15,
+    true
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"杭州\",\n  \"date\": \"2026-03-08\",\n  \"temperature_c\": 15,\n  \"rain\": \"是\"\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "object": {
+     "city": "杭州",
+     "date": "2026-03-08",
+     "temperature_c": 15,
+     "rain": "是"
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"杭州\", \"date\": \"2026-03-08\", \"temperature_c\": 15, \"rain\": true}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "杭州",
+     "date": "2026-03-08",
+     "temperature_c": 15,
+     "rain": true
+    }
+   }
+  },
+  {
+   "sentence": "西安 2026 年 5 月 1 日，最高气温 26 度，天气晴朗，无降水。",
+   "expected": [
+    "西安",
+    "2026-05-01",
+    26,
+    false
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"西安\",\n  \"date\": \"2026-05-01\",\n  \"temperature_c\": 26,\n  \"rain\": false\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "西安",
+     "date": "2026-05-01",
+     "temperature_c": 26,
+     "rain": false
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"西安\", \"date\": \"2026-05-01\", \"temperature_c\": 26, \"rain\": false}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "西安",
+     "date": "2026-05-01",
+     "temperature_c": 26,
+     "rain": false
+    }
+   }
+  },
+  {
+   "sentence": "2026 年 8 月 9 日，重庆最高气温 39 度，夜间有雷阵雨。",
+   "expected": [
+    "重庆",
+    "2026-08-09",
+    39,
+    true
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"重庆\",\n  \"date\": \"2026-08-09\",\n  \"temperature_c\": 39,\n  \"rain\": true\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "重庆",
+     "date": "2026-08-09",
+     "temperature_c": 39,
+     "rain": true
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"重庆\", \"date\": \"2026-08-09\", \"temperature_c\": 39, \"rain\": true}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "重庆",
+     "date": "2026-08-09",
+     "temperature_c": 39,
+     "rain": true
+    }
+   }
+  },
+  {
+   "sentence": "南京 2026 年 4 月 5 日，最高气温 20 度，当天下了雨。",
+   "expected": [
+    "南京",
+    "2026-04-05",
+    20,
+    true
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"南京\",\n  \"date\": \"2026-04-05\",\n  \"temperature_c\": 20,\n  \"rain\": true\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "南京",
+     "date": "2026-04-05",
+     "temperature_c": 20,
+     "rain": true
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"南京\", \"date\": \"2026-04-05\", \"temperature_c\": 20, \"rain\": true}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "南京",
+     "date": "2026-04-05",
+     "temperature_c": 20,
+     "rain": true
+    }
+   }
+  },
+  {
+   "sentence": "天津 2026 年 1 月 10 日最低气温零下 6 度，最高 2 度，晴。",
+   "expected": [
+    "天津",
+    "2026-01-10",
+    2,
+    false
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"天津\",\n  \"date\": \"2026-01-10\",\n  \"temperature_c\": 2,\n  \"rain\": false\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "天津",
+     "date": "2026-01-10",
+     "temperature_c": 2,
+     "rain": false
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"天津\", \"date\": \"2026-01-10\", \"temperature_c\": 2, \"rain\": false}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "天津",
+     "date": "2026-01-10",
+     "temperature_c": 2,
+     "rain": false
+    }
+   }
+  },
+  {
+   "sentence": "武汉 2026 年 9 月 1 日，气温 32 度，无雨；次日有雨。",
+   "expected": [
+    "武汉",
+    "2026-09-01",
+    32,
+    false
+   ],
+   "off": {
+    "text": "```json\n{\n  \"city\": \"武汉\",\n  \"date\": \"2026-09-01\",\n  \"temperature_c\": 32,\n  \"rain\": false\n}\n```",
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "武汉",
+     "date": "2026-09-01",
+     "temperature_c": 32,
+     "rain": false
+    }
+   },
+   "on": {
+    "text": "{\"city\": \"武汉\", \"date\": \"2026-09-01\", \"temperature_c\": 32, \"rain\": false}",
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "武汉",
+     "date": "2026-09-01",
+     "temperature_c": 32,
+     "rain": false
+    }
+   }
+  }
+ ],
+ "utf8": {
+  "char": "𠮷",
+  "ids": [
+   478,
+   398,
+   412,
+   421
+  ],
+  "utf8_bytes": 4,
+  "prefix_decodes": [
+   "�",
+   "��",
+   "���",
+   "𠮷"
+  ]
+ },
+ "finished_utc": "2026-12-05T17:08:54.515621+00:00"
+}

@@ -1,0 +1,863 @@
+{
+  "runner": {
+    "path": "experiments/android_ch3_gpu_first.py",
+    "sha256": "597557df8a9412d85286e7b7fef7e5e64ac2602bfc84540f88ae6a8afcf1c24d",
+    "probe_runner_sha256": "d221a9eb616cab2023d617182b33d0a6a9969f0250dba746b78a2422b2741ecd",
+    "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839"
+  },
+  "started_utc": "2026-12-05T22:22:15.074299+00:00",
+  "serial": "AWPQUT6116001779",
+  "probe": {
+    "binary_sha256": "15b634bcefcb17357854e2389630fedf0f21d14785809ee44413082cc17e0208",
+    "source_sha256": "967f00585c80507acf4c2217f1bd6f72335739c0c905f2c7d6537f7357295059"
+  },
+  "protocol": {
+    "rounds": 4,
+    "warmup_rounds": 1,
+    "requests_per_process": 3,
+    "max_output_tokens": 64,
+    "cache_dir": "/data/local/tmp/litertlm-v020/m3-cache",
+    "start_gate": "phone_gate.cool_down_strict: thermal status 0, battery <= 33 C, CPU caps 2400/1958.4 MHz, rest >= 30 s",
+    "conditions": [
+      [
+        "gpu-gpusampler-new",
+        "/data/local/tmp/litertlm-v020/ch3-capi",
+        "new"
+      ],
+      [
+        "gpu-cpusampler-new",
+        "/data/local/tmp/litertlm-v020/ch3-capi-cpusampler",
+        "new"
+      ],
+      [
+        "gpu-gpusampler-same",
+        "/data/local/tmp/litertlm-v020/ch3-capi",
+        "same"
+      ],
+      [
+        "gpu-cpusampler-same",
+        "/data/local/tmp/litertlm-v020/ch3-capi-cpusampler",
+        "same"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "name": "gpu-gpusampler-new-r0",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-new-r0.jsonl 3 new 0 0 64",
+      "wall_s": 17.905,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:22:45.183288+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:23:03.277644+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 30.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 0,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "d8ebe11aead578955b7125ac91f48df0dfa96b198b3fb98d585e1862abcc82ab",
+      "condition": "gpu-gpusampler-new",
+      "round": 0,
+      "warmup": true
+    },
+    {
+      "name": "gpu-cpusampler-new-r0",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-new-r0.jsonl 3 new 0 0 64",
+      "wall_s": 10.281,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:23:33.447482+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:23:43.929206+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "8e39590d8c1dd81fbbbef74093e1caa58cc61efdc7ad2eba20d778dd0e8c23b4",
+      "condition": "gpu-cpusampler-new",
+      "round": 0,
+      "warmup": true
+    },
+    {
+      "name": "gpu-gpusampler-same-r0",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-same-r0.jsonl 3 same 0 0 64",
+      "wall_s": 9.853,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:24:14.103954+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:24:24.150712+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "e0a54e2f5fa29820a17492c1dbdf035833032a5a55ab9cd5fa8e2c574a6f49a3",
+      "condition": "gpu-gpusampler-same",
+      "round": 0,
+      "warmup": true
+    },
+    {
+      "name": "gpu-cpusampler-same-r0",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-same-r0.jsonl 3 same 0 0 64",
+      "wall_s": 9.755,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:24:54.320139+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:25:04.247881+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "257f0630a306127d527b13030fbef6b4ad5e3f96e238e115caa4ce71ee87b0b8",
+      "condition": "gpu-cpusampler-same",
+      "round": 0,
+      "warmup": true
+    },
+    {
+      "name": "gpu-gpusampler-new-r1",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-new-r1.jsonl 3 new 0 0 64",
+      "wall_s": 10.152,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:25:34.414446+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:25:44.742161+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "ab4801882008fac4b87f3cb8b03a1be2e0816c6208e3ea5703cdccb411d77643",
+      "condition": "gpu-gpusampler-new",
+      "round": 1,
+      "warmup": false
+    },
+    {
+      "name": "gpu-cpusampler-new-r1",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-new-r1.jsonl 3 new 0 0 64",
+      "wall_s": 10.116,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:26:14.932231+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:26:25.223311+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "c259edf48924cd672643914a77ab5d5a7342ffb277ae1e182810b72c8cff590c",
+      "condition": "gpu-cpusampler-new",
+      "round": 1,
+      "warmup": false
+    },
+    {
+      "name": "gpu-gpusampler-same-r1",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-same-r1.jsonl 3 same 0 0 64",
+      "wall_s": 9.677,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:26:55.401295+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:27:05.256571+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "acf76ac656ed9fafff5e7598f112aa99ad4d8094c12477c0658067c156c7418c",
+      "condition": "gpu-gpusampler-same",
+      "round": 1,
+      "warmup": false
+    },
+    {
+      "name": "gpu-cpusampler-same-r1",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-same-r1.jsonl 3 same 0 0 64",
+      "wall_s": 9.666,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:27:35.435592+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:27:45.281750+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "a6ece5754edc89f1b6fba6a1bc0afa22cd5e6c1e413f1605c465b3e158c67b19",
+      "condition": "gpu-cpusampler-same",
+      "round": 1,
+      "warmup": false
+    },
+    {
+      "name": "gpu-gpusampler-new-r2",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-new-r2.jsonl 3 new 0 0 64",
+      "wall_s": 10.198,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:28:15.458434+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:28:25.849334+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "392a7bf75671e1f362aaf761e61aff2157501d07cb11b764a3946b154839125c",
+      "condition": "gpu-gpusampler-new",
+      "round": 2,
+      "warmup": false
+    },
+    {
+      "name": "gpu-cpusampler-new-r2",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-new-r2.jsonl 3 new 0 0 64",
+      "wall_s": 10.112,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:28:56.011385+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:29:06.306031+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "2b023a2ea9d6f508e255bcc83b27f1609d0a17639b02ab818897eb5e1a5ca346",
+      "condition": "gpu-cpusampler-new",
+      "round": 2,
+      "warmup": false
+    },
+    {
+      "name": "gpu-gpusampler-same-r2",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-same-r2.jsonl 3 same 0 0 64",
+      "wall_s": 9.771,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:29:36.480773+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:29:46.451336+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "8d2c8b64ee90bebf582e146ff0a18121b725224e35206eab22ed80f2e52768a6",
+      "condition": "gpu-gpusampler-same",
+      "round": 2,
+      "warmup": false
+    },
+    {
+      "name": "gpu-cpusampler-same-r2",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-same-r2.jsonl 3 same 0 0 64",
+      "wall_s": 9.77,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:30:16.626708+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:30:26.586394+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "ef3a9b46128c32ec71e5394633e488959d721805fc2f72ef9c19715eef10a5ee",
+      "condition": "gpu-cpusampler-same",
+      "round": 2,
+      "warmup": false
+    },
+    {
+      "name": "gpu-gpusampler-new-r3",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-new-r3.jsonl 3 new 0 0 64",
+      "wall_s": 10.143,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:30:56.757166+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:31:07.076425+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "058724d12eab3c664f25bfcaace35d9d871ab681fd9a75ef2805d79024fe775e",
+      "condition": "gpu-gpusampler-new",
+      "round": 3,
+      "warmup": false
+    },
+    {
+      "name": "gpu-cpusampler-new-r3",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-new-r3.jsonl 3 new 0 0 64",
+      "wall_s": 10.248,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:31:37.253640+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:31:47.700609+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "ec8dbd71548be457561d31118ccb7a5f2b98a50e32b91629d0e8c31237f093ec",
+      "condition": "gpu-cpusampler-new",
+      "round": 3,
+      "warmup": false
+    },
+    {
+      "name": "gpu-gpusampler-same-r3",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi/gpu-gpusampler-same-r3.jsonl 3 same 0 0 64",
+      "wall_s": 9.705,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:32:17.878369+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:32:27.779501+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "344e1d817e29a3c92568be7e1a27041d679244c3091efb0863afb04b0117f523",
+      "condition": "gpu-gpusampler-same",
+      "round": 3,
+      "warmup": false
+    },
+    {
+      "name": "gpu-cpusampler-same-r3",
+      "command": "cd /data/local/tmp/litertlm-v020/ch3-capi-cpusampler && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi-cpusampler ./ch3_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/litertlm-v020/m3-cache /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/prompt.txt /data/local/tmp/litertlm-v020/ch3-capi-cpusampler/gpu-cpusampler-same-r3.jsonl 3 same 0 0 64",
+      "wall_s": 9.776,
+      "returncode": 0,
+      "before": {
+        "time_utc": "2026-12-05T22:32:57.964619+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T22:33:07.917878+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        }
+      },
+      "markers": {
+        "gpu_context_from_serialized": 4,
+        "gpu_sampler_fallback": 0
+      },
+      "events_sha256": "6a26bee9edffd27e8c967dd4bf82b769ef0b9c1e7716749946a329fb65f0162a",
+      "condition": "gpu-cpusampler-same",
+      "round": 3,
+      "warmup": false
+    }
+  ],
+  "finished_utc": "2026-12-05T22:33:07.976439+00:00"
+}

@@ -1,0 +1,1317 @@
+{
+ "sampling": [],
+ "draw": [
+  {
+   "backend": "cpu",
+   "prompt": "number",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 3,
+   "top_token": "1",
+   "top_count": 98,
+   "counts": {
+    "1": 98,
+    "5": 1,
+    "8": 1
+   },
+   "ok": true
+  },
+  {
+   "backend": "cpu",
+   "prompt": "fruit",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 5,
+   "top_token": "苹果",
+   "top_count": 51,
+   "counts": {
+    "桃": 1,
+    "芒果": 3,
+    "苹果": 51,
+    "菠": 1,
+    "香": 44
+   },
+   "ok": true
+  },
+  {
+   "backend": "cpu",
+   "prompt": "ch4",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 2,
+   "top_token": "手机",
+   "top_count": 99,
+   "counts": {
+    "手机": 99,
+    "这": 1
+   },
+   "ok": true
+  },
+  {
+   "backend": "gpu",
+   "prompt": "number",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 4,
+   "top_token": "1",
+   "top_count": 96,
+   "counts": {
+    "1": 96,
+    "5": 1,
+    "7": 2,
+    "9": 1
+   },
+   "ok": true
+  },
+  {
+   "backend": "gpu",
+   "prompt": "fruit",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 5,
+   "top_token": "苹果",
+   "top_count": 71,
+   "counts": {
+    "柠檬": 1,
+    "橘": 1,
+    "芒果": 2,
+    "苹果": 71,
+    "香": 25
+   },
+   "ok": true
+  },
+  {
+   "backend": "gpu",
+   "prompt": "ch4",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 2,
+   "top_token": "手机",
+   "top_count": 99,
+   "counts": {
+    "手机": 99,
+    "这": 1
+   },
+   "ok": true
+  },
+  {
+   "backend": "npu",
+   "prompt": "number",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 1,
+   "top_token": "1",
+   "top_count": 100,
+   "counts": {
+    "1": 100
+   },
+   "ok": true
+  },
+  {
+   "backend": "npu",
+   "prompt": "fruit",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 1,
+   "top_token": "苹果",
+   "top_count": 100,
+   "counts": {
+    "苹果": 100
+   },
+   "ok": true
+  },
+  {
+   "backend": "npu",
+   "prompt": "ch4",
+   "seed": "1-100",
+   "n": 100,
+   "distinct": 1,
+   "top_token": "手机",
+   "top_count": 100,
+   "counts": {
+    "手机": 100
+   },
+   "ok": true
+  }
+ ],
+ "json": [
+  {
+   "backend": "gpu",
+   "sentence": "北京 2026 年 9 月 28 日，最高气温 23 度，傍晚有小雨。",
+   "expected": [
+    "北京",
+    "2026-09-28",
+    23,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"北京\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "北京",
+     "date": "2026-09-28",
+     "temperature_c": 23,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"北京\",\n  \"date\": \"2026-09-28\",\n  \"temperature_c\": 23,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "北京",
+     "date": "2026-09-28",
+     "temperature_c": 23,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "上海 2026 年 10 月 3 日晴，最高 27 摄氏度。",
+   "expected": [
+    "上海",
+    "2026-10-03",
+    27,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"上海\", \"date\": \"2026-10-03\", \"temperature_c\": 27, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "上海",
+     "date": "2026-10-03",
+     "temperature_c": 27,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"上海\",\n  \"date\": \"2026-10-03\",\n  \"temperature_c\": 27,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "上海",
+     "date": "2026-10-03",
+     "temperature_c": 27,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "2026 年 12 月 1 日哈尔滨最高气温零下 8 度，有小雪，没有下雨。",
+   "expected": [
+    "哈尔滨",
+    "2026-12-01",
+    -8,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"哈尔滨\", \"date\": \"2026-12-01\", \"temperature_c\": -8, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "哈尔滨",
+     "date": "2026-12-01",
+     "temperature_c": -8,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"哈尔滨\",\n  \"date\": \"2026-12-01\",\n  \"temperature_c\": -8,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "哈尔滨",
+     "date": "2026-12-01",
+     "temperature_c": -8,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "广州，2026/07/15，最高温 34°C，午后雷阵雨。",
+   "expected": [
+    "广州",
+    "2026-07-15",
+    34,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"广州\", \"date\": \"2026-07-15\", \"temperature_c\": 34, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "广州",
+     "date": "2026-07-15",
+     "temperature_c": 34,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"广州\",\n  \"date\": \"2026-07-15\",\n  \"temperature_c\": 34,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "广州",
+     "date": "2026-07-15",
+     "temperature_c": 34,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "成都 2026 年 11 月 20 日阴，气温 12 到 17 度。",
+   "expected": [
+    "成都",
+    "2026-11-20",
+    17,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"成都\", \"date\": \"2026-11-20\", \"temperature_c\": 17, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "成都",
+     "date": "2026-11-20",
+     "temperature_c": 17,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"成都\",\n  \"date\": \"2026-11-20\",\n  \"temperature_c\": 17,\n  \"rain\": \"否\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "object": {
+     "city": "成都",
+     "date": "2026-11-20",
+     "temperature_c": 17,
+     "rain": "否"
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "深圳明天最高 30 度，可能有阵雨。",
+   "expected": [
+    "深圳",
+    null,
+    30,
+    null
+   ],
+   "on": {
+    "text": "{\"city\": \"深圳\", \"date\": \"2024-05-20\", \"temperature_c\": 30, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     null,
+     true,
+     null
+    ],
+    "object": {
+     "city": "深圳",
+     "date": "2024-05-20",
+     "temperature_c": 30,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"深圳\",\n  \"date\": \"明天\",\n  \"temperature_c\": 30,\n  \"rain\": \"可能有阵雨\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     null,
+     true,
+     null
+    ],
+    "object": {
+     "city": "深圳",
+     "date": "明天",
+     "temperature_c": 30,
+     "rain": "可能有阵雨"
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "杭州 2026 年 3 月 8 日，最高气温 15 度，全天小雨转中雨。",
+   "expected": [
+    "杭州",
+    "2026-03-08",
+    15,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"杭州\", \"date\": \"2026-03-08\", \"temperature_c\": 15, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "杭州",
+     "date": "2026-03-08",
+     "temperature_c": 15,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"杭州\",\n  \"date\": \"2026-03-08\",\n  \"temperature_c\": 15,\n  \"rain\": \"有雨\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "object": {
+     "city": "杭州",
+     "date": "2026-03-08",
+     "temperature_c": 15,
+     "rain": "有雨"
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "西安 2026 年 5 月 1 日，最高气温 26 度，天气晴朗，无降水。",
+   "expected": [
+    "西安",
+    "2026-05-01",
+    26,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"西安\", \"date\": \"2026-05-01\", \"temperature_c\": 26, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "西安",
+     "date": "2026-05-01",
+     "temperature_c": 26,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"西安\",\n  \"date\": \"2026-05-01\",\n  \"temperature_c\": 26,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "西安",
+     "date": "2026-05-01",
+     "temperature_c": 26,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "2026 年 8 月 9 日，重庆最高气温 39 度，夜间有雷阵雨。",
+   "expected": [
+    "重庆",
+    "2026-08-09",
+    39,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"重庆\", \"date\": \"2026-08-09\", \"temperature_c\": 39, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "重庆",
+     "date": "2026-08-09",
+     "temperature_c": 39,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"重庆\",\n  \"date\": \"2026-08-09\",\n  \"temperature_c\": 39,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "重庆",
+     "date": "2026-08-09",
+     "temperature_c": 39,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "南京 2026 年 4 月 5 日，最高气温 20 度，当天下了雨。",
+   "expected": [
+    "南京",
+    "2026-04-05",
+    20,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"南京\", \"date\": \"2026-04-05\", \"temperature_c\": 20, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "南京",
+     "date": "2026-04-05",
+     "temperature_c": 20,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"南京\",\n  \"date\": \"2026-04-05\",\n  \"temperature_c\": 20,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "南京",
+     "date": "2026-04-05",
+     "temperature_c": 20,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "天津 2026 年 1 月 10 日最低气温零下 6 度，最高 2 度，晴。",
+   "expected": [
+    "天津",
+    "2026-01-10",
+    2,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"天津\", \"date\": \"2026-01-10\", \"temperature_c\": 2, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "天津",
+     "date": "2026-01-10",
+     "temperature_c": 2,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"天津\",\n  \"date\": \"2026-01-10\",\n  \"temperature_c\": 2,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "天津",
+     "date": "2026-01-10",
+     "temperature_c": 2,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "gpu",
+   "sentence": "武汉 2026 年 9 月 1 日，气温 32 度，无雨；次日有雨。",
+   "expected": [
+    "武汉",
+    "2026-09-01",
+    32,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"武汉\", \"date\": \"2026-09-01\", \"temperature_c\": 32, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "武汉",
+     "date": "2026-09-01",
+     "temperature_c": 32,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"武汉\",\n  \"date\": \"2026-09-01\",\n  \"temperature_c\": 32,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "武汉",
+     "date": "2026-09-01",
+     "temperature_c": 32,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "北京 2026 年 9 月 28 日，最高气温 23 度，傍晚有小雨。",
+   "expected": [
+    "北京",
+    "2026-09-28",
+    23,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"北京\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "北京",
+     "date": "2026-09-28",
+     "temperature_c": 23,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"北京\",\n  \"date\": \"2026-09-28\",\n  \"temperature_c\": 23,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "北京",
+     "date": "2026-09-28",
+     "temperature_c": 23,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "上海 2026 年 10 月 3 日晴，最高 27 摄氏度。",
+   "expected": [
+    "上海",
+    "2026-10-03",
+    27,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"上海\", \"date\": \"2026-10-03\", \"temperature_c\": 27, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "上海",
+     "date": "2026-10-03",
+     "temperature_c": 27,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"上海\",\n  \"date\": \"2026-10-03\",\n  \"temperature_c\": 27,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "上海",
+     "date": "2026-10-03",
+     "temperature_c": 27,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "2026 年 12 月 1 日哈尔滨最高气温零下 8 度，有小雪，没有下雨。",
+   "expected": [
+    "哈尔滨",
+    "2026-12-01",
+    -8,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"哈尔滨\", \"date\": \"2026-12-01\", \"temperature_c\": -8, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "哈尔滨",
+     "date": "2026-12-01",
+     "temperature_c": -8,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"哈尔滨\",\n  \"date\": \"2026-12-01\",\n  \"temperature_c\": -8,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "哈尔滨",
+     "date": "2026-12-01",
+     "temperature_c": -8,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "广州，2026/07/15，最高温 34°C，午后雷阵雨。",
+   "expected": [
+    "广州",
+    "2026-07-15",
+    34,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"广州\", \"date\": \"2026-07-15\", \"temperature_c\": 34, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "广州",
+     "date": "2026-07-15",
+     "temperature_c": 34,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"广州\",\n  \"date\": \"2026-07-15\",\n  \"temperature_c\": 34,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "广州",
+     "date": "2026-07-15",
+     "temperature_c": 34,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "成都 2026 年 11 月 20 日阴，气温 12 到 17 度。",
+   "expected": [
+    "成都",
+    "2026-11-20",
+    17,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"成都\", \"date\": \"2026-11-20\", \"temperature_c\": 17, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "成都",
+     "date": "2026-11-20",
+     "temperature_c": 17,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"成都\",\n  \"date\": \"2026-11-20\",\n  \"temperature_c\": \"12-17\",\n  \"rain\": \"阴\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "object": {
+     "city": "成都",
+     "date": "2026-11-20",
+     "temperature_c": "12-17",
+     "rain": "阴"
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "深圳明天最高 30 度，可能有阵雨。",
+   "expected": [
+    "深圳",
+    null,
+    30,
+    null
+   ],
+   "on": {
+    "text": "{\"city\": \"深圳\", \"date\": \"2024-05-21\", \"temperature_c\": 30, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     null,
+     true,
+     null
+    ],
+    "object": {
+     "city": "深圳",
+     "date": "2024-05-21",
+     "temperature_c": 30,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"深圳\",\n  \"date\": \"明天\",\n  \"temperature_c\": 30,\n  \"rain\": \"可能有阵雨\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     null,
+     true,
+     null
+    ],
+    "object": {
+     "city": "深圳",
+     "date": "明天",
+     "temperature_c": 30,
+     "rain": "可能有阵雨"
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "杭州 2026 年 3 月 8 日，最高气温 15 度，全天小雨转中雨。",
+   "expected": [
+    "杭州",
+    "2026-03-08",
+    15,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"杭州\", \"date\": \"2026-03-08\", \"temperature_c\": 15, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "杭州",
+     "date": "2026-03-08",
+     "temperature_c": 15,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"杭州\",\n  \"date\": \"2026-03-08\",\n  \"temperature_c\": 15,\n  \"rain\": \"小雨转中雨\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "object": {
+     "city": "杭州",
+     "date": "2026-03-08",
+     "temperature_c": 15,
+     "rain": "小雨转中雨"
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "西安 2026 年 5 月 1 日，最高气温 26 度，天气晴朗，无降水。",
+   "expected": [
+    "西安",
+    "2026-05-01",
+    26,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"西安\", \"date\": \"2026-05-01\", \"temperature_c\": 26, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "西安",
+     "date": "2026-05-01",
+     "temperature_c": 26,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"西安\",\n  \"date\": \"2026-05-01\",\n  \"temperature_c\": 26,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "西安",
+     "date": "2026-05-01",
+     "temperature_c": 26,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "2026 年 8 月 9 日，重庆最高气温 39 度，夜间有雷阵雨。",
+   "expected": [
+    "重庆",
+    "2026-08-09",
+    39,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"重庆\", \"date\": \"2026-08-09\", \"temperature_c\": 39, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "重庆",
+     "date": "2026-08-09",
+     "temperature_c": 39,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"重庆\",\n  \"date\": \"2026-08-09\",\n  \"temperature_c\": 39,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "重庆",
+     "date": "2026-08-09",
+     "temperature_c": 39,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "南京 2026 年 4 月 5 日，最高气温 20 度，当天下了雨。",
+   "expected": [
+    "南京",
+    "2026-04-05",
+    20,
+    true
+   ],
+   "on": {
+    "text": "{\"city\": \"南京\", \"date\": \"2026-04-05\", \"temperature_c\": 20, \"rain\": true}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "南京",
+     "date": "2026-04-05",
+     "temperature_c": 20,
+     "rain": true
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"南京\",\n  \"date\": \"2026-04-05\",\n  \"temperature_c\": 20,\n  \"rain\": true\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "南京",
+     "date": "2026-04-05",
+     "temperature_c": 20,
+     "rain": true
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "天津 2026 年 1 月 10 日最低气温零下 6 度，最高 2 度，晴。",
+   "expected": [
+    "天津",
+    "2026-01-10",
+    2,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"天津\", \"date\": \"2026-01-10\", \"temperature_c\": 2, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "天津",
+     "date": "2026-01-10",
+     "temperature_c": 2,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"天津\",\n  \"date\": \"2026-01-10\",\n  \"temperature_c\": 2,\n  \"rain\": false\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "天津",
+     "date": "2026-01-10",
+     "temperature_c": 2,
+     "rain": false
+    }
+   }
+  },
+  {
+   "backend": "npu",
+   "sentence": "武汉 2026 年 9 月 1 日，气温 32 度，无雨；次日有雨。",
+   "expected": [
+    "武汉",
+    "2026-09-01",
+    32,
+    false
+   ],
+   "on": {
+    "text": "{\"city\": \"武汉\", \"date\": \"2026-09-01\", \"temperature_c\": 32, \"rain\": false}",
+    "spaces": 7,
+    "strict_json": true,
+    "fenced_json": false,
+    "schema": true,
+    "values": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "object": {
+     "city": "武汉",
+     "date": "2026-09-01",
+     "temperature_c": 32,
+     "rain": false
+    }
+   },
+   "off": {
+    "text": "```json\n{\n  \"city\": \"武汉\",\n  \"date\": \"2026-09-01\",\n  \"temperature_c\": 32,\n  \"rain\": \"无雨\"\n}\n```",
+    "spaces": 12,
+    "strict_json": false,
+    "fenced_json": true,
+    "schema": false,
+    "values": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "object": {
+     "city": "武汉",
+     "date": "2026-09-01",
+     "temperature_c": 32,
+     "rain": "无雨"
+    }
+   }
+  }
+ ],
+ "json_totals": {
+  "gpu|on": {
+   "answers": 12,
+   "strict_json": 12,
+   "schema": 12,
+   "answers_with_spaces": 12
+  },
+  "gpu|off": {
+   "answers": 12,
+   "strict_json": 0,
+   "schema": 9,
+   "answers_with_spaces": 12
+  },
+  "npu|on": {
+   "answers": 12,
+   "strict_json": 12,
+   "schema": 12,
+   "answers_with_spaces": 12
+  },
+  "npu|off": {
+   "answers": 12,
+   "strict_json": 0,
+   "schema": 8,
+   "answers_with_spaces": 12
+  }
+ }
+}

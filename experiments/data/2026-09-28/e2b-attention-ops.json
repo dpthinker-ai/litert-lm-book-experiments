@@ -1,0 +1,3060 @@
+{
+ "model": {
+  "path": "tmp/e2b/gemma-4-E2B-it.litertlm",
+  "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
+  "bytes": 2588147712
+ },
+ "tflite_package": "2.18.0",
+ "layers": {
+  "local": 0,
+  "global": 4
+ },
+ "signatures": {
+  "decode": {
+   "0": {
+    "qk": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        256
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        32003,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        32003
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          7
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "ADD",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SUB",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "MAXIMUM",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "RESHAPE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          0
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "RESHAPE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "CONCATENATION",
+       "inputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          256
+         ],
+         "type": "INT8"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          256
+         ],
+         "type": "INT8"
+        }
+       ]
+      },
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          256
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          256
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          256
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          256
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "PACK",
+       "inputs": [
+        {
+         "shape": [],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "FILL",
+       "inputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "DYNAMIC_UPDATE_SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          32003
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          512
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "sv": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        32003
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        256,
+        32003
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        256
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          7
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "ADD",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SUB",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "MAXIMUM",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "RESHAPE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "CONCATENATION",
+       "inputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          32003
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          32003
+         ],
+         "type": "INT8"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          512
+         ],
+         "type": "INT8"
+        }
+       ]
+      },
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          512
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          512
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          256
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "between": [
+     {
+      "op": "CAST",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "CONCATENATION",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "NOT_EQUAL",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "RESHAPE",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         4
+        ],
+        "type": "INT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "SELECT_V2",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "SOFTMAX",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "qk": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        512
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        32003,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        32003
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          512
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          512
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "sv": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        32003
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        512,
+        32003
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        8,
+        512
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          32003
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          32003
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          8,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "between": [
+     {
+      "op": "CAST",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "CONCATENATION",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "NOT_EQUAL",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "RESHAPE",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         1,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         4
+        ],
+        "type": "INT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "SELECT_V2",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "SOFTMAX",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         8,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "prefill_128": {
+   "0": {
+    "qk": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        256
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        32003,
+        256
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        32003
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          7
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "ADD",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SUB",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "MAXIMUM",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "RESHAPE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          0
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "RESHAPE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "CONCATENATION",
+       "inputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          256
+         ],
+         "type": "INT8"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          639,
+          256
+         ],
+         "type": "INT8"
+        }
+       ]
+      },
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          639,
+          256
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          639,
+          256
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          256
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          639,
+          256
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          639
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "PACK",
+       "inputs": [
+        {
+         "shape": [],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "FILL",
+       "inputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "DYNAMIC_UPDATE_SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          32003
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          639
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "sv": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        32003
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        256,
+        32003
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        256
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          7
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "ADD",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SUB",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "MAXIMUM",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "RESHAPE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "CONCATENATION",
+       "inputs": [
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          1
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ]
+      },
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          32003
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          639
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "SLICE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          32003
+         ],
+         "type": "INT8"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        },
+        {
+         "shape": [
+          4
+         ],
+         "type": "INT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          639
+         ],
+         "type": "INT8"
+        }
+       ]
+      },
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          639
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          639
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          639
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          256,
+          639
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          256
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "between": [
+     {
+      "op": "RESHAPE",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         4
+        ],
+        "type": "INT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "CAST",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "CONCATENATION",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "NOT_EQUAL",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "RESHAPE",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         4
+        ],
+        "type": "INT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "SELECT_V2",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "SOFTMAX",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "qk": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        512
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        32003,
+        512
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        32003
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          512
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          512
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          32003,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "sv": {
+     "op": "STABLEHLO_COMPOSITE",
+     "inputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        32003
+       ],
+       "type": "FLOAT32"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        512,
+        32003
+       ],
+       "type": "INT8"
+      },
+      {
+       "shape": [
+        1,
+        1,
+        1,
+        7
+       ],
+       "type": "INT32"
+      }
+     ],
+     "outputs": [
+      {
+       "shape": [
+        1,
+        1,
+        1024,
+        512
+       ],
+       "type": "FLOAT32"
+      }
+     ],
+     "decomposition": [
+      {
+       "op": "DEQUANTIZE",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          32003
+         ],
+         "type": "INT8"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      },
+      {
+       "op": "BATCH_MATMUL",
+       "inputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          32003
+         ],
+         "type": "FLOAT32"
+        },
+        {
+         "shape": [
+          1,
+          1,
+          512,
+          32003
+         ],
+         "type": "FLOAT32"
+        }
+       ],
+       "outputs": [
+        {
+         "shape": [
+          1,
+          1,
+          1024,
+          512
+         ],
+         "type": "FLOAT32"
+        }
+       ]
+      }
+     ]
+    },
+    "between": [
+     {
+      "op": "CAST",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "CONCATENATION",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "NOT_EQUAL",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "RESHAPE",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         8,
+         128,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         4
+        ],
+        "type": "INT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "BOOL"
+       }
+      ]
+     },
+     {
+      "op": "SELECT_V2",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "BOOL"
+       },
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       },
+       {
+        "shape": [],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     },
+     {
+      "op": "SOFTMAX",
+      "inputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ],
+      "outputs": [
+       {
+        "shape": [
+         1,
+         1,
+         1024,
+         32003
+        ],
+        "type": "FLOAT32"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

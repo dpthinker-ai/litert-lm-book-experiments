@@ -1,0 +1,247 @@
+{
+ "runner": {
+  "path": "experiments/android_npu_checks.py",
+  "sha256": "9f9181e4280508d23dc26bd9c5b90d61426c51e3f913c32838af3b0cf7798796",
+  "ch6_inputs_sha256": "320fffe3d07c1057f727659964543e98ee2f20b97d130e51ec802d90a2c40393",
+  "client_sha256": "1e69ee9270e366d079b8d2d717a4b2dc5f9e257f52e588c5ffb4cf39d3ab50cc",
+  "client_source_sha256": "b50d1da640a501e301c0b12a4a01e8e6652fe66a3bf7918d323894f1ed02d71d",
+  "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839"
+ },
+ "started_utc": "2026-12-06T03:27:32.181673+00:00",
+ "serial": "AWPQUT6116001779",
+ "device_files_sha256": "1e69ee9270e366d079b8d2d717a4b2dc5f9e257f52e588c5ffb4cf39d3ab50cc  /data/local/tmp/litertlm-v020/ch3-capi/decide_probe\n65a499fd4b8491f50d7eca1db236a8f2108c5cdf4f08d32970278aa76ef4db7a  /data/local/tmp/litertlm-v020/ch3-capi/liblitert-lm.so\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  /data/local/tmp/litertlm-v020/model-e2b.litertlm\n41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e  /data/local/tmp/litertlm/model-e2b-npu.litertlm\n",
+ "protocol": {
+  "samples": 100,
+  "seeds": [
+   "1",
+   "2"
+  ],
+  "prompts": {
+   "number": "从 1 到 20 中随机选一个整数，只回答这个数字。",
+   "fruit": "随便说一种水果，只回答它的名称。",
+   "ch4": "为什么手机上运行的语言模型，需要的内存比模型文件还大？用两三句话回答。"
+  },
+  "parts": {
+   "draw": [
+    "cpu",
+    "gpu",
+    "npu"
+   ],
+   "json": [
+    "gpu",
+    "npu"
+   ]
+  },
+  "start_gate": "phone_gate.cool_down_strict",
+  "stop": "thermal status >= 4 after a run"
+ },
+ "runs": [
+  {
+   "part": "draw",
+   "backend": "cpu",
+   "name": "draw-cpu",
+   "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./decide_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm cpu /data/local/tmp/npu-checks-v020/cache/cpu /data/local/tmp/npu-checks-v020/plan-draw.tsv /data/local/tmp/npu-checks-v020/draw-cpu.jsonl",
+   "wall_s": 196.099,
+   "before": {
+    "time_utc": "2026-12-06T03:28:08.973561+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 26.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "cpu_caps": {
+     "policy0_max": 2400000,
+     "policy6_max": 1958400
+    },
+    "waited_s": 30.1,
+    "gate_met": true,
+    "screen": "Dozing",
+    "gate": {
+     "cool_c": 33.0,
+     "cpu_caps": {
+      "policy0_max": 2400000,
+      "policy6_max": 1958400
+     },
+     "thermal_status": "0"
+    }
+   },
+   "after": {
+    "time_utc": "2026-12-06T03:31:25.234726+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 29.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0"
+   },
+   "errors": []
+  },
+  {
+   "part": "draw",
+   "backend": "gpu",
+   "name": "draw-gpu",
+   "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./decide_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/npu-checks-v020/cache/gpu /data/local/tmp/npu-checks-v020/plan-draw.tsv /data/local/tmp/npu-checks-v020/draw-gpu.jsonl",
+   "wall_s": 124.215,
+   "before": {
+    "time_utc": "2026-12-06T03:31:55.390303+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 30.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "cpu_caps": {
+     "policy0_max": 2400000,
+     "policy6_max": 1958400
+    },
+    "waited_s": 30.2,
+    "gate_met": true,
+    "screen": "Dozing",
+    "gate": {
+     "cool_c": 33.0,
+     "cpu_caps": {
+      "policy0_max": 2400000,
+      "policy6_max": 1958400
+     },
+     "thermal_status": "0"
+    }
+   },
+   "after": {
+    "time_utc": "2026-12-06T03:33:59.785578+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 32.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0"
+   },
+   "errors": []
+  },
+  {
+   "part": "draw",
+   "backend": "npu",
+   "name": "draw-npu",
+   "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp' ./decide_probe /data/local/tmp/litertlm/model-e2b-npu.litertlm npu /data/local/tmp/npu-checks-v020/cache/npu /data/local/tmp/npu-checks-v020/plan-draw.tsv /data/local/tmp/npu-checks-v020/draw-npu.jsonl /data/local/tmp/litertlm-v020/npu",
+   "wall_s": 19.357,
+   "before": {
+    "time_utc": "2026-12-06T03:34:29.914239+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 33.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "cpu_caps": {
+     "policy0_max": 2400000,
+     "policy6_max": 1958400
+    },
+    "waited_s": 30.2,
+    "gate_met": true,
+    "screen": "Dozing",
+    "gate": {
+     "cool_c": 33.0,
+     "cpu_caps": {
+      "policy0_max": 2400000,
+      "policy6_max": 1958400
+     },
+     "thermal_status": "0"
+    }
+   },
+   "after": {
+    "time_utc": "2026-12-06T03:34:49.473313+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 33.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0"
+   },
+   "errors": []
+  },
+  {
+   "part": "json",
+   "backend": "gpu",
+   "name": "json-gpu",
+   "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi ./decide_probe /data/local/tmp/litertlm-v020/model-e2b.litertlm gpu /data/local/tmp/npu-checks-v020/cache/gpu /data/local/tmp/npu-checks-v020/plan-json.tsv /data/local/tmp/npu-checks-v020/json-gpu.jsonl",
+   "wall_s": 84.597,
+   "before": {
+    "time_utc": "2026-12-06T03:35:19.617284+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 32.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "cpu_caps": {
+     "policy0_max": 2400000,
+     "policy6_max": 1958400
+    },
+    "waited_s": 30.2,
+    "gate_met": true,
+    "screen": "Dozing",
+    "gate": {
+     "cool_c": 33.0,
+     "cpu_caps": {
+      "policy0_max": 2400000,
+      "policy6_max": 1958400
+     },
+     "thermal_status": "0"
+    }
+   },
+   "after": {
+    "time_utc": "2026-12-06T03:36:44.408033+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 33.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0"
+   },
+   "errors": []
+  },
+  {
+   "part": "json",
+   "backend": "npu",
+   "name": "json-npu",
+   "command": "cd /data/local/tmp/litertlm-v020/ch3-capi && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020/ch3-capi:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp' ./decide_probe /data/local/tmp/litertlm/model-e2b-npu.litertlm npu /data/local/tmp/npu-checks-v020/cache/npu /data/local/tmp/npu-checks-v020/plan-json.tsv /data/local/tmp/npu-checks-v020/json-npu.jsonl /data/local/tmp/litertlm-v020/npu",
+   "wall_s": 80.925,
+   "before": {
+    "time_utc": "2026-12-06T03:37:14.549606+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 33.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "cpu_caps": {
+     "policy0_max": 2400000,
+     "policy6_max": 1958400
+    },
+    "waited_s": 30.2,
+    "gate_met": true,
+    "screen": "Dozing",
+    "gate": {
+     "cool_c": 33.0,
+     "cpu_caps": {
+      "policy0_max": 2400000,
+      "policy6_max": 1958400
+     },
+     "thermal_status": "0"
+    }
+   },
+   "after": {
+    "time_utc": "2026-12-06T03:38:35.685984+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 33.0,
+    "battery_status": "5",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0"
+   },
+   "errors": []
+  }
+ ],
+ "stopped": null,
+ "finished_utc": "2026-12-06T03:38:35.708175+00:00"
+}

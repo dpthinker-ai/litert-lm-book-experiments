@@ -1,0 +1,88 @@
+{
+ "mac": {
+  "dir": "tmp/bench-v0.17.0-e2b",
+  "files": [
+   {
+    "name": "model.litertlm",
+    "bytes": 2588147712,
+    "mtime": 1790473662,
+    "mtime_utc": "2026-09-27T01:47:42+00:00"
+   },
+   {
+    "name": "model.litertlm_1790473662_2588147712.mtp_drafter.xnnpack_cache",
+    "bytes": 43851168,
+    "mtime": 1790613162,
+    "mtime_utc": "2026-09-28T16:32:42+00:00"
+   },
+   {
+    "name": "model.litertlm_1790473662_2588147712.mtp_drafter_mldrift_program_cache.bin",
+    "bytes": 517128,
+    "mtime": 1790612420,
+    "mtime_utc": "2026-09-28T16:20:20+00:00"
+   },
+   {
+    "name": "model.litertlm_1790473662_2588147712.mtp_drafter_mldrift_weight_cache.bin",
+    "bytes": 40507800,
+    "mtime": 1790612420,
+    "mtime_utc": "2026-09-28T16:20:20+00:00"
+   },
+   {
+    "name": "model.litertlm_1790473662_2588147712.xnnpack_cache",
+    "bytes": 788412736,
+    "mtime": 1790525059,
+    "mtime_utc": "2026-09-27T16:04:19+00:00"
+   },
+   {
+    "name": "model.litertlm_1790473662_2588147712_mldrift_program_cache.bin",
+    "bytes": 139738920,
+    "mtime": 1790590242,
+    "mtime_utc": "2026-09-28T10:10:42+00:00"
+   },
+   {
+    "name": "model.litertlm_1790473662_2588147712_mldrift_weight_cache.bin",
+    "bytes": 3883151472,
+    "mtime": 1790589532,
+    "mtime_utc": "2026-09-28T09:58:52+00:00"
+   }
+  ]
+ },
+ "phone": {
+  "models": [
+   "/data/local/tmp/litertlm-v017/model-e2b.litertlm",
+   "/data/local/tmp/litertlm/model-e2b-npu.litertlm"
+  ],
+  "files": [
+   {
+    "name": "/data/local/tmp/litertlm-v017/model-e2b.litertlm",
+    "bytes": 2588147712,
+    "mtime": 1788155316,
+    "mtime_utc": "2026-08-31T05:48:36+00:00"
+   },
+   {
+    "name": "/data/local/tmp/litertlm-v017/model-e2b.litertlm_1788155316_2588147712.xnnpack_cache",
+    "bytes": 788412736,
+    "mtime": 1790473808,
+    "mtime_utc": "2026-09-27T01:50:08+00:00"
+   },
+   {
+    "name": "/data/local/tmp/litertlm-v017/model-e2b.litertlm_1788155316_2588147712_mldrift_program_cache.bin",
+    "bytes": 87033760,
+    "mtime": 1790605109,
+    "mtime_utc": "2026-09-28T14:18:29+00:00"
+   },
+   {
+    "name": "/data/local/tmp/litertlm-v017/model-e2b.litertlm_1788155316_2588147712_mldrift_weight_cache.bin",
+    "bytes": 1056,
+    "mtime": 1790605107,
+    "mtime_utc": "2026-09-28T14:18:27+00:00"
+   },
+   {
+    "name": "/data/local/tmp/litertlm/model-e2b-npu.litertlm",
+    "bytes": 3016294400,
+    "mtime": 1784362527,
+    "mtime_utc": "2026-07-18T08:15:27+00:00"
+   }
+  ]
+ },
+ "recorded_utc": "2026-09-28T17:20:09.787905+00:00"
+}

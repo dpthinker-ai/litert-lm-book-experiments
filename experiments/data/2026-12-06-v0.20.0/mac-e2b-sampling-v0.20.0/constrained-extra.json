@@ -1,0 +1,936 @@
+{
+ "runner": {
+  "path": "experiments/ch6_constrained_extra.py",
+  "sha256": "0c8a8ab0a08816808fd2a126aa6f155fd247c9474e3c0de1d6bd424bdfc4371c"
+ },
+ "started_utc": "2026-12-05T17:08:54.767076+00:00",
+ "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+ "model": {
+  "path": "tmp/bench-v0.20.0-e2b/model.litertlm",
+  "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c"
+ },
+ "sampling_json": {
+  "path": "experiments/data/2026-12-06-v0.20.0/mac-e2b-sampling-v0.20.0/sampling.json",
+  "sha256": "5c36894259be4d66d7ac8bf037b1bb47033711dd536261d199f6eaa55a51efbf"
+ },
+ "nullable_schema": {
+  "type": "object",
+  "properties": {
+   "city": {
+    "type": "string"
+   },
+   "date": {
+    "anyOf": [
+     {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "temperature_c": {
+    "type": "number"
+   },
+   "rain": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "city",
+   "date",
+   "temperature_c",
+   "rain"
+  ],
+  "additionalProperties": false
+ },
+ "instructed_instruction": "从下面这句话中提取城市、日期（YYYY-MM-DD）、当天最高气温（摄氏度）和当天是否下雨，只输出 JSON，键为 city、date、temperature_c、rain；句中没有给出的值填 null：",
+ "nullable": [
+  {
+   "sentence": "北京 2026 年 9 月 28 日，最高气温 23 度，傍晚有小雨。",
+   "expected": [
+    "北京",
+    "2026-09-28",
+    23,
+    true
+   ],
+   "text": "{\"city\": \"北京\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}",
+   "object": {
+    "city": "北京",
+    "date": "2026-09-28",
+    "temperature_c": 23,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "上海 2026 年 10 月 3 日晴，最高 27 摄氏度。",
+   "expected": [
+    "上海",
+    "2026-10-03",
+    27,
+    false
+   ],
+   "text": "{\"city\": \"上海\", \"date\": \"2026-10-03\", \"temperature_c\": 27, \"rain\": false}",
+   "object": {
+    "city": "上海",
+    "date": "2026-10-03",
+    "temperature_c": 27,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "2026 年 12 月 1 日哈尔滨最高气温零下 8 度，有小雪，没有下雨。",
+   "expected": [
+    "哈尔滨",
+    "2026-12-01",
+    -8,
+    false
+   ],
+   "text": "{\n  \"city\": \"哈尔滨\",\n  \"date\": \"2026-12-01\",\n  \"temperature_c\": -8,\n  \"rain\": false\n}",
+   "object": {
+    "city": "哈尔滨",
+    "date": "2026-12-01",
+    "temperature_c": -8,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "广州，2026/07/15，最高温 34°C，午后雷阵雨。",
+   "expected": [
+    "广州",
+    "2026-07-15",
+    34,
+    true
+   ],
+   "text": "{\n  \"city\": \"广州\",\n  \"date\": \"2026-07-15\",\n  \"temperature_c\": 34,\n  \"rain\": true\n}",
+   "object": {
+    "city": "广州",
+    "date": "2026-07-15",
+    "temperature_c": 34,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "成都 2026 年 11 月 20 日阴，气温 12 到 17 度。",
+   "expected": [
+    "成都",
+    "2026-11-20",
+    17,
+    false
+   ],
+   "text": "{\"city\": \"成都\", \"date\": \"2026-11-20\", \"temperature_c\": 17, \"rain\": false}",
+   "object": {
+    "city": "成都",
+    "date": "2026-11-20",
+    "temperature_c": 17,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "深圳明天最高 30 度，可能有阵雨。",
+   "expected": [
+    "深圳",
+    null,
+    30,
+    null
+   ],
+   "text": "{\"city\": \"深圳\", \"date\": \"2024-05-21\", \"temperature_c\": 30, \"rain\": true}",
+   "object": {
+    "city": "深圳",
+    "date": "2024-05-21",
+    "temperature_c": 30,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "杭州 2026 年 3 月 8 日，最高气温 15 度，全天小雨转中雨。",
+   "expected": [
+    "杭州",
+    "2026-03-08",
+    15,
+    true
+   ],
+   "text": "{\"city\": \"杭州\", \"date\": \"2026-03-08\", \"temperature_c\": 15, \"rain\": true}",
+   "object": {
+    "city": "杭州",
+    "date": "2026-03-08",
+    "temperature_c": 15,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "西安 2026 年 5 月 1 日，最高气温 26 度，天气晴朗，无降水。",
+   "expected": [
+    "西安",
+    "2026-05-01",
+    26,
+    false
+   ],
+   "text": "{\"city\": \"西安\", \"date\": \"2026-05-01\", \"temperature_c\": 26, \"rain\": false}",
+   "object": {
+    "city": "西安",
+    "date": "2026-05-01",
+    "temperature_c": 26,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "2026 年 8 月 9 日，重庆最高气温 39 度，夜间有雷阵雨。",
+   "expected": [
+    "重庆",
+    "2026-08-09",
+    39,
+    true
+   ],
+   "text": "{\"city\": \"重庆\", \"date\": \"2026-08-09\", \"temperature_c\": 39, \"rain\": true}",
+   "object": {
+    "city": "重庆",
+    "date": "2026-08-09",
+    "temperature_c": 39,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "南京 2026 年 4 月 5 日，最高气温 20 度，当天下了雨。",
+   "expected": [
+    "南京",
+    "2026-04-05",
+    20,
+    true
+   ],
+   "text": "{\"city\": \"南京\", \"date\": \"2026-04-05\", \"temperature_c\": 20, \"rain\": true}",
+   "object": {
+    "city": "南京",
+    "date": "2026-04-05",
+    "temperature_c": 20,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "天津 2026 年 1 月 10 日最低气温零下 6 度，最高 2 度，晴。",
+   "expected": [
+    "天津",
+    "2026-01-10",
+    2,
+    false
+   ],
+   "text": "{\"city\": \"天津\", \"date\": \"2026-01-10\", \"temperature_c\": 2, \"rain\": false}",
+   "object": {
+    "city": "天津",
+    "date": "2026-01-10",
+    "temperature_c": 2,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "武汉 2026 年 9 月 1 日，气温 32 度，无雨；次日有雨。",
+   "expected": [
+    "武汉",
+    "2026-09-01",
+    32,
+    false
+   ],
+   "text": "{\"city\": \"武汉\", \"date\": \"2026-09-01\", \"temperature_c\": 32, \"rain\": false}",
+   "object": {
+    "city": "武汉",
+    "date": "2026-09-01",
+    "temperature_c": 32,
+    "rain": false
+   }
+  }
+ ],
+ "instructed": [
+  {
+   "sentence": "北京 2026 年 9 月 28 日，最高气温 23 度，傍晚有小雨。",
+   "expected": [
+    "北京",
+    "2026-09-28",
+    23,
+    true
+   ],
+   "text": "{\"city\": \"北京\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}",
+   "object": {
+    "city": "北京",
+    "date": "2026-09-28",
+    "temperature_c": 23,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "上海 2026 年 10 月 3 日晴，最高 27 摄氏度。",
+   "expected": [
+    "上海",
+    "2026-10-03",
+    27,
+    false
+   ],
+   "text": "{\"city\": \"上海\", \"date\": \"2026-10-03\", \"temperature_c\": 27, \"rain\": null}",
+   "object": {
+    "city": "上海",
+    "date": "2026-10-03",
+    "temperature_c": 27,
+    "rain": null
+   }
+  },
+  {
+   "sentence": "2026 年 12 月 1 日哈尔滨最高气温零下 8 度，有小雪，没有下雨。",
+   "expected": [
+    "哈尔滨",
+    "2026-12-01",
+    -8,
+    false
+   ],
+   "text": "{\"city\": \"哈尔滨\", \"date\": \"2026-12-01\", \"temperature_c\": -8, \"rain\": false}",
+   "object": {
+    "city": "哈尔滨",
+    "date": "2026-12-01",
+    "temperature_c": -8,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "广州，2026/07/15，最高温 34°C，午后雷阵雨。",
+   "expected": [
+    "广州",
+    "2026-07-15",
+    34,
+    true
+   ],
+   "text": "{\"city\": \"广州\", \"date\": \"2026-07-15\", \"temperature_c\": 34, \"rain\": true}",
+   "object": {
+    "city": "广州",
+    "date": "2026-07-15",
+    "temperature_c": 34,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "成都 2026 年 11 月 20 日阴，气温 12 到 17 度。",
+   "expected": [
+    "成都",
+    "2026-11-20",
+    17,
+    false
+   ],
+   "text": "{\"city\": \"成都\", \"date\": \"2026-11-20\", \"temperature_c\": 17, \"rain\": false}",
+   "object": {
+    "city": "成都",
+    "date": "2026-11-20",
+    "temperature_c": 17,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "深圳明天最高 30 度，可能有阵雨。",
+   "expected": [
+    "深圳",
+    null,
+    30,
+    null
+   ],
+   "text": "{\"city\": \"深圳\", \"date\": null, \"temperature_c\": 30, \"rain\": true}",
+   "object": {
+    "city": "深圳",
+    "date": null,
+    "temperature_c": 30,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "杭州 2026 年 3 月 8 日，最高气温 15 度，全天小雨转中雨。",
+   "expected": [
+    "杭州",
+    "2026-03-08",
+    15,
+    true
+   ],
+   "text": "{\"city\": \"杭州\", \"date\": \"2026-03-08\", \"temperature_c\": 15, \"rain\": true}",
+   "object": {
+    "city": "杭州",
+    "date": "2026-03-08",
+    "temperature_c": 15,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "西安 2026 年 5 月 1 日，最高气温 26 度，天气晴朗，无降水。",
+   "expected": [
+    "西安",
+    "2026-05-01",
+    26,
+    false
+   ],
+   "text": "{\"city\": \"西安\", \"date\": \"2026-05-01\", \"temperature_c\": 26, \"rain\": false}",
+   "object": {
+    "city": "西安",
+    "date": "2026-05-01",
+    "temperature_c": 26,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "2026 年 8 月 9 日，重庆最高气温 39 度，夜间有雷阵雨。",
+   "expected": [
+    "重庆",
+    "2026-08-09",
+    39,
+    true
+   ],
+   "text": "{\"city\": \"重庆\", \"date\": \"2026-08-09\", \"temperature_c\": 39, \"rain\": true}",
+   "object": {
+    "city": "重庆",
+    "date": "2026-08-09",
+    "temperature_c": 39,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "南京 2026 年 4 月 5 日，最高气温 20 度，当天下了雨。",
+   "expected": [
+    "南京",
+    "2026-04-05",
+    20,
+    true
+   ],
+   "text": "{\n  \"city\": \"南京\",\n  \"date\": \"2026-04-05\",\n  \"temperature_c\": 20,\n  \"rain\": true\n}",
+   "object": {
+    "city": "南京",
+    "date": "2026-04-05",
+    "temperature_c": 20,
+    "rain": true
+   }
+  },
+  {
+   "sentence": "天津 2026 年 1 月 10 日最低气温零下 6 度，最高 2 度，晴。",
+   "expected": [
+    "天津",
+    "2026-01-10",
+    2,
+    false
+   ],
+   "text": "{\"city\": \"天津\", \"date\": \"2026-01-10\", \"temperature_c\": 2, \"rain\": false}",
+   "object": {
+    "city": "天津",
+    "date": "2026-01-10",
+    "temperature_c": 2,
+    "rain": false
+   }
+  },
+  {
+   "sentence": "武汉 2026 年 9 月 1 日，气温 32 度，无雨；次日有雨。",
+   "expected": [
+    "武汉",
+    "2026-09-01",
+    32,
+    false
+   ],
+   "text": "{\"city\": \"武汉\", \"date\": \"2026-09-01\", \"temperature_c\": 32, \"rain\": false}",
+   "object": {
+    "city": "武汉",
+    "date": "2026-09-01",
+    "temperature_c": 32,
+    "rain": false
+   }
+  }
+ ],
+ "position": {
+  "sentence": "杭州 2026 年 3 月 8 日，最高气温 15 度，全天小雨转中雨。",
+  "prefix": "```json\n{\n  \"city\": \"杭州\",\n  \"date\": \"2026-03-08\",\n  \"temperature_c\": 15,\n  \"rain\":",
+  "samples": 200,
+  "counts": [
+   [
+    " \"",
+    150
+   ],
+   [
+    " true",
+    50
+   ]
+  ],
+  "pieces_off": [
+   [
+    2717,
+    "```"
+   ],
+   [
+    3723,
+    "json"
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    236782,
+    "{"
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    138,
+    "  "
+   ],
+   [
+    236775,
+    "\""
+   ],
+   [
+    13319,
+    "city"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    105932,
+    "杭州"
+   ],
+   [
+    827,
+    "\","
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    138,
+    "  "
+   ],
+   [
+    236775,
+    "\""
+   ],
+   [
+    1896,
+    "date"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    236778,
+    "2"
+   ],
+   [
+    236771,
+    "0"
+   ],
+   [
+    236778,
+    "2"
+   ],
+   [
+    236825,
+    "6"
+   ],
+   [
+    236772,
+    "-"
+   ],
+   [
+    236771,
+    "0"
+   ],
+   [
+    236800,
+    "3"
+   ],
+   [
+    236772,
+    "-"
+   ],
+   [
+    236771,
+    "0"
+   ],
+   [
+    236828,
+    "8"
+   ],
+   [
+    827,
+    "\","
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    138,
+    "  "
+   ],
+   [
+    236775,
+    "\""
+   ],
+   [
+    27495,
+    "temperature"
+   ],
+   [
+    236779,
+    "_"
+   ],
+   [
+    236755,
+    "c"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    236743,
+    " "
+   ],
+   [
+    236770,
+    "1"
+   ],
+   [
+    236810,
+    "5"
+   ],
+   [
+    236764,
+    ","
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    138,
+    "  "
+   ],
+   [
+    236775,
+    "\""
+   ],
+   [
+    1256,
+    "rain"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    237026,
+    "是"
+   ],
+   [
+    236775,
+    "\""
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    236783,
+    "}"
+   ],
+   [
+    107,
+    "\n"
+   ],
+   [
+    2717,
+    "```"
+   ]
+  ],
+  "pieces_on": [
+   [
+    14937,
+    "{\""
+   ],
+   [
+    13319,
+    "city"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    105932,
+    "杭州"
+   ],
+   [
+    827,
+    "\","
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    1896,
+    "date"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    236778,
+    "2"
+   ],
+   [
+    236771,
+    "0"
+   ],
+   [
+    236778,
+    "2"
+   ],
+   [
+    236825,
+    "6"
+   ],
+   [
+    236772,
+    "-"
+   ],
+   [
+    236771,
+    "0"
+   ],
+   [
+    236800,
+    "3"
+   ],
+   [
+    236772,
+    "-"
+   ],
+   [
+    236771,
+    "0"
+   ],
+   [
+    236828,
+    "8"
+   ],
+   [
+    827,
+    "\","
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    27495,
+    "temperature"
+   ],
+   [
+    236779,
+    "_"
+   ],
+   [
+    236755,
+    "c"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    236743,
+    " "
+   ],
+   [
+    236770,
+    "1"
+   ],
+   [
+    236810,
+    "5"
+   ],
+   [
+    236764,
+    ","
+   ],
+   [
+    623,
+    " \""
+   ],
+   [
+    1256,
+    "rain"
+   ],
+   [
+    1083,
+    "\":"
+   ],
+   [
+    1847,
+    " true"
+   ],
+   [
+    236783,
+    "}"
+   ]
+  ]
+ },
+ "space": {
+  "json": [
+   {
+    "sentence": "New York 2026 年 9 月 28 日，最高气温 23 度，有小雨。",
+    "text": "{\"city\": \"New York\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}"
+   },
+   {
+    "sentence": "San Francisco 2026 年 10 月 3 日晴，最高 20 度。",
+    "text": "{\"city\": \"San Francisco\", \"date\": \"2026-10-03\", \"temperature_c\": 20, \"rain\": false}"
+   }
+  ],
+  "regex": {
+   "prompt": "Answer with exactly two words: what color is the sky on a clear day, and what color is grass?",
+   "pattern": "[a-z]+ [a-z]+",
+   "max_output_tokens": 80,
+   "text": "blue green",
+   "unconstrained": "Blue green"
+  },
+  "enum": {
+   "schema_city": {
+    "enum": [
+     "New York",
+     "San Francisco",
+     "北京"
+    ]
+   },
+   "sentence": "New York 2026 年 9 月 28 日，最高气温 23 度，有小雨。",
+   "text": "{\"city\": \"New York\", \"date\": \"2026-09-28\", \"temperature_c\": 23, \"rain\": true}",
+   "error": null,
+   "log": []
+  }
+ },
+ "pieces": {
+  "texts": [
+   {
+    "text": " \"",
+    "ids": [
+     623
+    ],
+    "entries": [
+     "▁\""
+    ]
+   },
+   {
+    "text": " true",
+    "ids": [
+     1847
+    ],
+    "entries": [
+     "▁true"
+    ]
+   },
+   {
+    "text": "true",
+    "ids": [
+     3397
+    ],
+    "entries": [
+     "true"
+    ]
+   },
+   {
+    "text": " false",
+    "ids": [
+     2416
+    ],
+    "entries": [
+     "▁false"
+    ]
+   },
+   {
+    "text": "false",
+    "ids": [
+     4530
+    ],
+    "entries": [
+     "false"
+    ]
+   },
+   {
+    "text": "\n",
+    "ids": [
+     107
+    ],
+    "entries": [
+     "\n"
+    ]
+   },
+   {
+    "text": " York",
+    "ids": [
+     3773
+    ],
+    "entries": [
+     "▁York"
+    ]
+   },
+   {
+    "text": " green",
+    "ids": [
+     3826
+    ],
+    "entries": [
+     "▁green"
+    ]
+   },
+   {
+    "text": "green",
+    "ids": [
+     10671
+    ],
+    "entries": [
+     "green"
+    ]
+   }
+  ],
+  "space_byte": [
+   [
+    270,
+    "<0x20>",
+    6
+   ]
+  ],
+  "entries": 262144,
+  "entries_with_ascii_space": 0,
+  "entries_starting_with_u2581": 137541,
+  "entries_starting_with_tab_cr_lf": 62
+ },
+ "finished_utc": "2026-12-05T17:11:09.548141+00:00"
+}

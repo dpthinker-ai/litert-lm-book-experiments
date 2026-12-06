@@ -1,0 +1,1308 @@
+{
+  "runner": {
+    "path": "experiments/android_ch13_multimodal.py",
+    "sha256": "e683bde7ada3242bb0b2415ab8b365e39d18e7580b911294b23fb645f372bcb5",
+    "helpers_sha256": "0ad812711fb701da197a58fd28755d94fc9445d01a58a5acc5890e205d70d0d2",
+    "iterations_sha256": "500903e02dadd8736185a1edd0c74df5c07b532c005fd57ecf1bb60399c3a3e2",
+    "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839",
+    "text_sha256": "eb2ea04d243a2564bd46153699cff54c7b007c32c3271791311474c4eb1e7b29"
+  },
+  "started_utc": "2026-12-05T20:06:01.001814+00:00",
+  "serial": "AWPQUT6116001779",
+  "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  model-e2b.litertlm\nc0af586fb432d47af1e8e08f6401705b58688eeeaea9d1ac4deb1d5036a3d370  /data/local/tmp/ch13/shapes.png\n5c3410efc13d1b111d823f405a22e24541d01183d33a759bee3c4778071d3c67  /data/local/tmp/ch13/speech.wav\n",
+  "fixtures_sha256": {
+    "shapes.png": "c0af586fb432d47af1e8e08f6401705b58688eeeaea9d1ac4deb1d5036a3d370",
+    "speech.wav": "5c3410efc13d1b111d823f405a22e24541d01183d33a759bee3c4778071d3c67"
+  },
+  "protocol": {
+    "rounds": 4,
+    "warmup_rounds": 1,
+    "num_iterations": 2,
+    "reported_iteration": 2,
+    "width": 4096,
+    "start_gate": "phone_gate.cool_down_strict",
+    "stop": "thermal status >= 4 after a run"
+  },
+  "cases": [
+    {
+      "name": "text",
+      "prompt": "Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence.",
+      "flags": []
+    },
+    {
+      "name": "image70",
+      "prompt": "Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]",
+      "flags": [
+        "--vision_backend=gpu",
+        "--visual_token_budget=70"
+      ]
+    },
+    {
+      "name": "image140",
+      "prompt": "Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]",
+      "flags": [
+        "--vision_backend=gpu",
+        "--visual_token_budget=140"
+      ]
+    },
+    {
+      "name": "image280",
+      "prompt": "Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]",
+      "flags": [
+        "--vision_backend=gpu",
+        "--visual_token_budget=280"
+      ]
+    },
+    {
+      "name": "audio",
+      "prompt": "Transcribe the audio. [audio:/data/local/tmp/ch13/speech.wav]",
+      "flags": [
+        "--audio_backend=cpu"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "case_index": 0,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-text",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence.'",
+      "wall_s": 6.344,
+      "before": {
+        "time_utc": "2026-12-05T20:07:34.540582+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 90.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:07:41.060094+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3623.94,
+          "ttft_s": 0.31,
+          "prefill_tps": 124.72,
+          "decode_tps": 24.3,
+          "prefill_count": 34,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3623.94,
+          "ttft_s": 0.29,
+          "prefill_tps": 127.57,
+          "decode_tps": 42.12,
+          "prefill_count": 34,
+          "decode_count": 23
+        }
+      ],
+      "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle.",
+      "text_sha256": "ae2643bd3a7eaae5fca7a6748495b5e7d9fadac4d010041d61dbc406fced072e",
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-image70",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=70 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 9.031,
+      "before": {
+        "time_utc": "2026-12-05T20:08:11.187059+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:08:20.396715+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3647.91,
+          "ttft_s": 0.25,
+          "prefill_tps": 491.93,
+          "decode_tps": 24.25,
+          "prefill_count": 101,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3647.91,
+          "ttft_s": 0.2,
+          "prefill_tps": 566.27,
+          "decode_tps": 43.44,
+          "prefill_count": 101,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-image140",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=140 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 9.994,
+      "before": {
+        "time_utc": "2026-12-05T20:08:50.510010+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:09:00.684915+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3648.28,
+          "ttft_s": 0.4,
+          "prefill_tps": 469.89,
+          "decode_tps": 24.01,
+          "prefill_count": 168,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3648.28,
+          "ttft_s": 0.38,
+          "prefill_tps": 471.57,
+          "decode_tps": 43.05,
+          "prefill_count": 168,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-image280",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=280 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 10.578,
+      "before": {
+        "time_utc": "2026-12-05T20:09:30.813611+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:09:41.589867+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3627.94,
+          "ttft_s": 0.59,
+          "prefill_tps": 554.91,
+          "decode_tps": 24.8,
+          "prefill_count": 304,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3627.94,
+          "ttft_s": 0.56,
+          "prefill_tps": 564.62,
+          "decode_tps": 42.71,
+          "prefill_count": 304,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-audio",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --audio_backend=cpu --input_prompt='Transcribe the audio. [audio:/data/local/tmp/ch13/speech.wav]'",
+      "wall_s": 8.109,
+      "before": {
+        "time_utc": "2026-12-05T20:10:11.702937+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:10:19.997810+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3651.04,
+          "ttft_s": 0.49,
+          "prefill_tps": 321.14,
+          "decode_tps": 24.91,
+          "prefill_count": 144,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3651.04,
+          "ttft_s": 0.47,
+          "prefill_tps": 323.0,
+          "decode_tps": 43.91,
+          "prefill_count": 144,
+          "decode_count": 23
+        }
+      ],
+      "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.",
+      "text_sha256": "978ac66d25e1a7dd89d8ef48207e3743eb129e5dff15cd63062511e3bdefbacb",
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-text",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence.'",
+      "wall_s": 6.286,
+      "before": {
+        "time_utc": "2026-12-05T20:10:50.119608+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:10:56.590816+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3629.6,
+          "ttft_s": 0.32,
+          "prefill_tps": 123.49,
+          "decode_tps": 25.2,
+          "prefill_count": 34,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3629.6,
+          "ttft_s": 0.29,
+          "prefill_tps": 128.37,
+          "decode_tps": 42.93,
+          "prefill_count": 34,
+          "decode_count": 23
+        }
+      ],
+      "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle.",
+      "text_sha256": "ae2643bd3a7eaae5fca7a6748495b5e7d9fadac4d010041d61dbc406fced072e",
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-image70",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=70 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 7.554,
+      "before": {
+        "time_utc": "2026-12-05T20:11:26.717231+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:11:34.430666+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3627.8,
+          "ttft_s": 0.22,
+          "prefill_tps": 550.35,
+          "decode_tps": 25.55,
+          "prefill_count": 101,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3627.8,
+          "ttft_s": 0.2,
+          "prefill_tps": 567.55,
+          "decode_tps": 43.27,
+          "prefill_count": 101,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-image140",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=140 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 8.564,
+      "before": {
+        "time_utc": "2026-12-05T20:12:04.558582+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:12:13.297120+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3628.14,
+          "ttft_s": 0.4,
+          "prefill_tps": 468.32,
+          "decode_tps": 24.82,
+          "prefill_count": 168,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3628.14,
+          "ttft_s": 0.38,
+          "prefill_tps": 469.66,
+          "decode_tps": 42.82,
+          "prefill_count": 168,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-image280",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=280 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 10.272,
+      "before": {
+        "time_utc": "2026-12-05T20:12:43.413483+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:12:53.863985+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3672.99,
+          "ttft_s": 0.59,
+          "prefill_tps": 552.7,
+          "decode_tps": 23.51,
+          "prefill_count": 304,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3672.99,
+          "ttft_s": 0.56,
+          "prefill_tps": 562.34,
+          "decode_tps": 42.72,
+          "prefill_count": 304,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-audio",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --audio_backend=cpu --input_prompt='Transcribe the audio. [audio:/data/local/tmp/ch13/speech.wav]'",
+      "wall_s": 7.312,
+      "before": {
+        "time_utc": "2026-12-05T20:13:23.991647+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:13:31.470095+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3603.92,
+          "ttft_s": 0.49,
+          "prefill_tps": 319.97,
+          "decode_tps": 25.12,
+          "prefill_count": 144,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3603.92,
+          "ttft_s": 0.47,
+          "prefill_tps": 325.29,
+          "decode_tps": 43.92,
+          "prefill_count": 144,
+          "decode_count": 23
+        }
+      ],
+      "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.",
+      "text_sha256": "978ac66d25e1a7dd89d8ef48207e3743eb129e5dff15cd63062511e3bdefbacb",
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-text",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence.'",
+      "wall_s": 6.211,
+      "before": {
+        "time_utc": "2026-12-05T20:14:01.564632+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:14:07.963524+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3602.67,
+          "ttft_s": 0.31,
+          "prefill_tps": 125.29,
+          "decode_tps": 25.54,
+          "prefill_count": 34,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3602.67,
+          "ttft_s": 0.29,
+          "prefill_tps": 127.78,
+          "decode_tps": 43.25,
+          "prefill_count": 34,
+          "decode_count": 23
+        }
+      ],
+      "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle.",
+      "text_sha256": "ae2643bd3a7eaae5fca7a6748495b5e7d9fadac4d010041d61dbc406fced072e",
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-image70",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=70 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 7.551,
+      "before": {
+        "time_utc": "2026-12-05T20:14:38.082851+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 32.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:14:45.816961+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3620.65,
+          "ttft_s": 0.22,
+          "prefill_tps": 554.69,
+          "decode_tps": 25.26,
+          "prefill_count": 101,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3620.65,
+          "ttft_s": 0.2,
+          "prefill_tps": 575.89,
+          "decode_tps": 42.87,
+          "prefill_count": 101,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-image140",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=140 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 8.594,
+      "before": {
+        "time_utc": "2026-12-05T20:15:15.930749+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:15:24.721601+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3630.46,
+          "ttft_s": 0.4,
+          "prefill_tps": 467.16,
+          "decode_tps": 24.65,
+          "prefill_count": 168,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3630.46,
+          "ttft_s": 0.38,
+          "prefill_tps": 472.4,
+          "decode_tps": 42.69,
+          "prefill_count": 168,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-image280",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=280 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 10.265,
+      "before": {
+        "time_utc": "2026-12-05T20:15:54.843006+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:16:05.290260+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3673.93,
+          "ttft_s": 0.59,
+          "prefill_tps": 558.32,
+          "decode_tps": 23.71,
+          "prefill_count": 304,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3673.93,
+          "ttft_s": 0.57,
+          "prefill_tps": 557.1,
+          "decode_tps": 42.71,
+          "prefill_count": 304,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-audio",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --audio_backend=cpu --input_prompt='Transcribe the audio. [audio:/data/local/tmp/ch13/speech.wav]'",
+      "wall_s": 7.348,
+      "before": {
+        "time_utc": "2026-12-05T20:16:35.403599+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:16:42.945677+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3629.43,
+          "ttft_s": 0.49,
+          "prefill_tps": 317.67,
+          "decode_tps": 24.2,
+          "prefill_count": 144,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3629.43,
+          "ttft_s": 0.47,
+          "prefill_tps": 321.72,
+          "decode_tps": 43.62,
+          "prefill_count": 144,
+          "decode_count": 23
+        }
+      ],
+      "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.",
+      "text_sha256": "978ac66d25e1a7dd89d8ef48207e3743eb129e5dff15cd63062511e3bdefbacb",
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-text",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence.'",
+      "wall_s": 6.234,
+      "before": {
+        "time_utc": "2026-12-05T20:17:13.059258+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:17:19.482696+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3606.8,
+          "ttft_s": 0.31,
+          "prefill_tps": 124.07,
+          "decode_tps": 25.76,
+          "prefill_count": 34,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3606.8,
+          "ttft_s": 0.29,
+          "prefill_tps": 126.29,
+          "decode_tps": 43.16,
+          "prefill_count": 34,
+          "decode_count": 23
+        }
+      ],
+      "text": "The three colored shapes from left to right are a red circle, a blue square, and a green triangle.",
+      "text_sha256": "ae2643bd3a7eaae5fca7a6748495b5e7d9fadac4d010041d61dbc406fced072e",
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-image70",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=70 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 7.578,
+      "before": {
+        "time_utc": "2026-12-05T20:17:49.595860+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.1,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:17:57.349933+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3639.72,
+          "ttft_s": 0.22,
+          "prefill_tps": 560.62,
+          "decode_tps": 25.09,
+          "prefill_count": 101,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3639.72,
+          "ttft_s": 0.2,
+          "prefill_tps": 566.88,
+          "decode_tps": 43.91,
+          "prefill_count": 101,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-image140",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=140 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 8.646,
+      "before": {
+        "time_utc": "2026-12-05T20:18:27.495517+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:18:36.323612+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3661.53,
+          "ttft_s": 0.4,
+          "prefill_tps": 466.05,
+          "decode_tps": 23.74,
+          "prefill_count": 168,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3661.53,
+          "ttft_s": 0.38,
+          "prefill_tps": 475.57,
+          "decode_tps": 42.94,
+          "prefill_count": 168,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-image280",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --vision_backend=gpu --visual_token_budget=280 --input_prompt='Name the three colored shapes from left to right. For each shape give its color and shape. Answer in one short sentence. [image:/data/local/tmp/ch13/shapes.png]'",
+      "wall_s": 10.217,
+      "before": {
+        "time_utc": "2026-12-05T20:19:06.436743+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:19:16.844267+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3648.17,
+          "ttft_s": 0.58,
+          "prefill_tps": 558.41,
+          "decode_tps": 24.68,
+          "prefill_count": 304,
+          "decode_count": 22
+        },
+        {
+          "init_ms": 3648.17,
+          "ttft_s": 0.57,
+          "prefill_tps": 559.29,
+          "decode_tps": 43.13,
+          "prefill_count": 304,
+          "decode_count": 22
+        }
+      ],
+      "text": "From left to right, the shapes are a red square, a blue circle, and a green triangle.",
+      "text_sha256": "22c194e462e8a2bbb9e6679f0bf09622d10a96dff4509a55af99133b0617c20f",
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-audio",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=0 --benchmark_decode_tokens=0 --max_num_tokens=4096 --max_num_images=1 --enable_speculative_decoding=false --audio_backend=cpu --input_prompt='Transcribe the audio. [audio:/data/local/tmp/ch13/speech.wav]'",
+      "wall_s": 7.39,
+      "before": {
+        "time_utc": "2026-12-05T20:19:46.967540+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-05T20:19:54.548455+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "2",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 3650.43,
+          "ttft_s": 0.49,
+          "prefill_tps": 319.61,
+          "decode_tps": 24.25,
+          "prefill_count": 144,
+          "decode_count": 23
+        },
+        {
+          "init_ms": 3650.43,
+          "ttft_s": 0.46,
+          "prefill_tps": 326.71,
+          "decode_tps": 43.86,
+          "prefill_count": 144,
+          "decode_count": 23
+        }
+      ],
+      "text": "The quick brown fox jumps over the lazy dog. Please call me at 9:30 tomorrow morning.",
+      "text_sha256": "978ac66d25e1a7dd89d8ef48207e3743eb129e5dff15cd63062511e3bdefbacb",
+      "errors": []
+    }
+  ],
+  "stopped": null,
+  "finished_utc": "2026-12-05T20:19:54.550951+00:00"
+}

@@ -1,0 +1,8 @@
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:110: Cache header magic value is incorrect. Expected 0x004b4341504e4e58, got 0x000000002efe0080.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:556: Cache needs to be built again.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:110: Cache header magic value is incorrect. Expected 0x004b4341504e4e58, got 0x0000000005737e00.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:556: Cache needs to be built again.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:110: Cache header magic value is incorrect. Expected 0x004b4341504e4e58, got 0x0000000000901880.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:556: Cache needs to be built again.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:110: Cache header magic value is incorrect. Expected 0x004b4341504e4e58, got 0x0000000000481880.
+ERROR: third_party/tensorflow/lite/delegates/xnnpack/weight_cache.cc:556: Cache needs to be built again.

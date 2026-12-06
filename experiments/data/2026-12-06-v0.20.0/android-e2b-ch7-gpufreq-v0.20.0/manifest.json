@@ -1,0 +1,2928 @@
+{
+  "runner": {
+    "path": "experiments/android_ch7_gpufreq.py",
+    "sha256": "75099a1bfeef74190eb6c72561381369b659b496ff63d646b2d224e3c0f4e3ca",
+    "helpers_sha256": "0ad812711fb701da197a58fd28755d94fc9445d01a58a5acc5890e205d70d0d2",
+    "iterations_sha256": "500903e02dadd8736185a1edd0c74df5c07b532c005fd57ecf1bb60399c3a3e2",
+    "gate_sha256": "2189b3c23c863a743ed498b968a3c7eaee5391402216f5ee2122b86ed6d34839",
+    "pftrace_sha256": "25181e70400a902ad1ce4d4619417b74dc33c7a110544e745d303e62320248c9"
+  },
+  "started_utc": "2026-12-06T03:38:45.836170+00:00",
+  "serial": "AWPQUT6116001779",
+  "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  model-e2b.litertlm\n",
+  "perfetto": "Perfetto v54.0 (N/A)",
+  "trace_config": "buffers: { size_kb: 32768 fill_policy: RING_BUFFER }\ndata_sources: {\n  config {\n    name: \"linux.ftrace\"\n    ftrace_config {\n      ftrace_events: \"power/gpu_frequency\"\n      ftrace_events: \"thermal/thermal_temperature\"\n      ftrace_events: \"thermal/cdev_update\"\n    }\n  }\n}\nduration_ms: 900000\n",
+  "protocol": {
+    "rounds": 4,
+    "warmup_rounds": 1,
+    "width": 32000,
+    "decode": 128,
+    "start_gate": "phone_gate.cool_down_strict: thermal status 0, battery <= 33 C, CPU caps 2400/1958.4 MHz, rest >= 30 s",
+    "stop": "thermal status >= 4 after a run",
+    "prompt": "Write a short story about the ocean."
+  },
+  "cases": [
+    {
+      "group": "context",
+      "prefill": 1024,
+      "iterations": 2
+    },
+    {
+      "group": "context",
+      "prefill": 8192,
+      "iterations": 2
+    },
+    {
+      "group": "context",
+      "prefill": 16384,
+      "iterations": 2
+    },
+    {
+      "group": "context",
+      "prefill": 30000,
+      "iterations": 2
+    },
+    {
+      "group": "sustained",
+      "prefill": 8192,
+      "iterations": 6
+    }
+  ],
+  "runs": [
+    {
+      "case_index": 0,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-context-gpu-w32000-p1024-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 29.413,
+      "before": {
+        "time_utc": "2026-12-06T03:39:18.960240+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T03:39:50.174473+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 14304.2,
+          "ttft_s": 2.35,
+          "prefill_tps": 441.54,
+          "decode_tps": 30.39,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 14304.2,
+          "ttft_s": 2.22,
+          "prefill_tps": 467.32,
+          "decode_tps": 33.58,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 2.35,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.3
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.2
+            },
+            "decode_max_temp_c": {
+              "shell_front": 32.113,
+              "shell_frame": 31.714,
+              "shell_back": 31.739
+            }
+          },
+          {
+            "busy_before_decode_s": 9.61,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 3.8
+            },
+            "decode_max_temp_c": {}
+          }
+        ],
+        "gpu_freq_events": 6,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-context-gpu-w32000-p8192-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 51.011,
+      "before": {
+        "time_utc": "2026-12-06T03:40:20.321386+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 30.2,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T03:41:13.622306+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5135.43,
+          "ttft_s": 17.2,
+          "prefill_tps": 477.37,
+          "decode_tps": 27.96,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5135.43,
+          "ttft_s": 17.23,
+          "prefill_tps": 476.48,
+          "decode_tps": 30.47,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.2,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 33.119,
+              "shell_frame": 31.929,
+              "shell_back": 32.49
+            }
+          },
+          {
+            "busy_before_decode_s": 39.84,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.2
+            },
+            "decode_max_temp_c": {
+              "shell_front": 34.275,
+              "shell_frame": 33.118,
+              "shell_back": 33.621
+            }
+          }
+        ],
+        "gpu_freq_events": 4,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-context-gpu-w32000-p16384-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=16384 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 110.858,
+      "before": {
+        "time_utc": "2026-12-06T03:42:59.572089+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 106.0,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T03:44:52.764351+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5028.81,
+          "ttft_s": 39.24,
+          "prefill_tps": 417.96,
+          "decode_tps": 25.41,
+          "prefill_count": 16384,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5028.81,
+          "ttft_s": 52.87,
+          "prefill_tps": 310.18,
+          "decode_tps": 19.97,
+          "prefill_count": 16384,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 39.24,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 39.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 5.0
+            },
+            "decode_max_temp_c": {
+              "shell_front": 34.918,
+              "shell_frame": 33.511,
+              "shell_back": 34.157
+            }
+          },
+          {
+            "busy_before_decode_s": 97.97,
+            "prefill_freq": {
+              "mean_mhz": 789.6,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 52.9
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.4
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.561,
+              "shell_frame": 35.786,
+              "shell_back": 36.054
+            }
+          }
+        ],
+        "gpu_freq_events": 6,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-context-gpu-w32000-p30000-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=30000 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 263.22,
+      "before": {
+        "time_utc": "2026-12-06T03:47:24.231834+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 151.5,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T03:51:50.117825+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 38.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 5006.56,
+          "ttft_s": 109.09,
+          "prefill_tps": 275.14,
+          "decode_tps": 17.92,
+          "prefill_count": 30000,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5006.56,
+          "ttft_s": 132.33,
+          "prefill_tps": 226.79,
+          "decode_tps": 19.79,
+          "prefill_count": 30000,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 109.09,
+            "prefill_freq": {
+              "mean_mhz": 896.8,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 109.1
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 7.1
+            },
+            "decode_max_temp_c": {
+              "shell_front": 37.144,
+              "shell_frame": 36.331,
+              "shell_back": 36.82
+            }
+          },
+          {
+            "busy_before_decode_s": 249.56,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 132.3
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.5
+            },
+            "decode_max_temp_c": {
+              "shell_front": 37.614,
+              "shell_frame": 36.869,
+              "shell_back": 37.361
+            }
+          }
+        ],
+        "gpu_freq_events": 66,
+        "other_events": [
+          [
+            1796528893.504,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.505,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.506,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.51,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.511,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.513,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.514,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.521,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.528,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.767,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.77,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.77,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.774,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528893.777,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.539,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.542,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.543,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.546,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.549,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.554,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.555,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.558,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528895.561,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.689,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.694,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.695,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.698,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.698,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.702,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.702,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.706,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.706,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.726,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.726,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.73,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.733,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.975,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.994,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528896.997,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.184,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.186,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.187,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.19,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.19,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.194,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.194,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.198,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796528897.201,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ]
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 0,
+      "warmup": true,
+      "name": "r0-sustained-gpu-w32000-p8192-i6",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=6 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 170.1,
+      "before": {
+        "time_utc": "2026-12-06T03:57:08.400647+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 318.3,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T04:00:01.103371+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 5280.03,
+          "ttft_s": 17.18,
+          "prefill_tps": 477.9,
+          "decode_tps": 28.29,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5280.03,
+          "ttft_s": 17.14,
+          "prefill_tps": 478.92,
+          "decode_tps": 30.11,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5280.03,
+          "ttft_s": 23.32,
+          "prefill_tps": 351.96,
+          "decode_tps": 22.98,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5280.03,
+          "ttft_s": 23.42,
+          "prefill_tps": 350.39,
+          "decode_tps": 23.0,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5280.03,
+          "ttft_s": 23.46,
+          "prefill_tps": 349.81,
+          "decode_tps": 23.01,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5280.03,
+          "ttft_s": 23.38,
+          "prefill_tps": 351.04,
+          "decode_tps": 22.95,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.18,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.5
+            },
+            "decode_max_temp_c": {
+              "shell_front": 33.569,
+              "shell_frame": 32.264,
+              "shell_back": 32.93
+            }
+          },
+          {
+            "busy_before_decode_s": 39.69,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.1
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.3
+            },
+            "decode_max_temp_c": {
+              "shell_front": 35.081,
+              "shell_frame": 33.759,
+              "shell_back": 34.383
+            }
+          },
+          {
+            "busy_before_decode_s": 68.1,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.3
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.65,
+              "shell_frame": 35.773,
+              "shell_back": 35.911
+            }
+          },
+          {
+            "busy_before_decode_s": 97.95,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.4
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.643,
+              "shell_frame": 35.844,
+              "shell_back": 36.122
+            }
+          },
+          {
+            "busy_before_decode_s": 127.83,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.5
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.676,
+              "shell_frame": 35.959,
+              "shell_back": 36.215
+            }
+          },
+          {
+            "busy_before_decode_s": 157.61,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.4
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.879,
+              "shell_frame": 36.183,
+              "shell_back": 36.448
+            }
+          }
+        ],
+        "gpu_freq_events": 9,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-context-gpu-w32000-p1024-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 19.487,
+      "before": {
+        "time_utc": "2026-12-06T06:14:22.485150+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 181.9
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:14:43.547986+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5011.79,
+          "ttft_s": 2.26,
+          "prefill_tps": 459.09,
+          "decode_tps": 30.87,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5011.79,
+          "ttft_s": 2.2,
+          "prefill_tps": 471.6,
+          "decode_tps": 34.14,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 2.26,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.3
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.1
+            },
+            "decode_max_temp_c": {
+              "shell_back": 32.093,
+              "shell_frame": 31.785,
+              "shell_front": 32.254
+            }
+          },
+          {
+            "busy_before_decode_s": 9.37,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 3.7
+            },
+            "decode_max_temp_c": {}
+          }
+        ],
+        "gpu_freq_events": 4,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-context-gpu-w32000-p8192-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 51.704,
+      "before": {
+        "time_utc": "2026-12-06T04:37:48.928123+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 31.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 439.5,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T04:38:42.920165+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 34.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 6305.93,
+          "ttft_s": 17.34,
+          "prefill_tps": 473.26,
+          "decode_tps": 28.23,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 6305.93,
+          "ttft_s": 17.19,
+          "prefill_tps": 477.47,
+          "decode_tps": 32.14,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.34,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.3
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.5
+            },
+            "decode_max_temp_c": {
+              "shell_front": 33.234,
+              "shell_frame": 31.991,
+              "shell_back": 32.312
+            }
+          },
+          {
+            "busy_before_decode_s": 39.79,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.0
+            },
+            "decode_max_temp_c": {
+              "shell_front": 34.287,
+              "shell_frame": 32.985,
+              "shell_back": 33.523
+            }
+          }
+        ],
+        "gpu_freq_events": 4,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-context-gpu-w32000-p16384-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=16384 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 110.338,
+      "before": {
+        "time_utc": "2026-12-06T04:40:13.680667+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 90.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T04:42:06.370350+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5459.85,
+          "ttft_s": 38.98,
+          "prefill_tps": 420.72,
+          "decode_tps": 25.38,
+          "prefill_count": 16384,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5459.85,
+          "ttft_s": 52.21,
+          "prefill_tps": 314.11,
+          "decode_tps": 20.96,
+          "prefill_count": 16384,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 38.98,
+            "prefill_freq": {
+              "mean_mhz": 1099.5,
+              "min_mhz": 1050.0,
+              "max_mhz": 1100.0,
+              "covered_s": 39.0
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 5.0
+            },
+            "decode_max_temp_c": {
+              "shell_front": 34.903,
+              "shell_frame": 33.504,
+              "shell_back": 34.243
+            }
+          },
+          {
+            "busy_before_decode_s": 97.0,
+            "prefill_freq": {
+              "mean_mhz": 761.7,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 52.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.1
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.675,
+              "shell_frame": 35.778,
+              "shell_back": 36.077
+            }
+          }
+        ],
+        "gpu_freq_events": 6,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-context-gpu-w32000-p30000-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=30000 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 265.237,
+      "before": {
+        "time_utc": "2026-12-06T04:44:53.012324+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 166.7,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T04:49:20.893039+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 38.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 5139.63,
+          "ttft_s": 111.17,
+          "prefill_tps": 270.0,
+          "decode_tps": 17.81,
+          "prefill_count": 30000,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5139.63,
+          "ttft_s": 132.28,
+          "prefill_tps": 226.87,
+          "decode_tps": 19.82,
+          "prefill_count": 30000,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 111.17,
+            "prefill_freq": {
+              "mean_mhz": 882.4,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 111.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 7.2
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.875,
+              "shell_frame": 36.02,
+              "shell_back": 36.49
+            }
+          },
+          {
+            "busy_before_decode_s": 251.61,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 132.3
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.5
+            },
+            "decode_max_temp_c": {
+              "shell_front": 37.564,
+              "shell_frame": 36.759,
+              "shell_back": 37.241
+            }
+          }
+        ],
+        "gpu_freq_events": 31,
+        "other_events": [
+          [
+            1796532342.159,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796532342.166,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796532342.166,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ]
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 1,
+      "warmup": false,
+      "name": "r1-sustained-gpu-w32000-p8192-i6",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=6 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 167.827,
+      "before": {
+        "time_utc": "2026-12-06T04:54:39.365274+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 318.5,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T04:57:29.847313+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5118.89,
+          "ttft_s": 17.17,
+          "prefill_tps": 478.08,
+          "decode_tps": 27.82,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5118.89,
+          "ttft_s": 17.07,
+          "prefill_tps": 480.93,
+          "decode_tps": 30.51,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5118.89,
+          "ttft_s": 21.74,
+          "prefill_tps": 377.66,
+          "decode_tps": 21.5,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5118.89,
+          "ttft_s": 23.12,
+          "prefill_tps": 355.03,
+          "decode_tps": 23.6,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5118.89,
+          "ttft_s": 23.2,
+          "prefill_tps": 353.74,
+          "decode_tps": 23.0,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5118.89,
+          "ttft_s": 23.44,
+          "prefill_tps": 350.13,
+          "decode_tps": 23.0,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.17,
+            "prefill_freq": {
+              "mean_mhz": 1098.6,
+              "min_mhz": 1050.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 33.301,
+              "shell_frame": 32.022,
+              "shell_back": 32.756
+            }
+          },
+          {
+            "busy_before_decode_s": 39.63,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.1
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.2
+            },
+            "decode_max_temp_c": {
+              "shell_front": 34.784,
+              "shell_frame": 33.463,
+              "shell_back": 34.167
+            }
+          },
+          {
+            "busy_before_decode_s": 66.44,
+            "prefill_freq": {
+              "mean_mhz": 806.1,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 21.7
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.0
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.686,
+              "shell_frame": 35.712,
+              "shell_back": 35.935
+            }
+          },
+          {
+            "busy_before_decode_s": 96.38,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.1
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.4
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.808,
+              "shell_frame": 35.903,
+              "shell_back": 36.19
+            }
+          },
+          {
+            "busy_before_decode_s": 125.8,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.701,
+              "shell_frame": 35.956,
+              "shell_back": 36.212
+            }
+          },
+          {
+            "busy_before_decode_s": 155.69,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.4
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.877,
+              "shell_frame": 36.151,
+              "shell_back": 36.392
+            }
+          }
+        ],
+        "gpu_freq_events": 10,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-context-gpu-w32000-p1024-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 19.42,
+      "before": {
+        "time_utc": "2026-12-06T06:15:54.123567+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 70.6
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:16:15.100574+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4985.21,
+          "ttft_s": 2.26,
+          "prefill_tps": 459.92,
+          "decode_tps": 30.84,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4985.21,
+          "ttft_s": 2.19,
+          "prefill_tps": 473.26,
+          "decode_tps": 34.03,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 2.26,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.3
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.2
+            },
+            "decode_max_temp_c": {}
+          },
+          {
+            "busy_before_decode_s": 9.36,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 3.8
+            },
+            "decode_max_temp_c": {
+              "shell_back": 31.929,
+              "shell_frame": 31.496,
+              "shell_front": 32.328
+            }
+          }
+        ],
+        "gpu_freq_events": 4,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-context-gpu-w32000-p8192-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 49.973,
+      "before": {
+        "time_utc": "2026-12-06T06:16:45.225301+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 30.1
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:17:36.836078+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 34.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4881.9,
+          "ttft_s": 17.13,
+          "prefill_tps": 479.29,
+          "decode_tps": 28.4,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4881.9,
+          "ttft_s": 17.11,
+          "prefill_tps": 479.55,
+          "decode_tps": 30.9,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.13,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.1
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 32.876,
+              "shell_frame": 32.177,
+              "shell_front": 33.531
+            }
+          },
+          {
+            "busy_before_decode_s": 39.58,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.1
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.1
+            },
+            "decode_max_temp_c": {
+              "shell_back": 34.048,
+              "shell_frame": 33.411,
+              "shell_front": 34.71
+            }
+          }
+        ],
+        "gpu_freq_events": 4,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-context-gpu-w32000-p16384-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=16384 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 113.616,
+      "before": {
+        "time_utc": "2026-12-06T06:03:44.196910+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "cpu_caps": {
+          "policy0_max": 2400000,
+          "policy6_max": 1958400
+        },
+        "waited_s": 287.8,
+        "gate_met": true,
+        "screen": "Dozing",
+        "gate": {
+          "cool_c": 33.0,
+          "cpu_caps": {
+            "policy0_max": 2400000,
+            "policy6_max": 1958400
+          },
+          "thermal_status": "0"
+        }
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:05:40.295789+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 5592.91,
+          "ttft_s": 39.31,
+          "prefill_tps": 417.26,
+          "decode_tps": 20.83,
+          "prefill_count": 16384,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5592.91,
+          "ttft_s": 53.46,
+          "prefill_tps": 306.72,
+          "decode_tps": 20.89,
+          "prefill_count": 16384,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 39.31,
+            "prefill_freq": {
+              "mean_mhz": 1095.0,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 39.3
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.1
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.434,
+              "shell_frame": 34.931,
+              "shell_back": 35.503
+            }
+          },
+          {
+            "busy_before_decode_s": 99.7,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 53.5
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.1
+            },
+            "decode_max_temp_c": {
+              "shell_front": 36.877,
+              "shell_frame": 36.014,
+              "shell_back": 36.403
+            }
+          }
+        ],
+        "gpu_freq_events": 6,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-context-gpu-w32000-p30000-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=30000 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 261.115,
+      "before": {
+        "time_utc": "2026-12-06T06:19:27.871131+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 111.0
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:23:51.536976+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 38.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 4866.53,
+          "ttft_s": 110.09,
+          "prefill_tps": 272.64,
+          "decode_tps": 17.96,
+          "prefill_count": 30000,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4866.53,
+          "ttft_s": 129.59,
+          "prefill_tps": 231.59,
+          "decode_tps": 19.85,
+          "prefill_count": 30000,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 110.09,
+            "prefill_freq": {
+              "mean_mhz": 887.8,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 110.1
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 7.1
+            },
+            "decode_max_temp_c": {
+              "shell_back": 36.415,
+              "shell_frame": 35.956,
+              "shell_front": 36.8
+            }
+          },
+          {
+            "busy_before_decode_s": 247.79,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 129.6
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.4
+            },
+            "decode_max_temp_c": {
+              "shell_back": 37.007,
+              "shell_frame": 36.482,
+              "shell_front": 37.202
+            }
+          }
+        ],
+        "gpu_freq_events": 28,
+        "other_events": [
+          [
+            1796538016.807,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796538016.809,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796538016.811,
+            342,
+            {
+              "1": 1,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796538016.818,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ],
+          [
+            1796538016.821,
+            342,
+            {
+              "1": 0,
+              "2": "kgsl"
+            }
+          ]
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 2,
+      "warmup": false,
+      "name": "r2-sustained-gpu-w32000-p8192-i6",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=6 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 169.239,
+      "before": {
+        "time_utc": "2026-12-06T06:28:14.391304+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 262.8
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:31:06.148784+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4936.88,
+          "ttft_s": 17.15,
+          "prefill_tps": 478.81,
+          "decode_tps": 27.78,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4936.88,
+          "ttft_s": 17.13,
+          "prefill_tps": 479.16,
+          "decode_tps": 31.56,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4936.88,
+          "ttft_s": 23.43,
+          "prefill_tps": 350.34,
+          "decode_tps": 21.47,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4936.88,
+          "ttft_s": 23.17,
+          "prefill_tps": 354.15,
+          "decode_tps": 23.56,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4936.88,
+          "ttft_s": 23.25,
+          "prefill_tps": 353.04,
+          "decode_tps": 23.04,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4936.88,
+          "ttft_s": 23.4,
+          "prefill_tps": 350.69,
+          "decode_tps": 23.0,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.15,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.6
+            },
+            "decode_max_temp_c": {
+              "shell_back": 32.565,
+              "shell_frame": 31.87,
+              "shell_front": 33.043
+            }
+          },
+          {
+            "busy_before_decode_s": 39.75,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.1
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.1
+            },
+            "decode_max_temp_c": {}
+          },
+          {
+            "busy_before_decode_s": 68.05,
+            "prefill_freq": {
+              "mean_mhz": 736.3,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 23.4
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.0
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.565,
+              "shell_frame": 35.378,
+              "shell_front": 36.271
+            }
+          },
+          {
+            "busy_before_decode_s": 97.95,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.4
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.794,
+              "shell_frame": 35.5,
+              "shell_front": 36.33
+            }
+          },
+          {
+            "busy_before_decode_s": 127.46,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.864,
+              "shell_frame": 35.618,
+              "shell_front": 36.347
+            }
+          },
+          {
+            "busy_before_decode_s": 157.25,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.4
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.6
+            },
+            "decode_max_temp_c": {
+              "shell_back": 36.008,
+              "shell_frame": 35.762,
+              "shell_front": 36.465
+            }
+          }
+        ],
+        "gpu_freq_events": 9,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 0,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-context-gpu-w32000-p1024-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 19.473,
+      "before": {
+        "time_utc": "2026-12-06T06:34:28.336716+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 202.1
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:34:49.407837+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 4943.27,
+          "ttft_s": 2.25,
+          "prefill_tps": 462.05,
+          "decode_tps": 30.95,
+          "prefill_count": 1024,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4943.27,
+          "ttft_s": 2.2,
+          "prefill_tps": 471.23,
+          "decode_tps": 34.07,
+          "prefill_count": 1024,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 2.25,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.1
+            },
+            "decode_max_temp_c": {
+              "shell_back": 31.939,
+              "shell_frame": 31.549,
+              "shell_front": 32.108
+            }
+          },
+          {
+            "busy_before_decode_s": 9.28,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 2.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 3.8
+            },
+            "decode_max_temp_c": {
+              "shell_back": 32.027,
+              "shell_frame": 31.583,
+              "shell_front": 32.277
+            }
+          }
+        ],
+        "gpu_freq_events": 4,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 1,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-context-gpu-w32000-p8192-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 55.653,
+      "before": {
+        "time_utc": "2026-12-06T06:35:19.494850+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 30.1
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:36:17.354630+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 34.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 5151.29,
+          "ttft_s": 17.35,
+          "prefill_tps": 473.07,
+          "decode_tps": 29.04,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5151.29,
+          "ttft_s": 21.13,
+          "prefill_tps": 388.56,
+          "decode_tps": 23.63,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.35,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.3
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.4
+            },
+            "decode_max_temp_c": {
+              "shell_back": 33.487,
+              "shell_frame": 33.252,
+              "shell_front": 34.49
+            }
+          },
+          {
+            "busy_before_decode_s": 43.71,
+            "prefill_freq": {
+              "mean_mhz": 855.7,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 21.1
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.4
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.636,
+              "shell_frame": 36.052,
+              "shell_front": 36.915
+            }
+          }
+        ],
+        "gpu_freq_events": 5,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 2,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-context-gpu-w32000-p16384-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=16384 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 112.097,
+      "before": {
+        "time_utc": "2026-12-06T06:38:58.959221+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 161.6
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:40:53.419382+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 5204.82,
+          "ttft_s": 39.33,
+          "prefill_tps": 416.95,
+          "decode_tps": 25.23,
+          "prefill_count": 16384,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5204.82,
+          "ttft_s": 53.71,
+          "prefill_tps": 305.3,
+          "decode_tps": 20.9,
+          "prefill_count": 16384,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 39.33,
+            "prefill_freq": {
+              "mean_mhz": 1099.3,
+              "min_mhz": 1050.0,
+              "max_mhz": 1100.0,
+              "covered_s": 39.3
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 5.1
+            },
+            "decode_max_temp_c": {
+              "shell_back": 34.704,
+              "shell_frame": 33.871,
+              "shell_front": 35.235
+            }
+          },
+          {
+            "busy_before_decode_s": 99.01,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 53.7
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.1
+            },
+            "decode_max_temp_c": {
+              "shell_back": 36.401,
+              "shell_frame": 36.044,
+              "shell_front": 36.93
+            }
+          }
+        ],
+        "gpu_freq_events": 7,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 3,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-context-gpu-w32000-p30000-i2",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=2 --benchmark_prefill_tokens=30000 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 261.83,
+      "before": {
+        "time_utc": "2026-12-06T06:44:05.475854+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 192.0
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:48:29.794086+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 38.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "1"
+      },
+      "iterations": [
+        {
+          "init_ms": 4888.61,
+          "ttft_s": 112.24,
+          "prefill_tps": 267.41,
+          "decode_tps": 18.72,
+          "prefill_count": 30000,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 4888.61,
+          "ttft_s": 128.83,
+          "prefill_tps": 232.95,
+          "decode_tps": 19.71,
+          "prefill_count": 30000,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 112.24,
+            "prefill_freq": {
+              "mean_mhz": 877.3,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 112.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.8
+            },
+            "decode_max_temp_c": {
+              "shell_back": 36.247,
+              "shell_frame": 35.777,
+              "shell_front": 36.625
+            }
+          },
+          {
+            "busy_before_decode_s": 248.67,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 128.8
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 6.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 36.982,
+              "shell_frame": 36.498,
+              "shell_front": 37.191
+            }
+          }
+        ],
+        "gpu_freq_events": 24,
+        "other_events": []
+      },
+      "errors": []
+    },
+    {
+      "case_index": 4,
+      "round": 3,
+      "warmup": false,
+      "name": "r3-sustained-gpu-w32000-p8192-i6",
+      "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v017/model-e2b.litertlm --benchmark=true --num_iterations=6 --benchmark_prefill_tokens=8192 --benchmark_decode_tokens=128 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=32000 --input_prompt='Write a short story about the ocean.'",
+      "wall_s": 168.776,
+      "before": {
+        "time_utc": "2026-12-06T06:52:52.542365+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 33.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0",
+        "gate_met": true,
+        "waited_s": 262.7
+      },
+      "after": {
+        "time_utc": "2026-12-06T06:55:43.910357+00:00",
+        "battery_level": "100",
+        "battery_temp_c": 37.0,
+        "battery_status": "5",
+        "ac_powered": "true",
+        "usb_powered": "false",
+        "thermal_status": "0"
+      },
+      "iterations": [
+        {
+          "init_ms": 5052.74,
+          "ttft_s": 17.17,
+          "prefill_tps": 478.2,
+          "decode_tps": 28.76,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5052.74,
+          "ttft_s": 17.08,
+          "prefill_tps": 480.63,
+          "decode_tps": 30.68,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5052.74,
+          "ttft_s": 22.57,
+          "prefill_tps": 363.67,
+          "decode_tps": 23.11,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5052.74,
+          "ttft_s": 23.24,
+          "prefill_tps": 353.16,
+          "decode_tps": 23.22,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5052.74,
+          "ttft_s": 23.48,
+          "prefill_tps": 349.49,
+          "decode_tps": 23.1,
+          "prefill_count": 8192,
+          "decode_count": 128
+        },
+        {
+          "init_ms": 5052.74,
+          "ttft_s": 23.65,
+          "prefill_tps": 347.08,
+          "decode_tps": 23.08,
+          "prefill_count": 8192,
+          "decode_count": 128
+        }
+      ],
+      "gpu": {
+        "requests": [
+          {
+            "busy_before_decode_s": 17.17,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.2
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 32.661,
+              "shell_frame": 31.945,
+              "shell_front": 33.163
+            }
+          },
+          {
+            "busy_before_decode_s": 39.53,
+            "prefill_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 17.1
+            },
+            "decode_freq": {
+              "mean_mhz": 1100.0,
+              "min_mhz": 1100.0,
+              "max_mhz": 1100.0,
+              "covered_s": 4.2
+            },
+            "decode_max_temp_c": {
+              "shell_back": 34.051,
+              "shell_frame": 33.343,
+              "shell_front": 34.625
+            }
+          },
+          {
+            "busy_before_decode_s": 67.15,
+            "prefill_freq": {
+              "mean_mhz": 769.8,
+              "min_mhz": 734.0,
+              "max_mhz": 1100.0,
+              "covered_s": 22.6
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.693,
+              "shell_frame": 35.504,
+              "shell_front": 36.444
+            }
+          },
+          {
+            "busy_before_decode_s": 96.79,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.2
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.896,
+              "shell_frame": 35.595,
+              "shell_front": 36.451
+            }
+          },
+          {
+            "busy_before_decode_s": 126.58,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.5
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 35.88,
+              "shell_frame": 35.611,
+              "shell_front": 36.336
+            }
+          },
+          {
+            "busy_before_decode_s": 156.61,
+            "prefill_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 23.7
+            },
+            "decode_freq": {
+              "mean_mhz": 734.0,
+              "min_mhz": 734.0,
+              "max_mhz": 734.0,
+              "covered_s": 5.5
+            },
+            "decode_max_temp_c": {
+              "shell_back": 36.011,
+              "shell_frame": 35.767,
+              "shell_front": 36.47
+            }
+          }
+        ],
+        "gpu_freq_events": 9,
+        "other_events": []
+      },
+      "errors": []
+    }
+  ],
+  "stopped": null,
+  "finished_utc": "2026-12-06T06:55:43.954121+00:00"
+}

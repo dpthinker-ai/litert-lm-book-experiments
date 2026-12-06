@@ -1,0 +1,7 @@
+date_utc=2026-12-05T17:03:42Z
+cli=tmp/v0.20.0-venv/bin/litert-lm
+cli_version=litert-lm, version 0.20.0
+model=/Users/dpthinker/.litert-lm/cache/huggingface/litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm
+model_sha256=181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c
+prompt=Write one sentence about the ocean.
+power=Now drawing from 'AC Power'

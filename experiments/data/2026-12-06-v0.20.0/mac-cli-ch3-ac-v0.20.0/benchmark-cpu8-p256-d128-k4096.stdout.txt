@@ -1,0 +1,15 @@
+Using cached model: '/Users/dpthinker/.litert-lm/cache/huggingface/litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm'
+Benchmarking model: gemma-4-E2B-it.litertlm (/Users/dpthinker/.litert-lm/cache/huggingface/litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm)
+Backend                    : cpu
+Number of tokens in prefill: 256
+Number of tokens in decode : 128
+Max number of tokens       : 4096
+Cache                      : disk
+Speculative decoding       : off
+Running warmup..
+Running iteration 1 of 1..
+----- Results -----
+Prefill speed:        1005.13 tokens/s
+Decode speed:         33.81 tokens/s
+Init time:            0.1369 s
+Time to first token:  0.2843 s

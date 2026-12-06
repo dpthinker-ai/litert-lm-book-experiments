@@ -1,0 +1,86 @@
+{
+ "runner": {
+  "path": "experiments/android_sustained.py",
+  "sha256": "8076daf0e931edf18ff1bf0a8c3a6d5893f47429a380fed1891377a2d34c97bc",
+  "helpers": {
+   "path": "experiments/android_bench.py",
+   "sha256": "0ad812711fb701da197a58fd28755d94fc9445d01a58a5acc5890e205d70d0d2"
+  }
+ },
+ "started_utc": "2026-12-05T22:37:42.417161+00:00",
+ "serial": "AWPQUT6116001779",
+ "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\nc7c7188b831ae75fcc7ec6fe613118365b311995805423a4ca265372f07f4783  libGemmaModelConstraintProvider.so\n2da0df6015f9376e3c22bfea8858e18e1c4ca1fd31fca80f8b0974aed74f38be  libLiteRt.so\n878fa7c44e9b164e0691cfe2559b68043228f1aed1061f4e38ea0b562cfc5f1f  libLiteRtClGlAccelerator.so\n698a9ae8a925464a193f262df0fe46264169305ac0b0016bf0cce979fd807604  libLiteRtGpuAccelerator.so\n994b1a2e7402a218a749c3a3dfe18cb9002e51b23197c9aa7a35a1f8d7518f57  libLiteRtTopKOpenClSampler.so\nc274d4b9cb84fb05429e8742fbadce1e6423906769fbb41bb6d24fa2f04b2117  libLiteRtTopKWebGpuSampler.so\n6cc2c8e053ac740538033a3e0ce58fa788c5b929ca947a9a6e4fd5020336cdd9  libwebgpu_dawn.so\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  model-e2b.litertlm\n23b831589485264c15aafd37aa4414ca4b0420a239190ddcc56bb4c7f48be046  npu/libCalculator_skel.so\ndc9c383d78034e1947f77307066b5116d16809aebc6e95ba64406bfcdae81dd2  npu/libLiteRtDispatch_Qualcomm.so\n62e0fe3866e4c7d32d4313ff43bb590d413518975166e23f4b6652b5cc6d69c2  npu/libQnnHtp.so\n7f16cef28a1aa0346a6ecb229386e13bb864247733fb731d330f11a924114420  npu/libQnnHtpPrepare.so\n8c038446d1635095a5ac0d69648823c7be25395751881ebc9d227fb2bcb4c76c  npu/libQnnHtpV79.so\nc01e754c6a610c05f660f146297070ba2760dc57b1f9ccd12c0370936fdf80dc  npu/libQnnHtpV79CalculatorStub.so\n6ffe158665620af47011c6f41a45b89ae572038f31edc99c8d4e7e87e15b5206  npu/libQnnHtpV79Skel.so\na7158c02f7483bd9dce6b5f6154591a429cc8bfb23477d628727ed1a0c808010  npu/libQnnHtpV79Stub.so\n199371bf2d3e61188bdfd19fbc6c34273d53ba11794444d85ef60e482807ce54  npu/libQnnSystem.so\n41dd675fbe735b6029012b5576a5716bac614fd8156de0128db4c9dff3cebd4e  /data/local/tmp/litertlm/model-e2b-npu.litertlm\n",
+ "protocol": {
+  "prefill": 128,
+  "decode": 1024,
+  "seconds_per_backend": 900.0,
+  "rest_between_runs_s": 0,
+  "start_gate": "thermal status 0 and battery <= cool_c",
+  "cool_c": 36.0,
+  "min_rest_s": 120,
+  "prompt": "Write a short story about the ocean."
+ },
+ "backends": {
+  "gpu": {
+   "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=gpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --benchmark_prefill_tokens=128 --benchmark_decode_tokens=1024 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+   "start": {
+    "time_utc": "2026-12-05T22:39:48.761161+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 32.0,
+    "battery_status": "2",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "waited_s": 120.1,
+    "gate_met": true,
+    "skin_c": 30.984,
+    "battery_hal_c": 32.0,
+    "cpu_max_c": 34.9,
+    "gpu_max_c": 33.2,
+    "nsp_max_c": 32.5
+   },
+   "runs": 25
+  },
+  "npu": {
+   "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020:/data/local/tmp/litertlm-v020/npu ADSP_LIBRARY_PATH='/data/local/tmp/litertlm-v020/npu;/vendor/lib/rfsa/adsp;/vendor/dsp/cdsp;/odm/lib/rfsa/adsp;/system/lib/rfsa/adsp' ./litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/litertlm/model-e2b-npu.litertlm --benchmark=true --benchmark_prefill_tokens=128 --benchmark_decode_tokens=1024 --report_peak_memory_footprint=true --enable_speculative_decoding=false --litert_dispatch_lib_dir=/data/local/tmp/litertlm-v020/npu --input_prompt='Write a short story about the ocean.'",
+   "start": {
+    "time_utc": "2026-12-05T22:57:23.416189+00:00",
+    "battery_level": "100",
+    "battery_temp_c": 36.0,
+    "battery_status": "2",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "waited_s": 120.1,
+    "gate_met": true,
+    "skin_c": 34.238,
+    "battery_hal_c": 36.0,
+    "cpu_max_c": 38.4,
+    "gpu_max_c": 36.6,
+    "nsp_max_c": 36.0
+   },
+   "runs": 28
+  },
+  "cpu": {
+   "command": "cd /data/local/tmp/litertlm-v020 && LD_LIBRARY_PATH=/data/local/tmp/litertlm-v020 ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litertlm-v020/model-e2b.litertlm --benchmark=true --benchmark_prefill_tokens=128 --benchmark_decode_tokens=1024 --report_peak_memory_footprint=true --enable_speculative_decoding=false --max_num_tokens=4096 --input_prompt='Write a short story about the ocean.'",
+   "start": {
+    "time_utc": "2026-12-05T23:22:54.511999+00:00",
+    "battery_level": "99",
+    "battery_temp_c": 36.0,
+    "battery_status": "2",
+    "ac_powered": "true",
+    "usb_powered": "false",
+    "thermal_status": "0",
+    "waited_s": 619.3,
+    "gate_met": true,
+    "skin_c": 34.693,
+    "battery_hal_c": 36.0,
+    "cpu_max_c": 39.5,
+    "gpu_max_c": 37.4,
+    "nsp_max_c": 36.8
+   },
+   "runs": 15
+  }
+ },
+ "finished_utc": "2026-12-05T23:38:10.424749+00:00"
+}

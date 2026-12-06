@@ -1,0 +1,237 @@
+{"event":"process_start","ns":28685621001348,"request":-1,"pid":14201,"backend":"gpu","cache_dir":"/data/local/tmp/litertlm-v020/m3-cache","mode":"same","max_output_tokens":64}
+{"event":"load_start","ns":28685621031661,"request":-1}
+{"event":"load_end","ns":28689245493430,"request":-1}
+{"event":"smaps_rollup","ns":28689245500878,"request":-1,"at":"load_end","raw":"557a7e0000-7fd463d000 ---p 00000000 00:00 0                              [rollup]\u000aRss:              653228 kB\u000aPss:              633861 kB\u000aPss_Dirty:        445925 kB\u000aPss_Anon:         316144 kB\u000aPss_File:         317708 kB\u000aPss_Shmem:             9 kB\u000aShared_Clean:      21520 kB\u000aShared_Dirty:        440 kB\u000aPrivate_Clean:    185352 kB\u000aPrivate_Dirty:    445916 kB\u000aReferenced:       653228 kB\u000aAnonymous:        316144 kB\u000aKSM:                   0 kB\u000aLazyFree:              0 kB\u000aAnonHugePages:         0 kB\u000aShmemPmdMapped:        0 kB\u000aFilePmdMapped:         0 kB\u000aShared_Hugetlb:        0 kB\u000aPrivate_Hugetlb:       0 kB\u000aSwap:                  4 kB\u000aSwapPss:               0 kB\u000aLocked:                0 kB\u000a","read_end_ns":28689261836190}
+{"event":"request_start","ns":28689261887649,"request":0}
+{"event":"input_prepared","ns":28689306204524,"request":0}
+{"event":"session_ready","ns":28689306257805,"request":0}
+{"event":"prefill_api_start","ns":28689306260930,"request":0}
+{"event":"prefill_api_end","ns":28689628199471,"request":0}
+{"event":"decode_api_start","ns":28689628216190,"request":0}
+{"event":"callback","ns":28690096057492,"request":0,"final":false,"text":"A","error":null}
+{"event":"first_text","ns":28690096057492,"request":0}
+{"event":"callback","ns":28690117661659,"request":0,"final":false,"text":" language","error":null}
+{"event":"callback","ns":28690139065305,"request":0,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28690160273586,"request":0,"final":false,"text":" running","error":null}
+{"event":"callback","ns":28690181692440,"request":0,"final":false,"text":" on","error":null}
+{"event":"callback","ns":28690204385930,"request":0,"final":false,"text":" a","error":null}
+{"event":"callback","ns":28690226845409,"request":0,"final":false,"text":" phone","error":null}
+{"event":"callback","ns":28690249030461,"request":0,"final":false,"text":" needs","error":null}
+{"event":"callback","ns":28690271117284,"request":0,"final":false,"text":" more","error":null}
+{"event":"callback","ns":28690293671659,"request":0,"final":false,"text":" memory","error":null}
+{"event":"callback","ns":28690316215305,"request":0,"final":false,"text":" than","error":null}
+{"event":"callback","ns":28690338933117,"request":0,"final":false,"text":" its","error":null}
+{"event":"callback","ns":28690361616242,"request":0,"final":false,"text":" file","error":null}
+{"event":"callback","ns":28690384170930,"request":0,"final":false,"text":" size","error":null}
+{"event":"callback","ns":28690406692961,"request":0,"final":false,"text":" because","error":null}
+{"event":"callback","ns":28690429062336,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28690450881398,"request":0,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28690473518898,"request":0,"final":false,"text":" file","error":null}
+{"event":"callback","ns":28690496230409,"request":0,"final":false,"text":" only","error":null}
+{"event":"callback","ns":28690518884784,"request":0,"final":false,"text":" stores","error":null}
+{"event":"callback","ns":28690541507909,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28690563506242,"request":0,"final":false,"text":" core","error":null}
+{"event":"callback","ns":28690585394679,"request":0,"final":false,"text":" knowledge","error":null}
+{"event":"callback","ns":28690608254367,"request":0,"final":false,"text":",","error":null}
+{"event":"callback","ns":28690630681502,"request":0,"final":false,"text":" or","error":null}
+{"event":"callback","ns":28690652194211,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28690674700304,"request":0,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28690697341711,"request":0,"final":false,"text":" weights","error":null}
+{"event":"callback","ns":28690719891502,"request":0,"final":false,"text":".","error":null}
+{"event":"callback","ns":28690742667492,"request":0,"final":false,"text":" However","error":null}
+{"event":"callback","ns":28690765394523,"request":0,"final":false,"text":",","error":null}
+{"event":"callback","ns":28690788072127,"request":0,"final":false,"text":" when","error":null}
+{"event":"callback","ns":28690810628846,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28690833014315,"request":0,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28690854581398,"request":0,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28690877540929,"request":0,"final":false,"text":" actively","error":null}
+{"event":"callback","ns":28690900360461,"request":0,"final":false,"text":" used","error":null}
+{"event":"callback","ns":28690922918586,"request":0,"final":false,"text":",","error":null}
+{"event":"callback","ns":28690944540148,"request":0,"final":false,"text":" it","error":null}
+{"event":"callback","ns":28690966516242,"request":0,"final":false,"text":" needs","error":null}
+{"event":"callback","ns":28690989355408,"request":0,"final":false,"text":" extra","error":null}
+{"event":"callback","ns":28691012149836,"request":0,"final":false,"text":" space","error":null}
+{"event":"callback","ns":28691034541033,"request":0,"final":false,"text":" for","error":null}
+{"event":"callback","ns":28691056137596,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28691078781971,"request":0,"final":false,"text":" calculations","error":null}
+{"event":"callback","ns":28691101811502,"request":0,"final":false,"text":" happening","error":null}
+{"event":"callback","ns":28691124491242,"request":0,"final":false,"text":" in","error":null}
+{"event":"callback","ns":28691147242752,"request":0,"final":false,"text":" real","error":null}
+{"event":"callback","ns":28691170002960,"request":0,"final":false,"text":"-","error":null}
+{"event":"callback","ns":28691192641502,"request":0,"final":false,"text":"time","error":null}
+{"event":"callback","ns":28691215112335,"request":0,"final":false,"text":".","error":null}
+{"event":"callback","ns":28691237674210,"request":0,"final":false,"text":" This","error":null}
+{"event":"callback","ns":28691260305773,"request":0,"final":false,"text":" extra","error":null}
+{"event":"callback","ns":28691283084523,"request":0,"final":false,"text":" memory","error":null}
+{"event":"callback","ns":28691306457960,"request":0,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28691330039210,"request":0,"final":false,"text":" crucial","error":null}
+{"event":"callback","ns":28691352871398,"request":0,"final":false,"text":" for","error":null}
+{"event":"callback","ns":28691375888065,"request":0,"final":false,"text":" holding","error":null}
+{"event":"callback","ns":28691399030929,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28691422279940,"request":0,"final":false,"text":" current","error":null}
+{"event":"callback","ns":28691445243221,"request":0,"final":false,"text":" state","error":null}
+{"event":"callback","ns":28691468334835,"request":0,"final":false,"text":" of","error":null}
+{"event":"callback","ns":28691491433585,"request":0,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28691491455460,"request":0,"final":false,"text":" computation","error":null}
+{"event":"callback","ns":28691491590721,"request":0,"final":true,"text":"","error":null}
+{"event":"decode_api_end","ns":28691491693585,"request":0}
+{"event":"request_end","ns":28691491702596,"request":0,"had_text":true,"error":""}
+{"event":"benchmark_turn","ns":28691491752648,"request":0,"kind":"prefill","turn":0,"tokens":77,"tokens_per_second":278.46653541972279}
+{"event":"benchmark_turn","ns":28691491756085,"request":0,"kind":"decode","turn":0,"tokens":64,"tokens_per_second":34.349158659999887}
+{"event":"smaps_rollup","ns":28691491757908,"request":0,"at":"request_end","raw":"557a7e0000-7fd463d000 ---p 00000000 00:00 0                              [rollup]\u000aRss:              676096 kB\u000aPss:              656709 kB\u000aPss_Dirty:        457289 kB\u000aPss_Anon:         319780 kB\u000aPss_File:         336920 kB\u000aPss_Shmem:             9 kB\u000aShared_Clean:      21540 kB\u000aShared_Dirty:        440 kB\u000aPrivate_Clean:    196836 kB\u000aPrivate_Dirty:    457280 kB\u000aReferenced:       676096 kB\u000aAnonymous:        319780 kB\u000aKSM:                   0 kB\u000aLazyFree:              0 kB\u000aAnonHugePages:         0 kB\u000aShmemPmdMapped:        0 kB\u000aFilePmdMapped:         0 kB\u000aShared_Hugetlb:        0 kB\u000aPrivate_Hugetlb:       0 kB\u000aSwap:                  4 kB\u000aSwapPss:               0 kB\u000aLocked:                0 kB\u000a","read_end_ns":28691504880148}
+{"event":"request_start","ns":28691504911554,"request":1}
+{"event":"input_prepared","ns":28691506803846,"request":1}
+{"event":"session_ready","ns":28691506805565,"request":1}
+{"event":"prefill_api_start","ns":28691506807335,"request":1}
+{"event":"prefill_api_end","ns":28691687691814,"request":1}
+{"event":"decode_api_start","ns":28691687710564,"request":1}
+{"event":"callback","ns":28691732886606,"request":1,"final":false,"text":"The","error":null}
+{"event":"first_text","ns":28691732886606,"request":1}
+{"event":"callback","ns":28691755562856,"request":1,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28691778265564,"request":1,"final":false,"text":" file","error":null}
+{"event":"callback","ns":28691801068846,"request":1,"final":false,"text":" itself","error":null}
+{"event":"callback","ns":28691823876762,"request":1,"final":false,"text":" only","error":null}
+{"event":"callback","ns":28691846930356,"request":1,"final":false,"text":" contains","error":null}
+{"event":"callback","ns":28691869824783,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28691892750096,"request":1,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28691915602908,"request":1,"final":false,"text":" weights","error":null}
+{"event":"callback","ns":28691938923377,"request":1,"final":false,"text":",","error":null}
+{"event":"callback","ns":28691962430252,"request":1,"final":false,"text":" which","error":null}
+{"event":"callback","ns":28691985486658,"request":1,"final":false,"text":" are","error":null}
+{"event":"callback","ns":28692008146033,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28692031421502,"request":1,"final":false,"text":" learned","error":null}
+{"event":"callback","ns":28692055273012,"request":1,"final":false,"text":" parameters","error":null}
+{"event":"callback","ns":28692078376814,"request":1,"final":false,"text":" that","error":null}
+{"event":"callback","ns":28692101844783,"request":1,"final":false,"text":" define","error":null}
+{"event":"callback","ns":28692124978325,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28692148173221,"request":1,"final":false,"text":" language","error":null}
+{"event":"callback","ns":28692171588377,"request":1,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28692194846450,"request":1,"final":false,"text":"'","error":null}
+{"event":"callback","ns":28692218246293,"request":1,"final":false,"text":"s","error":null}
+{"event":"callback","ns":28692241445825,"request":1,"final":false,"text":" knowledge","error":null}
+{"event":"callback","ns":28692264728377,"request":1,"final":false,"text":".","error":null}
+{"event":"callback","ns":28692287985252,"request":1,"final":false,"text":" This","error":null}
+{"event":"callback","ns":28692309744314,"request":1,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28692332879158,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28692355878793,"request":1,"final":false,"text":" static","error":null}
+{"event":"callback","ns":28692379467752,"request":1,"final":false,"text":" part","error":null}
+{"event":"callback","ns":28692402495252,"request":1,"final":false,"text":" of","error":null}
+{"event":"callback","ns":28692425830720,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28692448669470,"request":1,"final":false,"text":" system","error":null}
+{"event":"callback","ns":28692471474314,"request":1,"final":false,"text":".","error":null}
+{"event":"callback","ns":28692494362439,"request":1,"final":false,"text":" However","error":null}
+{"event":"callback","ns":28692517164783,"request":1,"final":false,"text":",","error":null}
+{"event":"callback","ns":28692539969731,"request":1,"final":false,"text":" when","error":null}
+{"event":"callback","ns":28692561966033,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28692584357595,"request":1,"final":false,"text":" phone","error":null}
+{"event":"callback","ns":28692607347595,"request":1,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28692630470095,"request":1,"final":false,"text":" actively","error":null}
+{"event":"callback","ns":28692653455981,"request":1,"final":false,"text":" using","error":null}
+{"event":"callback","ns":28692676398845,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28692699903377,"request":1,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28692723298845,"request":1,"final":false,"text":" to","error":null}
+{"event":"callback","ns":28692746752231,"request":1,"final":false,"text":" generate","error":null}
+{"event":"callback","ns":28692770273012,"request":1,"final":false,"text":" text","error":null}
+{"event":"callback","ns":28692793205408,"request":1,"final":false,"text":",","error":null}
+{"event":"callback","ns":28692816184627,"request":1,"final":false,"text":" it","error":null}
+{"event":"callback","ns":28692839199731,"request":1,"final":false,"text":" requires","error":null}
+{"event":"callback","ns":28692862352543,"request":1,"final":false,"text":" significantly","error":null}
+{"event":"callback","ns":28692885657126,"request":1,"final":false,"text":" more","error":null}
+{"event":"callback","ns":28692908537751,"request":1,"final":false,"text":" memory","error":null}
+{"event":"callback","ns":28692931832387,"request":1,"final":false,"text":" to","error":null}
+{"event":"callback","ns":28692954893793,"request":1,"final":false,"text":" handle","error":null}
+{"event":"callback","ns":28692977826918,"request":1,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28693001010824,"request":1,"final":false,"text":" dynamic","error":null}
+{"event":"callback","ns":28693024193376,"request":1,"final":false,"text":" processes","error":null}
+{"event":"callback","ns":28693047535876,"request":1,"final":false,"text":".","error":null}
+{"event":"callback","ns":28693070528064,"request":1,"final":false,"text":"\u000a\u000a","error":null}
+{"event":"callback","ns":28693093661970,"request":1,"final":false,"text":"This","error":null}
+{"event":"callback","ns":28693116454001,"request":1,"final":false,"text":" extra","error":null}
+{"event":"callback","ns":28693139649939,"request":1,"final":false,"text":" space","error":null}
+{"event":"callback","ns":28693162952387,"request":1,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28693162970043,"request":1,"final":false,"text":" needed","error":null}
+{"event":"callback","ns":28693163070564,"request":1,"final":true,"text":"","error":null}
+{"event":"decode_api_end","ns":28693163141033,"request":1}
+{"event":"request_end","ns":28693163147439,"request":1,"had_text":true,"error":""}
+{"event":"benchmark_turn","ns":28693163189314,"request":1,"kind":"prefill","turn":1,"tokens":76,"tokens_per_second":421.31412877097142}
+{"event":"benchmark_turn","ns":28693163195564,"request":1,"kind":"decode","turn":1,"tokens":64,"tokens_per_second":43.382771616821664}
+{"event":"smaps_rollup","ns":28693163197387,"request":1,"at":"request_end","raw":"557a7e0000-7fd463d000 ---p 00000000 00:00 0                              [rollup]\u000aRss:              678460 kB\u000aPss:              659073 kB\u000aPss_Dirty:        457237 kB\u000aPss_Anon:         319728 kB\u000aPss_File:         339336 kB\u000aPss_Shmem:             9 kB\u000aShared_Clean:      21540 kB\u000aShared_Dirty:        440 kB\u000aPrivate_Clean:    199252 kB\u000aPrivate_Dirty:    457228 kB\u000aReferenced:       678460 kB\u000aAnonymous:        319728 kB\u000aKSM:                   0 kB\u000aLazyFree:              0 kB\u000aAnonHugePages:         0 kB\u000aShmemPmdMapped:        0 kB\u000aFilePmdMapped:         0 kB\u000aShared_Hugetlb:        0 kB\u000aPrivate_Hugetlb:       0 kB\u000aSwap:                  4 kB\u000aSwapPss:               0 kB\u000aLocked:                0 kB\u000a","read_end_ns":28693176341189}
+{"event":"request_start","ns":28693176374314,"request":2}
+{"event":"input_prepared","ns":28693178333220,"request":2}
+{"event":"session_ready","ns":28693178335199,"request":2}
+{"event":"prefill_api_start","ns":28693178337126,"request":2}
+{"event":"prefill_api_end","ns":28693357926449,"request":2}
+{"event":"decode_api_start","ns":28693357937543,"request":2}
+{"event":"callback","ns":28693402600928,"request":2,"final":false,"text":"The","error":null}
+{"event":"first_text","ns":28693402600928,"request":2}
+{"event":"callback","ns":28693425312855,"request":2,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28693447949574,"request":2,"final":false,"text":" file","error":null}
+{"event":"callback","ns":28693470624730,"request":2,"final":false,"text":" only","error":null}
+{"event":"callback","ns":28693493213793,"request":2,"final":false,"text":" stores","error":null}
+{"event":"callback","ns":28693516344105,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28693539714991,"request":2,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28693563269210,"request":2,"final":false,"text":" weights","error":null}
+{"event":"callback","ns":28693585271085,"request":2,"final":false,"text":",","error":null}
+{"event":"callback","ns":28693607375928,"request":2,"final":false,"text":" which","error":null}
+{"event":"callback","ns":28693630459887,"request":2,"final":false,"text":" are","error":null}
+{"event":"callback","ns":28693654166605,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28693677092387,"request":2,"final":false,"text":" learned","error":null}
+{"event":"callback","ns":28693700352074,"request":2,"final":false,"text":" parameters","error":null}
+{"event":"callback","ns":28693723519730,"request":2,"final":false,"text":" that","error":null}
+{"event":"callback","ns":28693746628272,"request":2,"final":false,"text":" define","error":null}
+{"event":"callback","ns":28693770061293,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28693793030668,"request":2,"final":false,"text":" language","error":null}
+{"event":"callback","ns":28693815895824,"request":2,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28693839027387,"request":2,"final":false,"text":"'","error":null}
+{"event":"callback","ns":28693862021918,"request":2,"final":false,"text":"s","error":null}
+{"event":"callback","ns":28693884816709,"request":2,"final":false,"text":" knowledge","error":null}
+{"event":"callback","ns":28693907882074,"request":2,"final":false,"text":".","error":null}
+{"event":"callback","ns":28693931647491,"request":2,"final":false,"text":" This","error":null}
+{"event":"callback","ns":28693955184574,"request":2,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28693978340980,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28694001701449,"request":2,"final":false,"text":" static","error":null}
+{"event":"callback","ns":28694025013324,"request":2,"final":false,"text":" part","error":null}
+{"event":"callback","ns":28694048350511,"request":2,"final":false,"text":" of","error":null}
+{"event":"callback","ns":28694071637959,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28694094543480,"request":2,"final":false,"text":" system","error":null}
+{"event":"callback","ns":28694117541241,"request":2,"final":false,"text":".","error":null}
+{"event":"callback","ns":28694140459522,"request":2,"final":false,"text":" However","error":null}
+{"event":"callback","ns":28694163005303,"request":2,"final":false,"text":",","error":null}
+{"event":"callback","ns":28694185139886,"request":2,"final":false,"text":" when","error":null}
+{"event":"callback","ns":28694208401866,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28694231238897,"request":2,"final":false,"text":" phone","error":null}
+{"event":"callback","ns":28694254604574,"request":2,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28694277566449,"request":2,"final":false,"text":" actively","error":null}
+{"event":"callback","ns":28694301064678,"request":2,"final":false,"text":" using","error":null}
+{"event":"callback","ns":28694324260355,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28694347576136,"request":2,"final":false,"text":" model","error":null}
+{"event":"callback","ns":28694371032074,"request":2,"final":false,"text":" to","error":null}
+{"event":"callback","ns":28694394020668,"request":2,"final":false,"text":" generate","error":null}
+{"event":"callback","ns":28694417335355,"request":2,"final":false,"text":" text","error":null}
+{"event":"callback","ns":28694440309574,"request":2,"final":false,"text":",","error":null}
+{"event":"callback","ns":28694463621449,"request":2,"final":false,"text":" it","error":null}
+{"event":"callback","ns":28694487059990,"request":2,"final":false,"text":" requires","error":null}
+{"event":"callback","ns":28694510433949,"request":2,"final":false,"text":" significantly","error":null}
+{"event":"callback","ns":28694533643949,"request":2,"final":false,"text":" more","error":null}
+{"event":"callback","ns":28694556519730,"request":2,"final":false,"text":" memory","error":null}
+{"event":"callback","ns":28694579591918,"request":2,"final":false,"text":" to","error":null}
+{"event":"callback","ns":28694602030199,"request":2,"final":false,"text":" handle","error":null}
+{"event":"callback","ns":28694624860772,"request":2,"final":false,"text":" the","error":null}
+{"event":"callback","ns":28694647870355,"request":2,"final":false,"text":" dynamic","error":null}
+{"event":"callback","ns":28694671007074,"request":2,"final":false,"text":" processes","error":null}
+{"event":"callback","ns":28694693969990,"request":2,"final":false,"text":".","error":null}
+{"event":"callback","ns":28694717308480,"request":2,"final":false,"text":"\u000a\u000a","error":null}
+{"event":"callback","ns":28694740699209,"request":2,"final":false,"text":"This","error":null}
+{"event":"callback","ns":28694763313324,"request":2,"final":false,"text":" extra","error":null}
+{"event":"callback","ns":28694785086240,"request":2,"final":false,"text":" space","error":null}
+{"event":"callback","ns":28694808119886,"request":2,"final":false,"text":" is","error":null}
+{"event":"callback","ns":28694831052490,"request":2,"final":false,"text":" needed","error":null}
+{"event":"callback","ns":28694831075667,"request":2,"final":false,"text":" to","error":null}
+{"event":"callback","ns":28694831196084,"request":2,"final":true,"text":"","error":null}
+{"event":"decode_api_end","ns":28694831268740,"request":2}
+{"event":"request_end","ns":28694831281865,"request":2,"had_text":true,"error":""}
+{"event":"benchmark_turn","ns":28694831319886,"request":2,"kind":"prefill","turn":2,"tokens":76,"tokens_per_second":424.65168280968868}
+{"event":"benchmark_turn","ns":28694831322959,"request":2,"kind":"decode","turn":2,"tokens":64,"tokens_per_second":43.445115640481191}
+{"event":"smaps_rollup","ns":28694831324730,"request":2,"at":"request_end","raw":"557a7e0000-7fd463d000 ---p 00000000 00:00 0                              [rollup]\u000aRss:              678456 kB\u000aPss:              659069 kB\u000aPss_Dirty:        457229 kB\u000aPss_Anon:         319720 kB\u000aPss_File:         339340 kB\u000aPss_Shmem:             9 kB\u000aShared_Clean:      21540 kB\u000aShared_Dirty:        440 kB\u000aPrivate_Clean:    199256 kB\u000aPrivate_Dirty:    457220 kB\u000aReferenced:       678456 kB\u000aAnonymous:        319720 kB\u000aKSM:                   0 kB\u000aLazyFree:              0 kB\u000aAnonHugePages:         0 kB\u000aShmemPmdMapped:        0 kB\u000aFilePmdMapped:         0 kB\u000aShared_Hugetlb:        0 kB\u000aPrivate_Hugetlb:       0 kB\u000aSwap:                  4 kB\u000aSwapPss:               0 kB\u000aLocked:                0 kB\u000a","read_end_ns":28694844465511}
+{"event":"engine_released","ns":28695118215146,"request":-1}
+{"event":"process_end","ns":28695118226761,"request":-1,"exit_code":0}
