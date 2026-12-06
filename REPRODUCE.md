@@ -163,6 +163,7 @@ NPU 的命令另加 `--litert_dispatch_lib_dir` 指向 NPU 目录，并把该目
 | 8 | 量化参数与分组演示 | `e2b_quant.py`、`ch8_group_error.py` | `2026-09-29/` 下 `e2b-quant.json`、`ch8-group-error.json`（模型静态解析，不依赖运行时版本） | `ch08_numbers.py`、`fig_8_*.py` | 第九节 |
 | 9 | MTP 开关对照 | `mac_ch9_mtp.py`、`mac_ch9_profile.py`、`android_ch9_mtp.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch9-mtp-v0.20.0`、`android-e2b-ch9-mtp-v0.20.0` | `ch09_numbers.py`、`fig_9_*.py` | 第十节 |
 | 10 | MoE 单算子、导出、GPU 对照、单层规模、完整模型 | `moe_*.py` | `2026-12-06-v0.20.0/` 下 `moe-26b-v0.20.0`、`moe-layer-v0.20.0`（历史导出与单算子归档见 `2026-09-13/moe-*`） | 无 | 第十一节 |
+| 11 | Qwen4-35B-A3B Metal 常驻与三层系统调优 | `ch11_qwen4_bench.py`、`litert-lm run` | 基于 `litert-lm-nightly 0.21.0.dev20261203`、`Qwen4-35B-A3B` 与上游 PR（`LiteRT-LM#4958/#4959`、`ml-drift#39/#40`、`#41/#42`） | 无 | 见脚本注释与正文 11.2–11.4 节 |
 | 12 | 线程扫描与输出分叉 | `mac_ch11_threads.py`、`android_ch11_threads.py`、`ch11_divergence.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch11-threads-v0.20.0`、`android-e2b-ch11-threads-v0.20.0` | `fig_11_1.py`、`fig_11_4.py` | 第十二节 |
 | 13 | 段目录、内存读数与派生缓存 | `e2b_sections.py`、`ch12_mac_memory.py`、`android_ch12_memory.py`、`e2b_cache_files.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch12-memory-v0.20.0`、`android-e2b-ch12-memory-v0.20.0`（段目录静态解析见 `2026-09-29/e2b-sections.json`） | `ch12_numbers.py`、`fig_12_*.py` | 第十三节 |
 | 14 | 图像与音频输入 | `ch13_mac_multimodal.py`、`android_ch13_multimodal.py`、`android_ch13_npu.py` | `2026-12-06-v0.20.0/` 下 `mac-e2b-ch13-multimodal-v0.20.0`、`android-e2b-ch13-multimodal-v0.20.0`、`android-e2b-ch13-npu-v0.20.0` | `ch13_numbers.py`、`fig_13_2.py` | 第十四节 |
