@@ -2,7 +2,7 @@
 
 > 运行前请先完成 [环境配置与模型准备](../../docs/setup-and-build.md)。以下命令默认在仓库根目录执行。
 
-本节对应第 3 章，模型为 Gemma 4 E2B 通用包（来源与哈希见第一节）。正文引用的数字都可以用 `derive/ch03_numbers.py` 从下列原始记录重算，图 3-2 由 `derive/fig_3_2.py` 生成。
+本节对应第 3 章，模型为 Gemma 4 E2B 通用包（来源与哈希见第一节）。正文引用的第 3 章关键客户端首字时延可由 `python3 derive/recompute_v020.py` 从下列原始记录离线复算（早期单章推导脚本已归档至 `derive/legacy/ch03_numbers.py`；缓存分组与 CLI 详表直接读取本节原始 JSON/日志）（历史制图脚本已归档至 `derive/legacy/`）。
 
 ### 命令行记录
 

@@ -146,11 +146,11 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     manifest = dict(started_at_utc=datetime.now(timezone.utc).isoformat(), source_commit=PIN,
         installed_moe_sha256=sha(moe.__file__), script_sha256=sha(__file__),
-        worker_sha256=sha(ROOT/'experiments/moe_layer_check.py'), library_sha256=sha(args.library),
+        worker_sha256=sha(Path(__file__).resolve().parent/'moe_layer_check.py'), library_sha256=sha(args.library),
         python=sys.version, platform=platform.platform(), argv=sys.argv, rtol=RTOL, atol=ATOL,
         packages={d.metadata['Name']:d.version for d in importlib.metadata.distributions()},
         cases=[], limitations=['Synthetic fixed routing; no router, attention, KV cache or generation.',
-          'Prebuilt LiteRT-LM 0.17.0 library, not a build of the pinned LiteRT source.',
+          f'LiteRT C ABI ({args.library.name}).',
           'CPU only; no performance, memory, quality or GPU/NPU measurements.',
           'Attribute-modified models are diagnostic copies, not official exporter output.'])
     for mode in ('fp32', 'int8'):
@@ -183,7 +183,7 @@ def main():
                     copied, changed = read_model(target/'model.tflite', target)
                     assert all(np.array_equal(a, b) for a, b in zip(tensors, copied))
                     assert changed == dict(attrs, activation='gelu_tanh')
-                proc = subprocess.run([str(args.worker_python), str(ROOT/'experiments/moe_layer_check.py'),
+                proc = subprocess.run([str(args.worker_python), str(Path(__file__).resolve().parent/'moe_layer_check.py'),
                     '--library', str(args.library.resolve()), '--worker', str(target)],
                     capture_output=True, timeout=60)
                 (target/'cpu.stdout.log').write_bytes(proc.stdout)

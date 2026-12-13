@@ -1,0 +1,74 @@
+{
+  "gpu_sampler": {
+    "sampler_backend": "gpu",
+    "processes": 3,
+    "can_handle_input_all": [
+      true,
+      true,
+      true
+    ],
+    "req1_init_total_ms_median": 3855.36,
+    "req1_prefill_ms_median": 277.177187,
+    "req1_decode_ms_median": 1866.631406,
+    "req1_decode_tps_median": 34.29,
+    "req1_ttft_ms_median": 310.0,
+    "req2_prefill_ms_median": 269.852187,
+    "req2_prefill_tps_median": 474.33,
+    "req2_decode_ms_median": 1495.54901,
+    "req2_decode_ms_per_token_median": 23.36795328125,
+    "req2_decode_tps_median": 42.79,
+    "req2_ttft_ms_median": 290.0,
+    "first_request_decode_extra_ms_median": 371.44161499999996,
+    "first_request_decode_extra_ms_runs": [
+      397.69,
+      335.48,
+      371.44
+    ],
+    "req2_decode_ms_per_token_runs": [
+      22.952,
+      23.368,
+      23.606
+    ],
+    "req2_decode_tps_runs": [
+      43.57,
+      42.79,
+      42.36
+    ]
+  },
+  "cpu_sampler": {
+    "sampler_backend": "cpu",
+    "processes": 3,
+    "can_handle_input_all": [
+      false,
+      false,
+      false
+    ],
+    "req1_init_total_ms_median": 3750.66,
+    "req1_prefill_ms_median": 278.934531,
+    "req1_decode_ms_median": 1501.0196870000002,
+    "req1_decode_tps_median": 42.64,
+    "req1_ttft_ms_median": 300.0,
+    "req2_prefill_ms_median": 269.176354,
+    "req2_prefill_tps_median": 475.52,
+    "req2_decode_ms_median": 1494.196406,
+    "req2_decode_ms_per_token_median": 23.34681884375,
+    "req2_decode_tps_median": 42.83,
+    "req2_ttft_ms_median": 290.0,
+    "first_request_decode_extra_ms_median": 16.485678000000007,
+    "first_request_decode_extra_ms_runs": [
+      -7.49,
+      27.85,
+      16.49
+    ],
+    "req2_decode_ms_per_token_runs": [
+      23.457,
+      23.347,
+      23.196
+    ],
+    "req2_decode_tps_runs": [
+      42.63,
+      42.83,
+      43.11
+    ]
+  }
+}

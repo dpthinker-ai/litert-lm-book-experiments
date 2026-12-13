@@ -1,0 +1,22 @@
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.dylib).
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtWebGpuAccelerator.dylib).
+INFO: [gpu_registry.cc:138] Attempting to load GPU accelerator(libLiteRtMetalAccelerator.dylib).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x101726350, name=GPU Metal
+INFO: [gpu_registry.cc:146] Dynamically loaded GPU accelerator(libLiteRtMetalAccelerator.dylib) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x101729f10, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1017] Flatbuffer model initialized directly from incoming litert model.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797091437.347301 2106661 delegate_metal.mm:89] Created a Metal device.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+INFO: [gpu_environment.cc:516] Failed to create OpenCL context.
+INFO: [gpu_environment.cc:475] Created Metal device from provided device id
+INFO: [gpu_environment.h:174] Created LiteRT GpuEnvironment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+I0000 00:00:1797091437.347805 2106661 gpu_backend_metal.mm:115] Metal Residency Set successfully initialized.
+I0000 00:00:1797091437.348526 2106661 delegate_kernel.cc:1022] Initializing Metal-based API from graph.
+I0000 00:00:1797091437.366917 2106661 delegate_metal.mm:76] Destroyed the Metal environment.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x101729f10, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x101726350, name=GPU Metal

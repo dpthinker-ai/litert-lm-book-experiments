@@ -1,0 +1,426 @@
+{
+  "started_at_utc": "2026-12-12T15:59:33.640560+00:00",
+  "source_commit": "d592a2f09da4839ea34daaef92e53e638b57090a",
+  "installed_moe_sha256": "5ea88def60c08b70053c1a7c2bfac5fb6e642f99a3d31dd5b4610514d1cff78f",
+  "script_sha256": "f061a0b057853b0013592621c4f75a5b290b17c724a57bcb486b60e7733ecb44",
+  "worker_sha256": "297bbbec61ef397a393051e1a6b9457b98428abafe844d4fe9a2572f798bf84f",
+  "library_sha256": "fdca048ba1c56313d4bbeb637c012ae4106f68e8f9aac81443ff0435a635f83f",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "argv": [
+    "/Users/dpthinker/workspace/litert-lm-book-experiments/chapters/ch10-moe/moe_export_check.py",
+    "--source",
+    "/Users/dpthinker/workspace/litert-torch-moe-d592a2f",
+    "--library",
+    "/Users/dpthinker/workspace/litert-lm-book/tmp/litert-v020-mac-capi/libLiteRt.dylib",
+    "--worker-python",
+    "/Users/dpthinker/workspace/litert-lm-book/tmp/moe-venv/bin/python",
+    "--output",
+    "/Users/dpthinker/workspace/litert-lm-book-experiments/data/v0.20.0/moe-export-v0.20.0-recheck"
+  ],
+  "rtol": 2e-05,
+  "atol": 2e-06,
+  "packages": {
+    "shellingham": "1.5.4",
+    "numpy": "2.5.3",
+    "ai-edge-quantizer-nightly": "0.10.0.dev20260913",
+    "backports.strenum": "1.3.1",
+    "termcolor": "3.3.0",
+    "ai-edge-litert-nightly": "2.3.0.dev20260912",
+    "ordered-set": "4.1.0",
+    "torch": "2.12.0",
+    "filelock": "3.32.6",
+    "click": "8.5.0",
+    "packaging": "26.3",
+    "lark": "1.3.1",
+    "jaxlib": "0.11.1",
+    "litert-torch": "0.10.0",
+    "charset-normalizer": "3.5.1",
+    "Pygments": "2.21.0",
+    "jax": "0.11.1",
+    "immutabledict": "4.2.1",
+    "requests": "2.34.2",
+    "opt_einsum": "3.4.0",
+    "rich": "15.0.0",
+    "huggingface_hub": "1.31.0",
+    "networkx": "3.6.1",
+    "tomli": "2.4.1",
+    "jaxtyping": "0.3.11",
+    "fire": "0.7.1",
+    "sentencepiece": "0.2.2",
+    "tokenizers": "0.23.2",
+    "setuptools": "81.0.0",
+    "httpcore": "1.0.9",
+    "litert-converter": "0.5.0.dev20260911",
+    "sympy": "1.14.0",
+    "transformers": "5.17.0",
+    "fsspec": "2026.7.0",
+    "kagglesdk": "0.1.37",
+    "anyio": "4.14.2",
+    "absl-py": "2.5.0",
+    "tqdm": "4.70.1",
+    "tflite": "2.18.0",
+    "h11": "0.16.0",
+    "mdurl": "0.1.2",
+    "mpmath": "1.3.0",
+    "PyYAML": "6.0.3",
+    "litert-lm-builder": "0.17.0",
+    "idna": "3.19",
+    "certifi": "2026.7.22",
+    "safetensors": "0.9.0rc0",
+    "Jinja2": "3.1.6",
+    "hf-xet": "1.6.1a0",
+    "markdown-it-py": "4.2.0",
+    "annotated-doc": "0.0.5",
+    "MarkupSafe": "3.0.3",
+    "multipledispatch": "1.0.0",
+    "kagglehub": "1.0.2",
+    "tabulate": "0.10.0",
+    "flatbuffers": "25.12.19",
+    "xdsl": "0.28.0",
+    "typing_extensions": "4.12.2",
+    "urllib3": "2.7.0",
+    "httpx": "0.28.1",
+    "ml_dtypes": "0.6.0",
+    "regex": "2026.9.10",
+    "typer": "0.27.2",
+    "pillow": "12.3.0",
+    "protobuf": "7.36.1",
+    "wadler_lindig": "0.1.7",
+    "scipy": "1.18.1",
+    "torchao": "0.17.0"
+  },
+  "cases": [
+    {
+      "name": "fp32-t1",
+      "diagnostic": false,
+      "export_origin": "fp32-t1",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": false,
+        "max_abs_error": 0.00037384033203125,
+        "max_relative_error": 0.0006048345239832997
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": true,
+        "max_abs_error": 4.6042461576689675e-07,
+        "max_relative_error": 1.1159340603702036e-07
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": false,
+        "max_abs_error": 0.00037412409481984987,
+        "max_relative_error": 0.000605293369631147
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 8.590614051229295e-07,
+        "max_relative_error": 4.5909829616896093e-07
+      },
+      "files": {
+        "actual.npy": "4d3992fda1275041ca332f5d31984d11bdef72fd8681fec38fc7b38223fdf04a",
+        "cpu.stderr.log": "9879c74c2a75dafa6774f1a165bc67217b7e276bd991432a6c024b6f3dc5c5e5",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "export.stderr.log": "d2efe00c3d7043db0168ad635f61c256086179f7d99c47097b442503835757fd",
+        "export.stdout.log": "7afd3a98a8ccbc9ceddb34bf9afa6fdda767c01aa855b524e17d46d804f55f72",
+        "input-0.bin": "6fe83b76dcdd0c531243fa32d62195f7bac4106321118ab6c30faa08c38c78f4",
+        "input-1.bin": "51918f4b207b4059f47927ff8f41479fd8078422f9f1c14794909d3f7307a627",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "model-inspection.json": "de3fd518daca55c273e442d1dd90109fe136d01d5b75e5020bcee6dbd76d6142",
+        "model.tflite": "cb04b7aef6bcbe2bf2d68955f5495f878ea8ae91656aa00b3dfb97716b26eddc",
+        "oracle-gelu-tanh.npy": "a9a6da24c3f48bc0680b31e12f943d2ceafa06882a0aac2083348d829d65d9cf",
+        "oracle-gelu.npy": "fb1c1d12c93ee7f2ef580e0f85b0af812dbe48cbf7f1164e6ec60f8fd5a52538",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d",
+        "torch-reference.npy": "b63b4216a89d7316880ee13218ff69f6723ecb6d496ac38d826f75bdd96052d7"
+      }
+    },
+    {
+      "name": "fp32-t1-diagnostic-tanh",
+      "diagnostic": true,
+      "export_origin": "fp32-t1",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "max_relative_error": 9.643407850035146e-08
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": false,
+        "max_abs_error": 0.0003737423109324567,
+        "max_relative_error": 0.0006050418737530238
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": true,
+        "max_abs_error": 3.822242469198045e-07,
+        "max_relative_error": 5.555323317772163e-07
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 8.590614051229295e-07,
+        "max_relative_error": 4.5909829616896093e-07
+      },
+      "files": {
+        "actual.npy": "5b790fd5663a4f4c8d563fb6f3c82bae890999ad7e6d811d7fc6a93d7ae5e5ec",
+        "cpu.stderr.log": "80765197ac1be3ad87d14bbb7b4cc6479a7a07890b4a94c820b7c2166d999936",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "input-0.bin": "6fe83b76dcdd0c531243fa32d62195f7bac4106321118ab6c30faa08c38c78f4",
+        "input-1.bin": "51918f4b207b4059f47927ff8f41479fd8078422f9f1c14794909d3f7307a627",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "model-inspection.json": "e84fc1a82a6a48aecc50e04dbf5f356a46a54a48e5633d6ce07a8dd568484ae9",
+        "model.tflite": "ad7d46ba6a16bf97f4c5f630f9c89f249f8214c59663fe879f610fddadafd1f6",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d"
+      }
+    },
+    {
+      "name": "fp32-t2",
+      "diagnostic": false,
+      "export_origin": "fp32-t2",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": false,
+        "max_abs_error": 0.0009872913360595703,
+        "max_relative_error": 0.0006048345239832997
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": true,
+        "max_abs_error": 2.4582572688558457e-07,
+        "max_relative_error": 1.1159340603702036e-07
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": false,
+        "max_abs_error": 0.0009872512414674794,
+        "max_relative_error": 0.000605293369631147
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 8.590614051229295e-07,
+        "max_relative_error": 4.5909829616896093e-07
+      },
+      "files": {
+        "actual.npy": "8ed8e8aaf71ae29afab99d4f680153dbd7acdb77ed74fd93f29c7dbc139e3470",
+        "cpu.stderr.log": "9380ea1f9aa6e77b6d9e3b1402955fdb5d5fdf85a46b662ba28d2759908a1f8d",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "export.stderr.log": "e9d28703be6efb1e90ace7488ed46468970cc6f6f1d0049c01a9d117439b8cf4",
+        "export.stdout.log": "647a2b8bf3dcd9ab972b7925dc6a99b45062a46cb1edbeee9761f8870a2001f5",
+        "input-0.bin": "d32e0c31afa2209bbd46e86042a964546d7083ac775ab1d21f3071b8f2cccd15",
+        "input-1.bin": "a985bea21b75da082578bb52456f13358f124251c49c26668db30c11e252d3b7",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "model-inspection.json": "9facd5b85e1f4c85379f8e7a044eec26a03b4e4f8ff5613744f4895aa82fc436",
+        "model.tflite": "ef1097089cd24eafd796a1fc6fb95d529b50f53f5c407c7ab8c3506f7d70aae3",
+        "oracle-gelu-tanh.npy": "40c9d481d1460c146e4904a458f0618fafa062bcb54fda3cc0d4a7dfad8119a4",
+        "oracle-gelu.npy": "6925631b0a29eb8cc14b7e6063d15ae261f482644dd53b779a33129f797f5bd0",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d",
+        "torch-reference.npy": "25c490da02f891e7ccaf770edcceebf8fbd0e69e18e8bebbff77044f850707e3"
+      }
+    },
+    {
+      "name": "fp32-t2-diagnostic-tanh",
+      "diagnostic": true,
+      "export_origin": "fp32-t2",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "max_relative_error": 9.643407850035146e-08
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": false,
+        "max_abs_error": 0.000987223170260343,
+        "max_relative_error": 0.0006050418737530238
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": true,
+        "max_abs_error": 4.970209492860533e-07,
+        "max_relative_error": 5.555323317772163e-07
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 8.590614051229295e-07,
+        "max_relative_error": 4.5909829616896093e-07
+      },
+      "files": {
+        "actual.npy": "934448f9ef1f049410ab960205876fab1494d0f1c8004f6cddc56bcc96406ba2",
+        "cpu.stderr.log": "da90ecd699546b6fc45e64afbc329ea31678a09ea7ae2a03c6cd6805e214dfe5",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "input-0.bin": "d32e0c31afa2209bbd46e86042a964546d7083ac775ab1d21f3071b8f2cccd15",
+        "input-1.bin": "a985bea21b75da082578bb52456f13358f124251c49c26668db30c11e252d3b7",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "model-inspection.json": "c5b8482804b033da19d676a40e7e28d3523a183fb3e447c8e87bbb11cc99d83b",
+        "model.tflite": "d49ed64c57915d822a8527c2420b51d31e8650290acd3e19034c4f1f571ce132",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d"
+      }
+    },
+    {
+      "name": "int8-t1",
+      "diagnostic": false,
+      "export_origin": "int8-t1",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": false,
+        "max_abs_error": 0.0003738999366760254,
+        "max_relative_error": 0.0005715287406928837
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": true,
+        "max_abs_error": 3.7072897240975067e-07,
+        "max_relative_error": 5.670061099336552e-07
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": false,
+        "max_abs_error": 0.00037439272978545546,
+        "max_relative_error": 0.0005722815727025827
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 1.0194521316009286e-06,
+        "max_relative_error": 7.532636006133015e-07
+      },
+      "files": {
+        "actual.npy": "8a81db9e491793cb87e02788c7c87f7781591bfeebbfb4574db693d4569992f5",
+        "cpu.stderr.log": "bff28f730fd95da6ac34cafa2ceb6ccf8d6adfbc594eef54b7008ec2cbc3a9e3",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "export.stderr.log": "16d150948ffa3fc7b781025959cad06686e166d0e9aa83b119b4280def52ca97",
+        "export.stdout.log": "1e696ab15d7032a8b3db1731481b65a1c9c830679d174d109dc5d630b749034a",
+        "input-0.bin": "6fe83b76dcdd0c531243fa32d62195f7bac4106321118ab6c30faa08c38c78f4",
+        "input-1.bin": "51918f4b207b4059f47927ff8f41479fd8078422f9f1c14794909d3f7307a627",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "model-inspection.json": "93536fc2ed01253dad2060919e7eb6de80aa1244e3ae6c753f892c8cffac67de",
+        "model.tflite": "a5bce256348c01353ba46a438c87a1daba11d6e7a2770818be6d91bae14b23e0",
+        "oracle-gelu-tanh.npy": "7c0850477f6b21d1f3f9140b7433f49df0fccb9769180c32df0612f8c69dd6a1",
+        "oracle-gelu.npy": "6eee8aa0bf7b5df8bf70858954ed78f9d1d885ee1f845cc1e0c90d64f278a77c",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d",
+        "torch-reference.npy": "abf2be48d73faf94bc34fef1036bb6efbf6585a207c0ae6b3acf3b2c8aa655e6"
+      }
+    },
+    {
+      "name": "int8-t1-diagnostic-tanh",
+      "diagnostic": true,
+      "export_origin": "int8-t1",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": true,
+        "max_abs_error": 9.5367431640625e-07,
+        "max_relative_error": 6.377651970979059e-07
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": false,
+        "max_abs_error": 0.0003746878981618629,
+        "max_relative_error": 0.0005730610321471268
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": true,
+        "max_abs_error": 5.426149733978036e-07,
+        "max_relative_error": 1.1549886863278391e-07
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 1.0194521316009286e-06,
+        "max_relative_error": 7.532636006133015e-07
+      },
+      "files": {
+        "actual.npy": "b104695dab5f28c29da4bf21bac6eb1f8214cbe4c3ff05e07b526b723d33c43a",
+        "cpu.stderr.log": "29feb665e9821a6808bc6b9853f5e115d138c7de714956069d211ae9ea4c524e",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "input-0.bin": "6fe83b76dcdd0c531243fa32d62195f7bac4106321118ab6c30faa08c38c78f4",
+        "input-1.bin": "51918f4b207b4059f47927ff8f41479fd8078422f9f1c14794909d3f7307a627",
+        "input-2.bin": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+        "model-inspection.json": "4a48e5d6caeaee6e18b761ecf9c1e000d66eb68a453a6e5859b61fd91686672a",
+        "model.tflite": "550f7a1a1db1193fcc1226469c86a91feafe7e8a51c7f998e9eb7e465223021b",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d"
+      }
+    },
+    {
+      "name": "int8-t2",
+      "diagnostic": false,
+      "export_origin": "int8-t2",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": false,
+        "max_abs_error": 0.0009813308715820312,
+        "max_relative_error": 0.0005715287406928837
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": true,
+        "max_abs_error": 3.7072897240975067e-07,
+        "max_relative_error": 5.670061099336552e-07
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": false,
+        "max_abs_error": 0.0009812577409347156,
+        "max_relative_error": 0.0005722815727025827
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 1.0194521316009286e-06,
+        "max_relative_error": 7.532636006133015e-07
+      },
+      "files": {
+        "actual.npy": "6fa3211e8de25fc04a1f293954018a0a5c7fb8362c0ea2e66e4b106e8a7075c7",
+        "cpu.stderr.log": "743d093db659ce45ec06ea74be4629193039100e7eb4f2d4e5693755ddad0ec9",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "export.stderr.log": "f08bf64e868f76087fcf28e943117dccdd8412b681d2c66eaeb8e9072a78af69",
+        "export.stdout.log": "4b7be9173d2d2067e457b08d5ba191795d630e0ed5f7a70c77873eb3ba38664a",
+        "input-0.bin": "d32e0c31afa2209bbd46e86042a964546d7083ac775ab1d21f3071b8f2cccd15",
+        "input-1.bin": "a985bea21b75da082578bb52456f13358f124251c49c26668db30c11e252d3b7",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "model-inspection.json": "c5408ebb6b7f56cac8bf038f7b98952a17a8ea73716306470310a680960fa2cc",
+        "model.tflite": "3d3de42f8f0105e4affa396c034756dd8dcfc57d9a0adaa5f0a4867d318706d0",
+        "oracle-gelu-tanh.npy": "fa7604c5503262bd488e3592efdd5bf2813ef4b5a5369e763a58a9a4c24ba2bf",
+        "oracle-gelu.npy": "069948855c187889272d5b67e952355ac772c721a49fa21dcca0f6884923c6da",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d",
+        "torch-reference.npy": "81645705a19f7a7a371610bd0b76fff3142cb15b0b2d7552c1fd0ba5ede11a4c"
+      }
+    },
+    {
+      "name": "int8-t2-diagnostic-tanh",
+      "diagnostic": true,
+      "export_origin": "int8-t2",
+      "cpu_returncode": 0,
+      "invoke_completed": true,
+      "cpu_vs_torch": {
+        "matches": true,
+        "max_abs_error": 9.5367431640625e-07,
+        "max_relative_error": 7.288745109690353e-07
+      },
+      "cpu_vs_exact_gelu": {
+        "matches": false,
+        "max_abs_error": 0.000981346736897315,
+        "max_relative_error": 0.000573152193616241
+      },
+      "cpu_vs_tanh_gelu": {
+        "matches": true,
+        "max_abs_error": 5.426149733978036e-07,
+        "max_relative_error": 1.418217643369889e-07
+      },
+      "torch_vs_tanh_oracle": {
+        "matches": true,
+        "max_abs_error": 1.0194521316009286e-06,
+        "max_relative_error": 7.532636006133015e-07
+      },
+      "files": {
+        "actual.npy": "48b12dd3ef9e6b3d21469c4545ef143fcff142bfc3c83af4926495443c2eb313",
+        "cpu.stderr.log": "2afdaca0c6af696ad97e86b37672c18af8dd7c7ff9c994337335abb5d796cac0",
+        "cpu.stdout.log": "1ce00f207b888accbe370a0c26ccf9bc546307f5f197a001e15b9c00e55d1641",
+        "input-0.bin": "d32e0c31afa2209bbd46e86042a964546d7083ac775ab1d21f3071b8f2cccd15",
+        "input-1.bin": "a985bea21b75da082578bb52456f13358f124251c49c26668db30c11e252d3b7",
+        "input-2.bin": "1066d714b87c7e4579867e8ea219fa264cd2b30c7b0bc897fd071f16354d4865",
+        "model-inspection.json": "1e414f634a93a629b4d915199bef023af2ad59835cf363e83b9dd8fe2ae33332",
+        "model.tflite": "e636698290bf032aa3e9482e8667a9d2c80e4531f853847f67fa08593e1bd251",
+        "runtime.json": "7397980434e5b417c2e197e4244d54142baec792d515880fd52113dae7ecb06d"
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic fixed routing; no router, attention, KV cache or generation.",
+    "LiteRT C ABI (libLiteRt.dylib).",
+    "CPU only; no performance, memory, quality or GPU/NPU measurements.",
+    "Attribute-modified models are diagnostic copies, not official exporter output."
+  ],
+  "finished_at_utc": "2026-12-12T15:59:44.141313+00:00"
+}

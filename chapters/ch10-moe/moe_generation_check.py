@@ -6,6 +6,7 @@ creates one engine and fresh conversations; guard conditions are unchanged.
 Callback arrival is a client-visible event, not a per-token timestamp.
 """
 import argparse
+import ctypes
 import hashlib
 import importlib.metadata
 import json
@@ -66,14 +67,20 @@ def worker(args):
                     result['generations'].append(item)
                     result['phase']='generation';checkpoint()
                     q=queue.Queue();lib=conversation._lib;started=time.monotonic()
+                    from litert_lm._ffi import get_checked
                     def receive(unused,chunk):
                         # Copy borrowed C strings inside the callback, then queue Python values.
-                        error=lib.litert_lm_stream_chunk_get_error(chunk)
-                        content=lib.litert_lm_stream_chunk_get_text(chunk)
-                        q.put(dict(elapsed_seconds=time.monotonic()-started,
-                                   error=error.decode('utf-8') if error else None,
-                                   message=content.decode('utf-8') if content else '',
-                                   is_final=bool(lib.litert_lm_stream_chunk_is_final(chunk))))
+                        try:
+                            error=get_checked(lib,'litert_lm_stream_chunk_get_error',ctypes.c_char_p,chunk)
+                            content=get_checked(lib,'litert_lm_stream_chunk_get_text',ctypes.c_char_p,chunk)
+                            is_final=bool(get_checked(lib,'litert_lm_stream_chunk_is_final',ctypes.c_bool,chunk))
+                            q.put(dict(elapsed_seconds=time.monotonic()-started,
+                                       error=error.decode('utf-8') if error else None,
+                                       message=content.decode('utf-8') if content else '',
+                                       is_final=is_final))
+                        except Exception as exc:
+                            q.put(dict(elapsed_seconds=time.monotonic()-started,
+                                       error=f'callback error: {exc}',message='',is_final=True))
                     callback=STREAM_CALLBACK_TYPE(receive)
                     # The frozen C API inherits sampler/thinking/output limits from this conversation.
                     payload=json.dumps(dict(role='user',content=[dict(type='text',text=args.prompt)]))
@@ -136,7 +143,11 @@ def main():
     if digest!=args.sha256:raise ValueError('Full model hash mismatch; engine not started')
     import litert_lm
     library=Path(litert_lm.__file__).parent/'liblitert-lm.dylib'
-    assert importlib.metadata.version('litert-lm-api')=='0.17.0'
+    _pkgs={}
+    for _p in ['litert-lm','litert-lm-api','litert-lm-builder']:
+        try: _pkgs[_p]=importlib.metadata.version(_p)
+        except importlib.metadata.PackageNotFoundError: pass
+    assert 'litert-lm' in _pkgs, 'litert-lm package is required'
     command=[sys.executable,str(Path(__file__).resolve()),'--worker','--model',str(args.model),
              '--sha256',digest,'--output',str(args.output),'--cache',str(args.cache),
              '--context',str(args.context),'--output-tokens',str(args.output_tokens),'--prompt',args.prompt,

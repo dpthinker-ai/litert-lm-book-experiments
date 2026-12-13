@@ -11,7 +11,9 @@ Upstream optimization PRs referenced in Chapter 11:
 """
 
 import argparse
+import inspect
 import os
+import sys
 import time
 import litert_lm
 
@@ -35,6 +37,15 @@ def main() -> None:
         help="Disable Metal residency set (reproduces baseline SSD paging on 24 GB Mac).",
     )
     args = parser.parse_args()
+
+    engine_params = inspect.signature(litert_lm.Engine.__init__).parameters
+    if "gpu_enable_metal_residency_set" not in engine_params:
+        raise SystemExit(
+            "Error: installed litert_lm.Engine does not expose 'gpu_enable_metal_residency_set'.\n"
+            "Chapter 11 Optimization 1 requires a build containing LiteRT-LM#4959 (or the local patch "
+            "described in chapters/ch11-qwen4-tuning/README.md). Vanilla litert-lm-nightly 0.21.0.dev20261203 "
+            "does not expose this argument."
+        )
 
     litert_lm.set_min_log_severity(litert_lm.LogSeverity.ERROR)
 

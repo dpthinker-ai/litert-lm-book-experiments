@@ -6,12 +6,13 @@
 
 ```bash
 tmp/v0.20.0-venv/bin/python chapters/ch04-tokenization/ch4_tokens.py \
-  --model tmp/bench-v0.20.0-e2b/model.litertlm --out data/v0.20.0/mac-e2b-tokens-v0.20.0
+  --model tmp/bench-v0.20.0-e2b/model.litertlm --out /tmp/ch4-tokens-recheck
 tmp/v0.20.0-venv/bin/python common/e2b_vocab.py tmp/e2b/gemma-4-E2B-it.litertlm \
   data/v0.20.0/mac-e2b-tokens-v0.20.0/vocab.json
 tmp/v0.20.0-venv/bin/python chapters/ch04-tokenization/e2b_llm_metadata.py tmp/e2b/gemma-4-E2B-it.litertlm \
   data/v0.20.0/e2b-llm-metadata.json
-python3 derive/ch04_numbers.py
+# 离线核对：表 4-1/4-2/4-3 原始记录位于 data/v0.20.0/mac-e2b-tokens-v0.20.0/tokens.json（早期单章脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 `ch4_tokens.py` 用 `Engine.tokenize` 数 token，即引擎自带的 tokenizer。它先逐条切分对照文本，再把每条文本按第一轮渲染模板，数渲染后的 token。GB 2312 一、二级汉字与几个罕见字符逐个切分，并对第 4 章开头的示例句（“为什么手机上运行的语言模型……”）逐个记下切分出的 token。随后把同一示例句经不带模板的 Session 送入三次，prefill 与 decode 的 token 数从 benchmark 记录读出。最后在 CPU 上做一次两轮对话，记下每轮渲染出的增量文本与会话的 token 数。模板渲染调用 `Conversation.render_message_to_string`，它返回运行时这一轮实际 prefill 的文本。生成用 Python 接口的默认采样配置，两次运行的输出相同。

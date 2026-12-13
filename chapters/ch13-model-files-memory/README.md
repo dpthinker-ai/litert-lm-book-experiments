@@ -12,8 +12,8 @@ tmp/v0.20.0-venv/bin/python chapters/ch13-model-files-memory/mac_memory.py \
   --model tmp/bench-v0.20.0-e2b/model.litertlm --out data/v0.20.0/mac-e2b-ch12-memory-v0.20.0
 python3 chapters/ch13-model-files-memory/android_memory.py --serial <设备序列号> \
   --out data/v0.20.0/android-e2b-ch12-memory-v0.20.0
-python3 derive/ch12_numbers.py
-python3 derive/fig_12_1.py && python3 derive/fig_12_2.py
+# v0.20.0 内存与段目录原始记录见 data/v0.20.0/mac-e2b-ch12-memory-v0.20.0/manifest.json、data/v0.20.0/android-e2b-ch12-memory-v0.20.0/summary.json 与 data/static/e2b-sections.json（早期单章与制图脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 段目录只做静态解析，不运行模型：用 `litert_lm_builder` 读文件头，记录每一段的类型、字节范围与键值项，TFLite 段另用 tflite 2.18.0 读出 signature。Mac 的内存读数由 `chapters/ch13-model-files-memory/mac_memory.py` 采集：在创建 Engine、prefill、decode 之后与释放 Engine 之后，记录 `footprint`、`ps` 的 RSS、`vmmap` 的映射与整机 `vm_stat`。缓存文件列表由 `chapters/ch13-model-files-memory/e2b_cache_files.py` 列出两台设备上模型旁的缓存文件。

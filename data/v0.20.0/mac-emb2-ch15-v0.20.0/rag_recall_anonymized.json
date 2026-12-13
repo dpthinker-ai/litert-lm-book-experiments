@@ -1,0 +1,1291 @@
+{
+  "model": "litert-community/embeddinggemma-2-740m-litert-lm",
+  "model_revision": "66011bd4",
+  "litert_lm_version": "0.20.0",
+  "backend": "CPU(thread_count=8)",
+  "num_docs": 30,
+  "num_queries": 15,
+  "format_templates": {
+    "with_prefix": {
+      "doc": "title: {title} | text: {content}",
+      "query": "task: search result | query: {query}"
+    },
+    "no_prefix": {
+      "doc": "{title}：{content}",
+      "query": "{query}"
+    }
+  },
+  "note": "Private Chinese corpus text omitted by author decision; per-query anonymized ranks and margins allow full offline recomputation of Table 15-5.",
+  "records": [
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.082303
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.001681
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.055111
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.123917
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.02297
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.062831
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.111438
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.079377
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.111259
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 7,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.039696
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.188009
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.042319
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.141848
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.045968
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 768,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.109888
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.085456
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.004442
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.054763
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.124543
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.027604
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.058307
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.102722
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.081225
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.091289
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 8,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.040662
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.182348
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.052028
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.137712
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.049949
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 512,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.108071
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.084995
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -2.5e-05
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.038433
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.113289
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 3,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.034674
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.073209
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.105801
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.078337
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.110878
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 13,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.073856
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.171047
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.051227
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.122136
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.052987
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 256,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.112198
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.067698
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -2.7e-05
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.045307
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.059804
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 3,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.014061
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.05631
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.040429
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.060704
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.077302
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 17,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.088612
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.110533
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.029643
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.085078
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.028558
+    },
+    {
+      "mode": "with_prefix",
+      "dim": 128,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.084617
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.064716
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 3.9e-05
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.050861
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.114618
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.008505
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.02239
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.060279
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.074406
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.108267
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 3,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.01042
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.120643
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.042305
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.099295
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.044391
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 768,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.113602
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.058151
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.004822
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.052515
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.109882
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.007107
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.0203
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.057145
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.070914
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.086176
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 4,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.008049
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.112898
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.051069
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.093718
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.046223
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 512,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.110202
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.070039
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.001207
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.04601
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.103651
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.003834
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.050424
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.063315
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.061203
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.092014
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 5,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.028788
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.115739
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.036655
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.080921
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.049263
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 256,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.10269
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q01",
+      "gold_doc_id": "d03",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.047927
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q02",
+      "gold_doc_id": "d11",
+      "gold_rank": 2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "margin": -0.00385
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q03",
+      "gold_doc_id": "d10",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.037229
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q04",
+      "gold_doc_id": "d14",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.064979
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q05",
+      "gold_doc_id": "d16",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.00641
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q06",
+      "gold_doc_id": "d17",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.034735
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q07",
+      "gold_doc_id": "d18",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.020813
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q08",
+      "gold_doc_id": "d19",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.056915
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q09",
+      "gold_doc_id": "d07",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.060887
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q10",
+      "gold_doc_id": "d29",
+      "gold_rank": 7,
+      "top1_hit": false,
+      "top3_hit": false,
+      "margin": -0.035839
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q11",
+      "gold_doc_id": "d22",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.07068
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q12",
+      "gold_doc_id": "d23",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.025944
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q13",
+      "gold_doc_id": "d13",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.059335
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q14",
+      "gold_doc_id": "d15",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.016672
+    },
+    {
+      "mode": "no_prefix",
+      "dim": 128,
+      "query_id": "q15",
+      "gold_doc_id": "d30",
+      "gold_rank": 1,
+      "top1_hit": true,
+      "top3_hit": true,
+      "margin": 0.074315
+    }
+  ],
+  "summary": {
+    "with_prefix": {
+      "768": {
+        "r1_hits": 13,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.8667,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.0729
+      },
+      "512": {
+        "r1_hits": 13,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.8667,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.071
+      },
+      "256": {
+        "r1_hits": 12,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.8,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.0671
+      },
+      "128": {
+        "r1_hits": 12,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.8,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.0429
+      }
+    },
+    "no_prefix": {
+      "768": {
+        "r1_hits": 14,
+        "r3_hits": 15,
+        "n": 15,
+        "recall_at_1": 0.9333,
+        "recall_at_3": 1.0,
+        "avg_margin": 0.0609
+      },
+      "512": {
+        "r1_hits": 14,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.9333,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.0582
+      },
+      "256": {
+        "r1_hits": 13,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.8667,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.0564
+      },
+      "128": {
+        "r1_hits": 13,
+        "r3_hits": 14,
+        "n": 15,
+        "recall_at_1": 0.8667,
+        "recall_at_3": 0.9333,
+        "avg_margin": 0.0358
+      }
+    }
+  }
+}

@@ -9,8 +9,8 @@ tmp/v0.20.0-venv/bin/python chapters/ch14-multimodal/mac_multimodal.py \
   --model tmp/bench-v0.20.0-e2b/model.litertlm --out data/v0.20.0/mac-e2b-ch13-multimodal-v0.20.0
 python3 chapters/ch14-multimodal/android_multimodal.py --serial <设备序列号> \
   --out data/v0.20.0/android-e2b-ch13-multimodal-v0.20.0
-python3 derive/ch13_numbers.py
-python3 derive/fig_13_2.py
+# 离线复算表 14-3 NPU 多模态编码耗时（表 14-1/14-2 原始记录见对应目录 manifest.json / summary.json；早期制图脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 输入有两份：`fixtures/vision/shapes.png`（640 × 480，从左到右为红色正方形、蓝色圆形与绿色三角形），以及 `fixtures/multimodal/speech.wav`。后者由 macOS 的 `say` 合成、`afconvert` 转为 16 kHz 单声道，时长 5.109 s，原文与命令记录在同目录的 `fixture.json`。五个条件为：不带图的同一提示词、预算 70、140、280 的图像请求，以及要求转写的语音请求。主干与视觉编码器用 GPU，音频编码器用 CPU，最大上下文长度 4096，生成到模型的停止 token。

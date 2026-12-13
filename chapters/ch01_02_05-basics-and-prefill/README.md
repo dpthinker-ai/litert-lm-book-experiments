@@ -31,7 +31,8 @@ adb -s "$SERIAL" pull /data/local/tmp/qnn-inspect/info.json \
 python3 chapters/ch01_02_05-basics-and-prefill/e2b_npu_context_info.py summarize \
   data/v0.20.0/e2b-npu-context-binary-info.json \
   tmp/e2b/npu-main-context.dispatch.json data/v0.20.0/e2b-npu-context-summary.json
-for s in ch02_numbers ch05_numbers fig_2_4 fig_5_2 fig_5_3; do python3 "derive/$s.py"; done
+python3 derive/recompute_v020.py
+python3 derive/ch02_numbers.py
 ```
 
 `mac_e2b_steady.py` 在第一行检查供电（非交流电即退出），共测 16 个条件，每个条件先预热 1 个进程、再测 3 个进程，每进程在同一 Engine 上连续发两次请求并取第二次：主测试批次为 CPU（8 线程）与 GPU 各取 prefill 256、1024、3072，最大上下文长度 4096，decode 128；CPU 另做 prefill 长度扫描（100、250、500、1000、2000、3000、3900 个 token，decode 32）与最大上下文长度扫描（1024、2048、8192，prefill 256）。手机的吞吐与 TTFT 取自第五节 `iterations` 批次（`android-e2b-ch3-iterations-v0.20.0`）的第二次请求。`android_sustained.py` 采集第 1 章的持续运行：每种后端先等热状态为 0、电池不高于 36 °C，再无间隔连续运行 900 s（每次 prefill 128、decode 1024 个 token），记录每次运行后的吞吐、系统热状态与温度传感器读数，未记录功率；CPU 段另设热状态达到 4 即停机的保护，实际未触发。`android_npu_stages_iter.py` 在 NPU 的 prefill 256、1024、3072 条件下开启 `--enable_npu_debug_logging=true` 与 `--num_iterations=2`，按第五节的新门控条件运行；NPU 执行器在每次会话重置时打印并清零分环节累计耗时，汇总脚本将第二次请求的分段记录折算为每次 `prefill_128` 调用与每个 decode token 的耗时。

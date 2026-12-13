@@ -1,0 +1,204 @@
+{
+  "matryoshka": {
+    "cpu": {
+      "init_ms": 104.75,
+      "dims": {
+        "768": {
+          "median_ms": 43.86,
+          "min_ms": 42.87,
+          "max_ms": 44.45,
+          "len": 768
+        },
+        "512": {
+          "median_ms": 43.77,
+          "min_ms": 43.07,
+          "max_ms": 53.14,
+          "len": 512
+        },
+        "256": {
+          "median_ms": 43.4,
+          "min_ms": 43.01,
+          "max_ms": 43.73,
+          "len": 256
+        },
+        "128": {
+          "median_ms": 43.59,
+          "min_ms": 43.39,
+          "max_ms": 44.01,
+          "len": 128
+        }
+      },
+      "max_abs_diff_vs_manual_trunc": {
+        "512": 2.9802322387695312e-08,
+        "256": 2.9802322387695312e-08,
+        "128": 5.960464477539063e-08
+      }
+    },
+    "gpu": {
+      "init_ms": 2569.06,
+      "dims": {
+        "768": {
+          "median_ms": 12.49,
+          "min_ms": 12.2,
+          "max_ms": 13.73,
+          "len": 768
+        },
+        "512": {
+          "median_ms": 12.7,
+          "min_ms": 12.46,
+          "max_ms": 13.24,
+          "len": 512
+        },
+        "256": {
+          "median_ms": 12.44,
+          "min_ms": 12.42,
+          "max_ms": 12.66,
+          "len": 256
+        },
+        "128": {
+          "median_ms": 12.63,
+          "min_ms": 12.35,
+          "max_ms": 13.08,
+          "len": 128
+        }
+      },
+      "max_abs_diff_vs_manual_trunc": {
+        "512": 8.940696716308594e-08,
+        "256": 2.9802322387695312e-08,
+        "128": 5.960464477539063e-08
+      }
+    }
+  },
+  "length_ladder": {
+    "cpu": {
+      "~25tok (sig 128)": {
+        "chars": 36,
+        "median_ms": 44.0
+      },
+      "~100tok (sig 128)": {
+        "chars": 144,
+        "median_ms": 43.85
+      },
+      "~200tok (sig 256)": {
+        "chars": 288,
+        "median_ms": 61.24
+      },
+      "~400tok (sig 512)": {
+        "chars": 576,
+        "median_ms": 106.41
+      },
+      "~800tok (sig 1024)": {
+        "chars": 1152,
+        "median_ms": 203.57
+      }
+    },
+    "gpu": {
+      "~25tok (sig 128)": {
+        "chars": 36,
+        "median_ms": 12.9
+      },
+      "~100tok (sig 128)": {
+        "chars": 144,
+        "median_ms": 12.55
+      },
+      "~200tok (sig 256)": {
+        "chars": 288,
+        "median_ms": 19.01
+      },
+      "~400tok (sig 512)": {
+        "chars": 576,
+        "median_ms": 34.98
+      },
+      "~800tok (sig 1024)": {
+        "chars": 1152,
+        "median_ms": 81.12
+      }
+    }
+  },
+  "overflow_strategy": {
+    "cpu": {
+      "TRUNCATE": {
+        "median_ms": 200.66
+      },
+      "CHUNK_AND_AVERAGE": {
+        "median_ms": 399.25
+      }
+    },
+    "gpu": {
+      "TRUNCATE": {
+        "median_ms": 81.81
+      },
+      "CHUNK_AND_AVERAGE": {
+        "median_ms": 155.83
+      }
+    }
+  },
+  "batch_scaling": {
+    "cpu": {
+      "1": {
+        "total_ms": 50.43,
+        "per_item_ms": 50.43
+      },
+      "4": {
+        "total_ms": 207.74,
+        "per_item_ms": 51.94
+      },
+      "8": {
+        "total_ms": 414.72,
+        "per_item_ms": 51.84
+      },
+      "16": {
+        "total_ms": 823.28,
+        "per_item_ms": 51.45
+      }
+    },
+    "gpu": {
+      "1": {
+        "total_ms": 11.76,
+        "per_item_ms": 11.76
+      },
+      "4": {
+        "total_ms": 49.87,
+        "per_item_ms": 12.47
+      },
+      "8": {
+        "total_ms": 99.98,
+        "per_item_ms": 12.5
+      },
+      "16": {
+        "total_ms": 189.37,
+        "per_item_ms": 11.84
+      }
+    }
+  },
+  "vector_scan": {
+    "10000": {
+      "768": {
+        "median_ms": 0.226,
+        "size_mb": 30.72
+      },
+      "256": {
+        "median_ms": 0.026,
+        "size_mb": 10.24
+      },
+      "128": {
+        "median_ms": 0.023,
+        "size_mb": 5.12
+      }
+    },
+    "100000": {
+      "768": {
+        "median_ms": 2.233,
+        "size_mb": 307.2
+      },
+      "256": {
+        "median_ms": 0.664,
+        "size_mb": 102.4
+      },
+      "128": {
+        "median_ms": 0.302,
+        "size_mb": 51.2
+      }
+    }
+  }
+}

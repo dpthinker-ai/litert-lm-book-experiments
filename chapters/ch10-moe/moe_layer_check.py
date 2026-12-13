@@ -13,6 +13,7 @@ import hashlib
 import importlib.metadata
 import json
 import math
+import os
 import platform
 import subprocess
 import sys
@@ -24,8 +25,8 @@ import numpy as np
 import tflite
 
 ROOT = Path(__file__).resolve().parents[2]
-PIN = '9fe5be45564c868408e6514c8aabb83e211a0911'
-DEFAULT_LIB = ROOT / 'tmp/upgrade-v0.17.0-venv/lib/python3.12/site-packages/litert_lm/liblitert-lm.dylib'
+PIN = 'bf49eb62406d15948261a840c9dcd8e4f13b478c'
+DEFAULT_LIB = Path(os.environ.get('LITERT_CAPI_LIB', 'libLiteRt.dylib'))
 DEFAULT_OUT = ROOT / 'data/moe-synthetic/moe-layer'
 
 
@@ -266,7 +267,7 @@ def main():
     cases += [('int4',2,'gelu','int8_storage')]
     if args.quick:cases=cases[:1]
     manifest=dict(started_at_utc=datetime.now(timezone.utc).isoformat(),library=str(args.library),library_sha256=sha(args.library),
-                  analysis_source_commit=PIN,execution_kind='prebuilt LiteRT-LM 0.17.0 C ABI; not a local build of the pinned source',
+                  analysis_source_commit=PIN,execution_kind=f'LiteRT C ABI ({args.library.name})',
                   python=sys.version,platform=platform.platform(),machine=platform.machine(),
                   packages={p:importlib.metadata.version(p) for p in ('numpy','flatbuffers','tflite')},
                   script_sha256=sha(__file__),argv=sys.argv,cases=[],limitations=[

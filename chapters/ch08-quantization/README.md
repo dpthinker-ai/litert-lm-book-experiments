@@ -10,7 +10,6 @@ uv run --with tflite==2.18.0 --with numpy python chapters/ch08-quantization/e2b_
 uv run --with tflite==2.18.0 --with numpy python chapters/ch08-quantization/ch8_group_error.py \
   tmp/e2b/gemma-4-E2B-it.litertlm data/v0.20.0/ch8-group-error.json
 python3 derive/ch08_numbers.py
-python3 derive/fig_8_1.py && python3 derive/fig_8_2.py
 ```
 
 `e2b_quant.py` 遍历 decode signature 的全部全连接层，记下激活、权重与输出的存储类型，以及激活与输出的 scale。权重另记形状、scale 的个数与所在的维度，以及零点是否全为 0。它还统计每种位宽的权重用到各个整数等级的次数：INT4 与 INT2 从字节中拆出，拆分顺序不影响计数。两张查找表所在的段按同样的方法记录。存储类型不说明后端实际执行的精度。

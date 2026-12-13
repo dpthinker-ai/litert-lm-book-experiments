@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-12-12T15:57:36.373554+00:00",
+  "serial": "<REDACTED>",
+  "device_dir": "/data/local/tmp/litertlm-v020",
+  "model": "model-e2b.litertlm",
+  "prefill_tokens": 128,
+  "decode_tokens": 64,
+  "num_iterations": 2,
+  "max_num_tokens": 4096,
+  "runs": 3,
+  "device_files_sha256": "fb6fd3929871a3bbd4b4fab4273dced322cc693668fdb92dab18ae457f2caf36  litert_lm_advanced_main\n2da0df6015f9376e3c22bfea8858e18e1c4ca1fd31fca80f8b0974aed74f38be  libLiteRt.so\n181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c  model-e2b.litertlm",
+  "finished_utc": "2026-12-12T16:02:35.943578+00:00"
+}

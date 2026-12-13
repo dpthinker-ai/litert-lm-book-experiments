@@ -75,7 +75,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--corpus", type=Path, default=Path("experiments/ch4_parallel_zh_en.json"))
+    parser.add_argument("--corpus", type=Path, default=Path(__file__).resolve().parent / "ch4_parallel_zh_en.json")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     engine = litert_lm.Engine(str(args.model), max_num_tokens=4096, enable_benchmark=True)

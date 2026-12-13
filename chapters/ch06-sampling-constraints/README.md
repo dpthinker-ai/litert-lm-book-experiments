@@ -11,8 +11,8 @@ tmp/v0.20.0-venv/bin/python chapters/ch06-sampling-constraints/ch6_constrained_e
   --model tmp/bench-v0.20.0-e2b/model.litertlm \
   --sampling data/v0.20.0/mac-e2b-sampling-v0.20.0/sampling.json \
   --out data/v0.20.0/mac-e2b-sampling-v0.20.0/constrained-extra.json
-python3 derive/ch06_numbers.py
-python3 derive/fig_6_1.py && python3 derive/fig_6_2.py && python3 derive/fig_6_3.py
+# 离线复算第 6 章表 6-1 真机采样对照（Mac 采样与约束解码原始记录位于 data/v0.20.0/mac-e2b-sampling-v0.20.0/{sampling.json,constrained-extra.json}；早期制图脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 `ch6_sampling.py` 分四部分。第一部分统计下一个 token 的分布。把第 4 章的例子问题按模板渲染，接上默认输出的开头“手机上运行的语言模型”，送入不带会话模板的 Session。每次新建 Session、只生成 1 个 token，随机种子取 1 到 200。采样设置有五组：温度 1.0、0.5、2.0（top-k 1000、top-p 1.0），以及温度 1.0 下的 top-k 2 与 top-p 0.9；另运行一次默认配置。

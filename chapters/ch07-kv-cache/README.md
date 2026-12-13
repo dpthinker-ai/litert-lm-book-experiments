@@ -15,8 +15,8 @@ uv run --with tflite==2.18.0 --with numpy python chapters/ch07-kv-cache/e2b_atte
   tmp/e2b/gemma-4-E2B-it.litertlm data/v0.20.0/e2b-attention-ops.json
 cd experiments && uv run --with tflite==2.18.0 --with numpy python e2b_npu_aux_ops.py \
   ../tmp/e2b/gemma-4-E2B-it_qualcomm_sm8750.litertlm data/<日期>/e2b-npu-aux-ops.json && cd ..
-python3 derive/ch07_numbers.py
-python3 derive/fig_7_1.py && python3 derive/fig_7_2.py && python3 derive/fig_7_3.py
+# v0.20.0 KV 内存、宽度与 GPU 频率原始记录见 data/v0.20.0/{mac-e2b-kv-memory-v0.20.0,android-e2b-ch7-width-v0.20.0,android-e2b-ch7-gpufreq-v0.20.0}（早期单章与制图脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 `ch7_kv_memory.py` 每个条件新开一个进程，读数取 macOS `footprint -p` 报告的进程内存及其分类。它包含 GPU 分配，已映射而未改写的模型文件页不计入。仓库已跟踪的 `ch7_kv_memory.py` 克隆子项直接经 ctypes 调用预 1.0 版 `litert_lm_conversation_clone`；在 LiteRT-LM v0.20.0 上可直接改用 Python SDK 原生 `Conversation.clone()`，或按第二节说明适配 C API 1.0/1.1 签名。脚本分三部分：

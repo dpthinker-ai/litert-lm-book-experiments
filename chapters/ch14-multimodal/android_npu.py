@@ -55,10 +55,15 @@ def command(case):
 
 
 def encoder_marks(stderr):
-    """Executor times of the second request's BenchmarkInfo block (vision_executor, audio_executor, ...)."""
-    blocks = stderr.split("BenchmarkInfo:")[1:]
-    block = blocks[1] if len(blocks) > 1 else ""
-    return {name: float(ms) for name, ms in re.findall(r"- (\w+_executor): ([0-9.]+)ms", block)}
+    """Executor times (in ms) of the second request's ordinary BenchmarkInfo block."""
+    blocks = re.split(r"(?m)^.*?(?<!Aggregated )BenchmarkInfo:\s*$", stderr)[1:]
+    if len(blocks) <= 1:
+        return {}
+    block = re.split(r"(?m)^.*Aggregated BenchmarkInfo.*$", blocks[1])[0]
+    out = {}
+    for name, val, unit in re.findall(r"- (\w+_executor): ([0-9.]+)(ms|s)\b", block):
+        out[name] = float(val) * (1000.0 if unit == "s" else 1.0)
+    return out
 
 
 def main():

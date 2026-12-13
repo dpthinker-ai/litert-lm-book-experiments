@@ -11,8 +11,8 @@ python3 chapters/ch09-speculative-mtp/android_ch9_mtp.py --serial <设备序列�
   --out data/v0.20.0/android-e2b-ch9-mtp-v0.20.0
 tmp/v0.20.0-venv/bin/python chapters/ch09-speculative-mtp/mac_ch9_profile.py \
   --model tmp/bench-v0.20.0-e2b/model.litertlm --out data/v0.20.0/mac-e2b-ch9-profile-v0.20.0
-python3 derive/ch09_numbers.py
-python3 derive/fig_9_1.py && python3 derive/fig_9_2.py
+# v0.20.0 MTP 双端原始汇总见 data/v0.20.0/{mac,android}-e2b-ch9-mtp-v0.20.0/summary.json（早期单章与制图脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 合成负载用 benchmark 模式：提示词的 id 补 0 到 1024 个，decode 固定 128 步。故事与代码两条提示词经 Conversation 路径输入，套用聊天模板，采样用引擎默认的贪心，生成到模型的停止 token。最大上下文长度都是 4096，Mac CPU 为 8 线程，手机 CPU 用默认的 4 线程。NPU 包没有 verify signature 与 drafter，不测。在 LiteRT-LM v0.20.0 中，任务层已改为只回退停止符之后的 token（9.5.2 节），Mac GPU 合成负载开启 MTP 时可正常完成（不再像早期版本那样陷入死循环）。

@@ -62,11 +62,11 @@ def main():
               ('add-control','webgpu','fp32')]
     report=dict(started_at_utc=datetime.now(timezone.utc).isoformat(),argv=sys.argv,
         platform=platform.platform(),python=sys.version,library_sha256=sha(args.library),
-        script_sha256=sha(__file__),worker_sha256=sha(ROOT/'experiments/moe_backend_worker.py'),
-        imported_helper_sha256=sha(ROOT/'experiments/moe_layer_check.py'),
+        script_sha256=sha(__file__),worker_sha256=sha(Path(__file__).resolve().parent/'moe_backend_worker.py'),
+        imported_helper_sha256=sha(Path(__file__).resolve().parent/'moe_layer_check.py'),
         source_report_sha256=sha(args.exports/'report.json'),
-        analysis_runtime_commit='9fe5be45564c868408e6514c8aabb83e211a0911',
-        execution_kind='LiteRT-LM 0.17.0 prebuilt library, not a local pinned-source build',
+        analysis_runtime_commit='bf49eb62406d15948261a840c9dcd8e4f13b478c',
+        execution_kind=f'LiteRT C ABI ({args.library.name})',
         packages={p:importlib.metadata.version(p) for p in ['numpy','flatbuffers','ai-edge-litert-nightly']},
         rtol=2e-5,atol=2e-6,cases=[],limitations=[
             'Tiny fixed-routing expert modules; no full model, quality, memory, power or timing benchmark.',
@@ -86,7 +86,7 @@ def main():
             ref=args.exports/original/'torch-reference.npy'
             assert sha(ref)==expected_hashes[original]['torch-reference.npy']
             expected=np.load(ref);np.save(directory/'expected.npy',expected)
-        cmd=[str(args.worker_python),str(ROOT/'experiments/moe_backend_worker.py'),
+        cmd=[str(args.worker_python),str(Path(__file__).resolve().parent/'moe_backend_worker.py'),
              '--directory',str(directory.resolve()),'--library',str(args.library.resolve()),
              '--backend',backend,'--precision',precision]
         try:
@@ -99,7 +99,7 @@ def main():
         entry=dict(name=name,source=source,backend=backend,precision=precision,returncode=code,
             invoke_completed=runtime.get('invoke_completed',False),
             non_cpu_fully_accelerated=runtime.get('non_cpu_fully_accelerated'),
-            metal_adapter_logged=b'backend=Metal' in stderr)
+            metal_adapter_logged=(b'backend=Metal' in stderr or b'Initializing Metal-based API' in stderr))
         if code==0 and entry['invoke_completed']:
             actual=np.load(directory/'actual.npy').reshape(expected.shape);delta=np.abs(actual-expected)
             matches=bool(np.isfinite(actual).all() and np.allclose(actual,expected,rtol=2e-5,atol=2e-6))

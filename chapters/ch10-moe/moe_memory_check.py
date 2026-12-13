@@ -142,14 +142,22 @@ def worker(args):
                     snapshot(stage + '_conversation_created')
                     result['phase']='generation';checkpoint()
                     q=queue.Queue();lib=conversation._lib;started=time.monotonic()
+                    from litert_lm._ffi import get_checked
                     def receive(unused,chunk):
                         # Copy borrowed C strings inside the callback, then queue Python values.
-                        error=lib.litert_lm_stream_chunk_get_error(chunk)
-                        content=lib.litert_lm_stream_chunk_get_text(chunk)
-                        q.put(dict(elapsed_seconds=time.monotonic()-started,
-                                   error=error.decode('utf-8') if error else None,
-                                   message=content.decode('utf-8') if content else '',
-                                   is_final=bool(lib.litert_lm_stream_chunk_is_final(chunk))))
+                        try:
+                            error=get_checked(lib,'litert_lm_stream_chunk_get_error',ctypes.c_char_p,chunk)
+                            content=get_checked(lib,'litert_lm_stream_chunk_get_text',ctypes.c_char_p,chunk)
+                            is_final=bool(get_checked(lib,'litert_lm_stream_chunk_is_final',ctypes.c_bool,chunk))
+                            q.put(dict(elapsed_seconds=time.monotonic()-started,
+                                       error=error.decode('utf-8') if error else None,
+                                       message=content.decode('utf-8') if content else '',
+                                       is_final=is_final))
+                        except Exception as exc:
+                            q.put(dict(elapsed_seconds=time.monotonic()-started,
+                                       error=f'callback error: {exc}',
+                                       message='',
+                                       is_final=True))
                     callback=STREAM_CALLBACK_TYPE(receive)
                     # The frozen C API inherits sampler/thinking/output limits from this conversation.
                     payload=json.dumps(dict(role='user',content=[dict(type='text',text=args.prompt)]))
@@ -222,14 +230,17 @@ def main():
     if digest!=args.sha256:raise ValueError('Full model hash mismatch; engine not started')
     import litert_lm
     library=Path(litert_lm.__file__).parent/'liblitert-lm.dylib'
-    assert importlib.metadata.version('litert-lm-api')=='0.17.0'
+    installed_pkgs={}
+    for pkg in ['litert-lm','litert-lm-api','litert-lm-builder']:
+        try: installed_pkgs[pkg]=importlib.metadata.version(pkg)
+        except importlib.metadata.PackageNotFoundError: pass
+    assert 'litert-lm' in installed_pkgs, 'litert-lm package is required'
     command=[sys.executable,str(Path(__file__).resolve()),'--worker','--model',str(args.model),
              '--sha256',digest,'--output',str(args.output),'--cache',str(args.cache),
              '--context',str(args.context),'--output-tokens',str(args.output_tokens),'--prompt',args.prompt,
              '--repeats',str(args.repeats),'--input-tokens',str(args.input_tokens)]
     report=dict(started_at_utc=datetime.now(timezone.utc).isoformat(),python=sys.version,
-        platform=platform.platform(),packages={p:importlib.metadata.version(p) for p in
-                                            ['litert-lm-api','litert-lm','litert-lm-builder']},
+        platform=platform.platform(),packages=installed_pkgs,
         model=dict(path=str(args.model),bytes=args.model.stat().st_size,sha256=digest),
         library_sha256=sha(library),script_sha256=sha(__file__),worker_command=command,
         requested_backend='GPU',context_capacity=args.context,max_output_tokens=args.output_tokens,

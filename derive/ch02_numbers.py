@@ -57,18 +57,14 @@ print("   tied", A["tied_logits_and_embedder"]["identical"], A["tied_logits_and_
 # --- measured yardsticks (same rows as table 5-1: 1024 tokens, width 4096)
 mac = sources.mac_steady()
 ph = {k: {"decode_tps_median": v["decode_tps"], "prefill_tps_median": v["prefill_tps"]} for k, v in sources.phone_steady().items()}
-ph_old = {k: {"decode_tps_median": v["decode_tps"], "prefill_tps_median": v["prefill_tps"]} for k, v in sources.phone_single().items()}
 Dw = dec["constant_bytes"]; Dw_npu = 1_171_722_368  # SM8750 NPU package decode main-backbone constants
 Fd = 2 * dec["fc_elements"]; Fp = 2 * pre["fc_elements"]
 rows = [("Mac CPU", float(mac[("baseline", "cpu", 1024, 4096)]["decode_tps"]), float(mac[("baseline", "cpu", 1024, 4096)]["prefill_tps"]), Dw),
         ("Mac GPU", float(mac[("baseline", "gpu", 1024, 4096)]["decode_tps"]), float(mac[("baseline", "gpu", 1024, 4096)]["prefill_tps"]), Dw),
         ("SM CPU", float(ph[("cpu", 1024)]["decode_tps_median"]), float(ph[("cpu", 1024)]["prefill_tps_median"]), Dw),
-        ("SM GPU", float(ph[("gpu", 1024)]["decode_tps_median"]), float(ph[("gpu", 1024)]["prefill_tps_median"]), Dw)]
+        ("SM GPU", float(ph[("gpu", 1024)]["decode_tps_median"]), float(ph[("gpu", 1024)]["prefill_tps_median"]), Dw),
+        ("SM NPU", float(ph[("npu", 1024)]["decode_tps_median"]), float(ph[("npu", 1024)]["prefill_tps_median"]), Dw_npu)]
 print("\n== yardsticks (1024 tokens, W 4096)")
-rows += [("SM CPU [earlier]", float(ph_old[("cpu", 1024)]["decode_tps_median"]), float(ph_old[("cpu", 1024)]["prefill_tps_median"]), Dw),
-         ("SM GPU [earlier]", float(ph_old[("gpu", 1024)]["decode_tps_median"]), float(ph_old[("gpu", 1024)]["prefill_tps_median"]), Dw),
-         ("SM NPU", float(ph[("npu", 1024)]["decode_tps_median"]), float(ph[("npu", 1024)]["prefill_tps_median"]), Dw_npu),
-         ("SM NPU [earlier]", float(ph_old[("npu", 1024)]["decode_tps_median"]), float(ph_old[("npu", 1024)]["prefill_tps_median"]), Dw_npu)]
 for n, d, p, dw in rows:
     bw = d * dw; fl = p * Fp; i_dec = Fd / dw
     print(f"  {n}: decode {d:.2f} -> {bw/1e9:.1f} GB/s ; prefill {p:.2f} -> {fl/1e12:.2f} ({fl/1e12:.3f}) TFLOP/s ; "
@@ -80,7 +76,7 @@ print(f"  SM GPU prefill_128 point: {g256:.2f} tokens/s x {Fp / 1e9:.4f} GFLOP =
 # --- context / width sensitivity
 print("\n== decode vs context (W 4096): Mac CPU", [round(float(mac[("baseline", "cpu", n, 4096)]["decode_tps"]), 2) for n in (256, 1024, 3072)])
 for be in ("cpu", "gpu", "npu"):
-    print(f"   SM8750 {be}", [ph[(be, n)]["decode_tps_median"] for n in (256, 1024, 3072)], "[earlier", [ph_old[(be, n)]["decode_tps_median"] for n in (256, 1024, 3072)], "]")
+    print(f"   SM8750 {be}", [ph[(be, n)]["decode_tps_median"] for n in (256, 1024, 3072)])
 wd = {4096: float(mac[("baseline", "cpu", 256, 4096)]["decode_tps"])}
 for w in (1024, 2048, 8192): wd[w] = float(mac[("capacity_sweep", "cpu", 256, w)]["decode_tps"])
 print("   Mac CPU decode vs width (256 ctx)", {w: round(v, 2) for w, v in sorted(wd.items())})

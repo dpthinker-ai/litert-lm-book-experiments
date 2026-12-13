@@ -7,7 +7,8 @@
 ```bash
 tmp/v0.20.0-venv/bin/python chapters/ch16-concurrency-callbacks/mac_threads.py \
   --model tmp/bench-v0.20.0-e2b/model.litertlm --out data/v0.20.0/mac-e2b-ch14-threads-v0.20.0
-python3 derive/ch15_numbers.py
+# v0.20.0 取消与慢回调原始记录见 mac-e2b-ch14-threads-v0.20.0/summary.json、mac-e2b-callback-threads-v0.20.0/summary.json 与 mac-e2b-callback-qos-v0.20.0/result.json（早期单章脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 `mac_threads.py` 用 LiteRT-LM v0.20.0 的 Python 与 C 接口，CPU 8 线程，最大上下文长度 4096。每个进程建一个 Engine，先做一次预热请求，再测一项；三项各测 3 个进程。
@@ -33,4 +34,4 @@ tmp/v0.20.0-venv/bin/python chapters/ch16-concurrency-callbacks/mac_callback_qos
 
 `mac_callback_qos.py` 读取三种线程的 QoS 等级（`qos_class_self`）：Python 主线程、Python 创建的线程与执行线程。它在这三处各测 `time.sleep` 的实际时长，另用 `taskpolicy -l 0 -t 0` 与 `taskpolicy -l 5` 启动子进程，重测主线程。三处 sleep 5 ms 的中位数都约 7.5 ms。sleep 20 ms 在两个 Python 线程上为 26 到 27 ms（10% 到 90% 分位约 23.6 到 30.0 ms），在执行线程上为 30.0 ms；两种 taskpolicy 设置下结果相同。执行线程的 QoS 等级为 DEFAULT，主线程为 USER_INTERACTIVE。
 
-本书 LiteRT-LM v0.20.0 记录为 `data/v0.20.0/` 中的 `mac-e2b-callback-threads-v0.20.0` 与 `mac-e2b-callback-qos-v0.20.0`，汇总见 `ch15_numbers.py`。
+本书 LiteRT-LM v0.20.0 记录为 `data/v0.20.0/` 中的 `mac-e2b-callback-threads-v0.20.0` 与 `mac-e2b-callback-qos-v0.20.0`，原始记录分别见 `mac-e2b-callback-threads-v0.20.0/summary.json` 与 `mac-e2b-callback-qos-v0.20.0/result.json`（早期单章脚本已归档至 `derive/legacy/ch15_numbers.py`）。

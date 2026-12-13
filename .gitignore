@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 tmp/
 *.pftrace
+data/v0.20.0/moe-scale-v0.20.0-recheck/**/*.tflite

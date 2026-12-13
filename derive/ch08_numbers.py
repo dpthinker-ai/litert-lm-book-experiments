@@ -14,7 +14,7 @@ import re
 
 import sources
 
-D, D29 = sources.DATA, sources.DATA.parent / "2026-09-29"
+D, D29 = sources.DATA, sources.STATIC
 A = sources.anatomy()
 Q = json.loads((D29 / "e2b-quant.json").read_text())
 G = json.loads((D29 / "ch8-group-error.json").read_text())
@@ -111,7 +111,7 @@ extra = sum(f["weight"]["shape"][0] * f["weight"]["shape"][1] for f in fcs) * 0.
 print(f"  group 32 with FP16 scales for every decode matrix: +{extra / MB:.0f} MB per step ({extra / n_b:.1%})")
 
 print("== 8.4 file vs runtime representation")
-man = json.loads((D / "android-e2b-ch3-v0.17.0/manifest.json").read_text())
+man = json.loads((D / "android-e2b-ch3-v0.20.0/manifest.json").read_text())
 listing = next(r["cache_listing"] for r in man["runs"] if r.get("backend") == "cpu" and r.get("state") == "P" and r.get("cache_listing"))
 size = int(re.search(r"\s(\d+) \S+ \S+ \S+ \S+\.xnnpack_cache", listing).group(1))
 print(f"  XNNPACK weight cache {size} B = {size / MB:.1f} MB; decode weights {n_b / MB:.1f} MB; FP32 unpacked would be {4 * n_w / GB:.2f} GB")
@@ -126,7 +126,7 @@ emb_n = emb["shape"][0] * emb["shape"][1]
 print(f"  FP16: decode weights {fp16 / GB:.2f} GB, PLE tables {2 * ple_n / GB:.2f} GB, embedder {2 * emb_n / GB:.2f} GB; "
       f"sum {(fp16 + 2 * ple_n + 2 * emb_n) / GB:.2f} GB vs file {A['model']['bytes'] / GB:.2f} GB")
 print(f"  stored: PLE tables {sum(t['bytes'] for t in ple) / MB:.0f} MB, embedder {emb['bytes'] / MB:.1f} MB")
-rows = json.loads((D / "android-e2b-ch7-width-v0.17.0/summary.json").read_text())
+rows = json.loads((D / "android-e2b-ch7-width-v0.20.0/summary.json").read_text())
 peak = next(r["peak_footprint_mib_median"] for r in rows if r["group"] == "width" and r["backend"] == "cpu" and r["capacity"] == 4096)
 print(f"  phone CPU peak at width 4096 (table 7-3): {peak / 1024:.2f} GiB; XNNPACK 36W^2 at 4096: {36 * 4096 ** 2 / GIB:.3f} GiB; "
       f"KV {9 * 4096 / 1024:.0f} MiB; phone MemTotal 15606144 kB = {15606144 / 2 ** 20:.2f} GiB")

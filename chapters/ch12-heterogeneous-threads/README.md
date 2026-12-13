@@ -11,7 +11,8 @@ python3 chapters/ch12-heterogeneous-threads/android_threads.py --serial <设备�
   --out data/v0.20.0/android-e2b-ch11-threads-v0.20.0
 tmp/v0.20.0-venv/bin/python chapters/ch12-heterogeneous-threads/ch12_divergence.py \
   --model tmp/bench-v0.20.0-e2b/model.litertlm data/v0.20.0/e2b-ch11-divergence.json
-python3 derive/fig_11_1.py && python3 derive/fig_11_4.py
+# 线程对照原始汇总见 data/v0.20.0/{mac,android}-e2b-ch11-threads-v0.20.0/summary.json（早期制图脚本已归档至 derive/legacy/）
+python3 derive/recompute_v020.py
 ```
 
 线程扫描用 benchmark 模式，prefill 1024 个、decode 128 个 token，最大上下文长度 4096，MTP 关闭。Mac 取 1、2、4、6、8、10、12、15 个线程，接交流电运行；核心分组来自 `sysctl hw.perflevel*`，为 5 个 Super 核与 10 个 Performance 核。手机取 1、2、4、6、8 个线程（`--num_cpu_threads`），每次开始运行前按热状态门控。门控同时记录两组核心的常态频率上限：0–5 号核心 2400 MHz，6 与 7 号核心 1958.4 MHz。

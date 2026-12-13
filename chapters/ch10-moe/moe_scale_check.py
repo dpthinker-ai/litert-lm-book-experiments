@@ -69,6 +69,7 @@ def fixture(directory, experts, active, tokens, dim, routing):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--output',type=Path,required=True)
+    ap.add_argument('--library',type=Path,default=DEFAULT_LIB)
     ap.add_argument('--pilot',action='store_true')
     args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     # E, K, T, D, route pattern. Change one factor around each baseline.
@@ -81,10 +82,10 @@ def main():
                 machine=dict(chip=subprocess.check_output(['sysctl','-n','machdep.cpu.brand_string'],text=True).strip(),
                              memory_bytes=int(subprocess.check_output(['sysctl','-n','hw.memsize']))),
                 packages={p:importlib.metadata.version(p) for p in ('numpy','flatbuffers','tflite')},
-                library_sha256=sha(DEFAULT_LIB),script_sha256=sha(__file__),
-                worker_sha256=sha(ROOT/'experiments/moe_timing_worker.py'),
-                helper_sha256=sha(ROOT/'experiments/moe_layer_check.py'),
-                runtime='LiteRT-LM 0.17.0 prebuilt; not a local source build',
+                library_sha256=sha(args.library),script_sha256=sha(__file__),
+                worker_sha256=sha(Path(__file__).resolve().parent/'moe_timing_worker.py'),
+                helper_sha256=sha(Path(__file__).resolve().parent/'moe_layer_check.py'),
+                runtime=f'LiteRT C ABI ({args.library.name})',
                 cpu_activation='gelu_tanh',gpu_activation='gelu implements tanh GELU',
                 rtol=2e-4,atol=2e-5,warmups_per_process=3,timed_runs_per_process=12,
                 worker_environment_overrides=dict(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1'),
@@ -111,8 +112,8 @@ def main():
         source=out/name;directory=source/f'{backend}-{rep}';directory.mkdir()
         os.link(source/f'{backend}.tflite',directory/'model.tflite')
         for filename in ['expected.npy']+[f'input-{i}.bin' for i in range(3)]:shutil.copyfile(source/filename,directory/filename)
-        command=[sys.executable,str(ROOT/'experiments/moe_timing_worker.py'),'--directory',str(directory),
-                 '--backend',backend,'--precision','fp32' if backend=='webgpu' else 'default']
+        command=[sys.executable,str(Path(__file__).resolve().parent/'moe_timing_worker.py'),'--directory',str(directory),
+                 '--library',str(args.library.resolve()),'--backend',backend,'--precision','fp32' if backend=='webgpu' else 'default']
         try:
             proc=subprocess.run(command,env=env,capture_output=True,timeout=90)
             code=proc.returncode;stdout=proc.stdout;stderr=proc.stderr
@@ -121,7 +122,7 @@ def main():
         runtime=json.loads((directory/'runtime.json').read_text()) if (directory/'runtime.json').exists() else {}
         errors=[line for line in stderr.decode(errors='replace').splitlines() if 'Validation error:' in line]
         valid=code==0 and runtime.get('invoke_completed') and not errors
-        if backend=='webgpu':valid=valid and runtime.get('non_cpu_fully_accelerated') and b'backend=Metal' in stderr
+        if backend=='webgpu':valid=valid and runtime.get('non_cpu_fully_accelerated') and (b'backend=Metal' in stderr or b'Initializing Metal-based API' in stderr)
         entry=dict(fixture=name,backend=backend,repetition=rep,returncode=code,valid=bool(valid),
                    pressure_before=pressure,validation_errors=errors,
                    median_ms=runtime.get('median_ms'),compile_ms=runtime.get('compile_ms'),
